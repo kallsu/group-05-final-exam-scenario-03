@@ -1,0 +1,1009 @@
+{
+  "device_behaviours": [
+    {
+      "id": "S03-B01",
+      "sensor_type": "ambient_light lux",
+      "actuator_type": "street lights",
+      "condition": "below 50 lux",
+      "command": "turn lights on",
+      "reported_state": "on",
+      "simulated_effect": "street illumination state becomes on",
+      "verification": "Inject S03-X01, send authorised network command, observe reported state and effect for LOC-01."
+    },
+    {
+      "id": "S03-B02",
+      "sensor_type": "traffic_count vehicles/min",
+      "actuator_type": "traffic signal",
+      "condition": "above 60 vehicles/min",
+      "command": "extend green phase",
+      "reported_state": "green_45_s",
+      "simulated_effect": "green phase becomes 45 s",
+      "verification": "Inject S03-X02, send authorised network command, observe reported state and effect for LOC-01."
+    },
+    {
+      "id": "S03-B03",
+      "sensor_type": "pedestrian_count persons/min",
+      "actuator_type": "pedestrian-crossing signal",
+      "condition": "above 15 persons/min",
+      "command": "extend crossing phase",
+      "reported_state": "crossing_30_s",
+      "simulated_effect": "crossing phase becomes 30 s",
+      "verification": "Inject S03-X03, send authorised network command, observe reported state and effect for LOC-01."
+    },
+    {
+      "id": "S03-B04",
+      "sensor_type": "air_quality_index AQI",
+      "actuator_type": "public warning display",
+      "condition": "AQI at least 150",
+      "command": "show poor-air warning",
+      "reported_state": "warning",
+      "simulated_effect": "public display shows poor-air warning",
+      "verification": "Inject S03-X04, send authorised network command, observe reported state and effect for LOC-01."
+    }
+  ],
+  "workflow_rules": [
+    {
+      "id": "S03-G01",
+      "description": "darkness threshold",
+      "inputs": [
+        "light below 50 lux"
+      ],
+      "output": "street lights on",
+      "verification": "Run S03-C05; inspect SQL/browser status."
+    },
+    {
+      "id": "S03-G02",
+      "description": "traffic timing",
+      "inputs": [
+        "traffic above 60 vehicles/min"
+      ],
+      "output": "green phase 45 s",
+      "verification": "Run S03-C06; inspect SQL/browser status."
+    },
+    {
+      "id": "S03-G03",
+      "description": "pedestrian timing",
+      "inputs": [
+        "pedestrians above 15 persons/min"
+      ],
+      "output": "crossing phase 30 s",
+      "verification": "Run S03-C07; inspect SQL/browser status."
+    },
+    {
+      "id": "S03-G04",
+      "description": "air warning",
+      "inputs": [
+        "AQI at least 150"
+      ],
+      "output": "poor-air warning",
+      "verification": "Run S03-C08; inspect SQL/browser status."
+    },
+    {
+      "id": "S03-G05",
+      "description": "connection and safety",
+      "inputs": [
+        "location link stale"
+      ],
+      "output": "show stale alert and retain safe last signal timing",
+      "verification": "Run S03-C09; inspect SQL/browser status."
+    }
+  ],
+  "public_cases": [
+    {
+      "id": "S03-C01",
+      "requirement_ids": [
+        "S03-R01"
+      ],
+      "given": "Synthetic LOC-01 ambient_light is 40 lux, satisfying below 50 lux.",
+      "when": "Inject S03-X01 and issue authorised turn lights on network command.",
+      "then": "street lights reports on; street illumination state becomes on; SQL and browser show 40 lux for the same event ID.",
+      "fixture_ids": [
+        "S03-X01"
+      ],
+      "check_ids": [
+        "F01",
+        "F17",
+        "F18"
+      ]
+    },
+    {
+      "id": "S03-C02",
+      "requirement_ids": [
+        "S03-R02"
+      ],
+      "given": "Synthetic LOC-01 traffic_count is 80 vehicles/min, satisfying above 60 vehicles/min.",
+      "when": "Inject S03-X02 and issue authorised extend green phase network command.",
+      "then": "traffic signal reports green_45_s; green phase becomes 45 s; SQL and browser show 80 vehicles/min for the same event ID.",
+      "fixture_ids": [
+        "S03-X02"
+      ],
+      "check_ids": [
+        "F02",
+        "F17",
+        "F18"
+      ]
+    },
+    {
+      "id": "S03-C03",
+      "requirement_ids": [
+        "S03-R03"
+      ],
+      "given": "Synthetic LOC-01 pedestrian_count is 20 persons/min, satisfying above 15 persons/min.",
+      "when": "Inject S03-X03 and issue authorised extend crossing phase network command.",
+      "then": "pedestrian-crossing signal reports crossing_30_s; crossing phase becomes 30 s; SQL and browser show 20 persons/min for the same event ID.",
+      "fixture_ids": [
+        "S03-X03"
+      ],
+      "check_ids": [
+        "F03",
+        "F17",
+        "F18"
+      ]
+    },
+    {
+      "id": "S03-C04",
+      "requirement_ids": [
+        "S03-R04"
+      ],
+      "given": "Synthetic LOC-01 air_quality_index is 160 AQI, satisfying AQI at least 150.",
+      "when": "Inject S03-X04 and issue authorised show poor-air warning network command.",
+      "then": "public warning display reports warning; public display shows poor-air warning; SQL and browser show 160 AQI for the same event ID.",
+      "fixture_ids": [
+        "S03-X04"
+      ],
+      "check_ids": [
+        "F04",
+        "F17",
+        "F18"
+      ]
+    },
+    {
+      "id": "S03-C05",
+      "requirement_ids": [
+        "S03-R05"
+      ],
+      "given": "Fixed synthetic fields: {\"ambient_light_lux\": 40}.",
+      "when": "Inject the fixture and inspect raw, SQL, browser and reported state; reset and test the adjacent boundary described by the rule.",
+      "then": "street lights on below 50 lux; SQL/browser agree on source event ID and status.",
+      "fixture_ids": [
+        "S03-X05"
+      ],
+      "check_ids": [
+        "F11",
+        "F12",
+        "F13"
+      ]
+    },
+    {
+      "id": "S03-C06",
+      "requirement_ids": [
+        "S03-R06"
+      ],
+      "given": "Fixed synthetic fields: {\"traffic_count_vehicles_min\": 80}.",
+      "when": "Inject the fixture and inspect raw, SQL, browser and reported state; reset and test the adjacent boundary described by the rule.",
+      "then": "green phase 45 s for 80 vehicles/min; SQL/browser agree on source event ID and status.",
+      "fixture_ids": [
+        "S03-X06"
+      ],
+      "check_ids": [
+        "F11",
+        "F12",
+        "F13"
+      ]
+    },
+    {
+      "id": "S03-C07",
+      "requirement_ids": [
+        "S03-R07"
+      ],
+      "given": "Fixed synthetic fields: {\"pedestrian_count_persons_min\": 20}.",
+      "when": "Inject the fixture and inspect raw, SQL, browser and reported state; reset and test the adjacent boundary described by the rule.",
+      "then": "crossing phase 30 s for 20 persons/min; SQL/browser agree on source event ID and status.",
+      "fixture_ids": [
+        "S03-X07"
+      ],
+      "check_ids": [
+        "F11",
+        "F12",
+        "F13"
+      ]
+    },
+    {
+      "id": "S03-C08",
+      "requirement_ids": [
+        "S03-R08"
+      ],
+      "given": "Fixed synthetic fields: {\"air_quality_index\": 160}.",
+      "when": "Inject the fixture and inspect raw, SQL, browser and reported state; reset and test the adjacent boundary described by the rule.",
+      "then": "poor-air warning visible for AQI 160; SQL/browser agree on source event ID and status.",
+      "fixture_ids": [
+        "S03-X08"
+      ],
+      "check_ids": [
+        "F11",
+        "F12",
+        "F13"
+      ]
+    },
+    {
+      "id": "S03-C09",
+      "requirement_ids": [
+        "S03-R09"
+      ],
+      "given": "Fixed synthetic fields: {\"last_green_phase_s\": 30, \"link_state\": \"stale\", \"location_id\": \"LOC-01\"}.",
+      "when": "Inject the fixture and inspect raw, SQL, browser and reported state; reset and test the adjacent boundary described by the rule.",
+      "then": "stale alert shown; last safe green phase remains 30 s; SQL/browser agree on source event ID and status.",
+      "fixture_ids": [
+        "S03-X09"
+      ],
+      "check_ids": [
+        "F11",
+        "F12",
+        "F13"
+      ]
+    },
+    {
+      "id": "S03-C20",
+      "requirement_ids": [
+        "S03-R20"
+      ],
+      "given": "Scoped external broker and clean local SQL.",
+      "when": "Publish fixed event; inspect independent MQTT observation, raw row, SQL row and phone view.",
+      "then": "One raw and one SQL row for s03-trace-01, processed 40 lux; phone browser shows the same source event ID, value and unit.",
+      "fixture_ids": [
+        "S03-X20"
+      ],
+      "check_ids": [
+        "E14",
+        "E15",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "F14"
+      ]
+    },
+    {
+      "id": "S03-C21",
+      "requirement_ids": [
+        "S03-R21"
+      ],
+      "given": "Required numeric value is missing.",
+      "when": "Inject malformed JSON value through simulator.",
+      "then": "Rejected; no raw row and no SQL row for event ID.",
+      "fixture_ids": [
+        "S03-X21"
+      ],
+      "check_ids": [
+        "F07",
+        "F08",
+        "F09"
+      ]
+    },
+    {
+      "id": "S03-C22",
+      "requirement_ids": [
+        "S03-R22"
+      ],
+      "given": "Authorised operator and synthetic device.",
+      "when": "Send network command and observe state topic and updated process value.",
+      "then": "Command accepted; street lights reports on and street illumination state becomes on.",
+      "fixture_ids": [
+        "S03-X22"
+      ],
+      "check_ids": [
+        "E24",
+        "F15",
+        "F17",
+        "F18"
+      ]
+    },
+    {
+      "id": "S03-C23",
+      "requirement_ids": [
+        "S03-R23"
+      ],
+      "given": "Clean synthetic run with known event-ID lookup.",
+      "when": "Publish same event ID twice",
+      "then": "Exactly one raw and one SQL record; duplicate recorded without duplicate effect.",
+      "fixture_ids": [
+        "S03-X23"
+      ],
+      "check_ids": [
+        "F19",
+        "F23",
+        "F25"
+      ]
+    },
+    {
+      "id": "S03-C24",
+      "requirement_ids": [
+        "S03-R24"
+      ],
+      "given": "Clean run; failed and fresh event IDs absent from raw and SQL.",
+      "when": "Inject one SQL write failure for failed ID, restore writes, query failed ID, then publish fresh post-restore ID.",
+      "then": "Failed ID: raw present, SQL absent (missed unless explicit documented replay is run). Fresh ID: one raw and one SQL row. Evidence states whether failed ID was missed or recovered; no implicit retry claim.",
+      "fixture_ids": [
+        "S03-X24"
+      ],
+      "check_ids": [
+        "F20",
+        "F23",
+        "F25"
+      ]
+    },
+    {
+      "id": "S03-C25",
+      "requirement_ids": [
+        "S03-R25"
+      ],
+      "given": "Clean synthetic run with known event-ID lookup.",
+      "when": "Publish invalid numeric field",
+      "then": "Rejected with reason; neither raw nor SQL row created.",
+      "fixture_ids": [
+        "S03-X25"
+      ],
+      "check_ids": [
+        "F21",
+        "F23",
+        "F25"
+      ]
+    },
+    {
+      "id": "S03-C26",
+      "requirement_ids": [
+        "S03-R26"
+      ],
+      "given": "Clean synthetic run with known event-ID lookup.",
+      "when": "Stop SQL read or inject read failure",
+      "then": "API returns safe HTTP 503 without internal details; after restart, same event is readable.",
+      "fixture_ids": [
+        "S03-X26"
+      ],
+      "check_ids": [
+        "F22",
+        "F23",
+        "F25"
+      ]
+    },
+    {
+      "id": "S03-C30",
+      "requirement_ids": [
+        "S03-R30"
+      ],
+      "given": "Fixed synthetic task: LOC-01 AQI 160; LOC-02 AQI 40. Correct answer: LOC-01 requires poor-air warning.",
+      "when": "Present the identical task to the same role; time manual baseline and implemented prototype from task presentation to correct answer with the same stopwatch procedure.",
+      "then": "Record two observed elapsed times in s and their prototype-minus-baseline difference in s; answer is correct in both runs. Before execution, elapsed times and difference are null; annual net/payback remain null without sourced frequency/cost data.",
+      "fixture_ids": [
+        "S03-X30",
+        "S03-X31"
+      ],
+      "check_ids": [
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20"
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "S03-X01",
+      "kind": "valid_telemetry",
+      "event_id": "s03-event-01",
+      "payload": {
+        "event_id": "s03-event-01",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:00:00Z",
+        "sensor_type": "ambient_light lux",
+        "value": 40,
+        "unit": "lux",
+        "command": "turn lights on",
+        "sensor_field": "ambient_light"
+      },
+      "expected": {
+        "status": "accepted",
+        "raw_present": true,
+        "sql_present": true,
+        "processed_value": 40,
+        "processed_unit": "lux",
+        "reported_state": "on",
+        "simulated_effect": "street illumination state becomes on",
+        "effect_value": "on",
+        "effect_unit": "enum"
+      }
+    },
+    {
+      "id": "S03-X02",
+      "kind": "valid_telemetry",
+      "event_id": "s03-event-02",
+      "payload": {
+        "event_id": "s03-event-02",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:00:00Z",
+        "sensor_type": "traffic_count vehicles/min",
+        "value": 80,
+        "unit": "vehicles/min",
+        "command": "extend green phase",
+        "sensor_field": "traffic_count"
+      },
+      "expected": {
+        "status": "accepted",
+        "raw_present": true,
+        "sql_present": true,
+        "processed_value": 80,
+        "processed_unit": "vehicles/min",
+        "reported_state": "green_45_s",
+        "simulated_effect": "green phase becomes 45 s",
+        "effect_value": 45,
+        "effect_unit": "s"
+      }
+    },
+    {
+      "id": "S03-X03",
+      "kind": "valid_telemetry",
+      "event_id": "s03-event-03",
+      "payload": {
+        "event_id": "s03-event-03",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:00:00Z",
+        "sensor_type": "pedestrian_count persons/min",
+        "value": 20,
+        "unit": "persons/min",
+        "command": "extend crossing phase",
+        "sensor_field": "pedestrian_count"
+      },
+      "expected": {
+        "status": "accepted",
+        "raw_present": true,
+        "sql_present": true,
+        "processed_value": 20,
+        "processed_unit": "persons/min",
+        "reported_state": "crossing_30_s",
+        "simulated_effect": "crossing phase becomes 30 s",
+        "effect_value": 30,
+        "effect_unit": "s"
+      }
+    },
+    {
+      "id": "S03-X04",
+      "kind": "valid_telemetry",
+      "event_id": "s03-event-04",
+      "payload": {
+        "event_id": "s03-event-04",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:00:00Z",
+        "sensor_type": "air_quality_index AQI",
+        "value": 160,
+        "unit": "AQI",
+        "command": "show poor-air warning",
+        "sensor_field": "air_quality_index"
+      },
+      "expected": {
+        "status": "accepted",
+        "raw_present": true,
+        "sql_present": true,
+        "processed_value": 160,
+        "processed_unit": "AQI",
+        "reported_state": "warning",
+        "simulated_effect": "public display shows poor-air warning",
+        "effect_value": "warning",
+        "effect_unit": "enum"
+      }
+    },
+    {
+      "id": "S03-X20",
+      "kind": "valid_telemetry",
+      "event_id": "s03-trace-01",
+      "payload": {
+        "event_id": "s03-trace-01",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:01:00Z",
+        "value": 40,
+        "unit": "lux",
+        "sensor_field": "ambient_light"
+      },
+      "expected": {
+        "status": "accepted",
+        "raw_present": true,
+        "sql_present": true,
+        "processed_value": 40,
+        "processed_unit": "lux"
+      }
+    },
+    {
+      "id": "S03-X21",
+      "kind": "invalid_telemetry",
+      "event_id": "s03-bad-01",
+      "payload": {
+        "event_id": "s03-bad-01",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:02:00Z",
+        "value": "bad",
+        "unit": "scenario-unit"
+      },
+      "expected": {
+        "status": "rejected",
+        "raw_present": false,
+        "sql_present": false
+      }
+    },
+    {
+      "id": "S03-X22",
+      "kind": "command",
+      "event_id": "s03-command-01",
+      "payload": {
+        "event_id": "s03-command-01",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "command": "turn lights on",
+        "role": "operator"
+      },
+      "expected": {
+        "status": "accepted",
+        "raw_present": false,
+        "sql_present": false,
+        "reported_state": "on",
+        "simulated_effect": "street illumination state becomes on"
+      }
+    },
+    {
+      "id": "S03-X23",
+      "kind": "recovery",
+      "event_id": "s03-failure-01",
+      "payload": {
+        "event_id": "s03-failure-01",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:11:00Z",
+        "failure": "duplicate delivery",
+        "value": 40,
+        "unit": "lux",
+        "sensor_field": "ambient_light"
+      },
+      "expected": {
+        "status": "recovered",
+        "raw_present": true,
+        "sql_present": true,
+        "processed_value": 40,
+        "processed_unit": "lux",
+        "http_status_during_outage": null
+      }
+    },
+    {
+      "id": "S03-X24",
+      "kind": "recovery",
+      "event_id": "s03-failure-02",
+      "payload": {
+        "event_id": "s03-failure-02",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:12:00Z",
+        "failure": "failed database write",
+        "value": 40,
+        "unit": "lux",
+        "write_fault": "single_injected_sql_write_error",
+        "fresh_event_id": "s03-failure-02-fresh",
+        "fresh_timestamp": "2026-11-25T12:24:01Z",
+        "sensor_field": "ambient_light",
+        "fresh_payload": {
+          "event_id": "s03-failure-02-fresh",
+          "run_id": "synthetic-run-01",
+          "device_id": "LOC-01",
+          "timestamp": "2026-11-25T12:24:01Z",
+          "sensor_field": "ambient_light",
+          "value": 40,
+          "unit": "lux"
+        }
+      },
+      "expected": {
+        "status": "missed_then_fresh_recovered",
+        "raw_present": true,
+        "sql_present": false,
+        "processed_value": 40,
+        "processed_unit": "lux",
+        "http_status_during_outage": null,
+        "fresh_raw_present": true,
+        "fresh_sql_present": true,
+        "failed_event_result": "missed unless explicit documented replay",
+        "fresh_processed_value": 40,
+        "fresh_processed_unit": "lux"
+      }
+    },
+    {
+      "id": "S03-X25",
+      "kind": "invalid_telemetry",
+      "event_id": "s03-failure-03",
+      "payload": {
+        "event_id": "s03-failure-03",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:13:00Z",
+        "failure": "invalid telemetry",
+        "value": "invalid",
+        "unit": "lux",
+        "sensor_field": "ambient_light"
+      },
+      "expected": {
+        "status": "rejected",
+        "raw_present": false,
+        "sql_present": false,
+        "processed_value": null,
+        "processed_unit": "lux",
+        "http_status_during_outage": null,
+        "rejection_field": "ambient_light"
+      }
+    },
+    {
+      "id": "S03-X26",
+      "kind": "recovery",
+      "event_id": "s03-failure-04",
+      "payload": {
+        "event_id": "s03-failure-04",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:14:00Z",
+        "failure": "database read outage",
+        "value": 40,
+        "unit": "lux",
+        "sensor_field": "ambient_light"
+      },
+      "expected": {
+        "status": "recovered",
+        "raw_present": true,
+        "sql_present": true,
+        "processed_value": 40,
+        "processed_unit": "lux",
+        "http_status_during_outage": 503
+      }
+    },
+    {
+      "id": "S03-X30",
+      "kind": "baseline",
+      "event_id": "s03-cost-30",
+      "payload": {
+        "event_id": "s03-cost-30",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "task": "operator seconds to identify a poor-air location",
+        "elapsed_s": null,
+        "timestamp": "2026-11-25T12:30:00Z",
+        "task_fixture": "LOC-01 AQI 160; LOC-02 AQI 40.",
+        "timer_method": "same stopwatch from presentation to correct answer",
+        "correct_answer": "LOC-01 requires poor-air warning.",
+        "run_mode": "baseline"
+      },
+      "expected": {
+        "status": "awaiting_observed_run",
+        "raw_present": false,
+        "sql_present": false,
+        "processed_value": null,
+        "processed_unit": "s",
+        "correct_answer": "LOC-01 requires poor-air warning."
+      }
+    },
+    {
+      "id": "S03-X31",
+      "kind": "prototype",
+      "event_id": "s03-cost-31",
+      "payload": {
+        "event_id": "s03-cost-31",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "task": "operator seconds to identify a poor-air location",
+        "elapsed_s": null,
+        "timestamp": "2026-11-25T12:30:00Z",
+        "task_fixture": "LOC-01 AQI 160; LOC-02 AQI 40.",
+        "timer_method": "same stopwatch from presentation to correct answer",
+        "correct_answer": "LOC-01 requires poor-air warning.",
+        "run_mode": "prototype"
+      },
+      "expected": {
+        "status": "awaiting_observed_run",
+        "raw_present": false,
+        "sql_present": false,
+        "processed_value": null,
+        "processed_unit": "s",
+        "correct_answer": "LOC-01 requires poor-air warning."
+      }
+    },
+    {
+      "id": "S03-X05",
+      "kind": "valid_telemetry",
+      "event_id": "s03-rule-05",
+      "payload": {
+        "event_id": "s03-rule-05",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:05:00Z",
+        "ambient_light_lux": 40
+      },
+      "expected": {
+        "status": "accepted",
+        "raw_present": true,
+        "sql_present": true,
+        "processed_value": "street lights on below 50 lux",
+        "processed_unit": "status",
+        "reported_state": "street lights on below 50 lux"
+      }
+    },
+    {
+      "id": "S03-X06",
+      "kind": "valid_telemetry",
+      "event_id": "s03-rule-06",
+      "payload": {
+        "event_id": "s03-rule-06",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:06:00Z",
+        "traffic_count_vehicles_min": 80
+      },
+      "expected": {
+        "status": "accepted",
+        "raw_present": true,
+        "sql_present": true,
+        "processed_value": "green phase 45 s for 80 vehicles/min",
+        "processed_unit": "status",
+        "reported_state": "green phase 45 s for 80 vehicles/min"
+      }
+    },
+    {
+      "id": "S03-X07",
+      "kind": "valid_telemetry",
+      "event_id": "s03-rule-07",
+      "payload": {
+        "event_id": "s03-rule-07",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:07:00Z",
+        "pedestrian_count_persons_min": 20
+      },
+      "expected": {
+        "status": "accepted",
+        "raw_present": true,
+        "sql_present": true,
+        "processed_value": "crossing phase 30 s for 20 persons/min",
+        "processed_unit": "status",
+        "reported_state": "crossing phase 30 s for 20 persons/min"
+      }
+    },
+    {
+      "id": "S03-X08",
+      "kind": "valid_telemetry",
+      "event_id": "s03-rule-08",
+      "payload": {
+        "event_id": "s03-rule-08",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:08:00Z",
+        "air_quality_index": 160
+      },
+      "expected": {
+        "status": "accepted",
+        "raw_present": true,
+        "sql_present": true,
+        "processed_value": "poor-air warning visible for AQI 160",
+        "processed_unit": "status",
+        "reported_state": "poor-air warning visible for AQI 160"
+      }
+    },
+    {
+      "id": "S03-X09",
+      "kind": "valid_telemetry",
+      "event_id": "s03-rule-09",
+      "payload": {
+        "event_id": "s03-rule-09",
+        "run_id": "synthetic-run-01",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:09:00Z",
+        "location_id": "LOC-01",
+        "link_state": "stale",
+        "last_green_phase_s": 30
+      },
+      "expected": {
+        "status": "accepted",
+        "raw_present": true,
+        "sql_present": true,
+        "processed_value": "stale alert shown; last safe green phase remains 30 s",
+        "processed_unit": "status",
+        "reported_state": "stale alert shown; last safe green phase remains 30 s"
+      }
+    }
+  ],
+  "failure_cases": [
+    {
+      "id": "F-01",
+      "requirement_ids": [
+        "S03-R23"
+      ],
+      "start_state": "Reset run and verify event ID absent from raw and SQL.",
+      "trigger": "Publish same event ID twice",
+      "expected": "Exactly one raw and one SQL record; duplicate recorded without duplicate effect.",
+      "evidence": "Capture independent MQTT observation, raw/SQL event-ID queries, service status, safe API response and post-recovery query.",
+      "reset": "Restore service/write path, clear only this synthetic run, restart from documented seed and rerun the same fixture.",
+      "fixture_ids": [
+        "S03-X23"
+      ]
+    },
+    {
+      "id": "F-02",
+      "requirement_ids": [
+        "S03-R24"
+      ],
+      "start_state": "Reset run and verify event ID absent from raw and SQL.",
+      "trigger": "Inject one documented SQL write failure for the fixed failed event ID; retain raw acceptance and record the write error.",
+      "expected": "Failed event remains in raw and has no SQL row immediately. Restore writes; inspect that same failed ID and classify it as missed unless the documented explicit retry/replay is invoked. Publish a fresh post-restore event ID; it has one raw row and one SQL row. No automatic replay is assumed.",
+      "evidence": "Record independent MQTT observation, raw and SQL queries for both failed and fresh IDs, injected write error, restore action and any explicit replay command.",
+      "reset": "Clear only the scoped synthetic run, restore database writes, verify both IDs absent, then run failed-write and fresh-event sequence again.",
+      "fixture_ids": [
+        "S03-X24"
+      ]
+    },
+    {
+      "id": "F-03",
+      "requirement_ids": [
+        "S03-R25"
+      ],
+      "start_state": "Reset run and verify event ID absent from raw and SQL.",
+      "trigger": "Publish invalid numeric field",
+      "expected": "Rejected with reason; neither raw nor SQL row created.",
+      "evidence": "Capture independent MQTT observation, raw/SQL event-ID queries, service status, safe API response and post-recovery query.",
+      "reset": "Restore service/write path, clear only this synthetic run, restart from documented seed and rerun the same fixture.",
+      "fixture_ids": [
+        "S03-X25"
+      ]
+    },
+    {
+      "id": "F-04",
+      "requirement_ids": [
+        "S03-R26"
+      ],
+      "start_state": "Reset run and verify event ID absent from raw and SQL.",
+      "trigger": "Stop SQL read or inject read failure",
+      "expected": "API returns safe HTTP 503 without internal details; after restart, same event is readable.",
+      "evidence": "Capture independent MQTT observation, raw/SQL event-ID queries, service status, safe API response and post-recovery query.",
+      "reset": "Restore service/write path, clear only this synthetic run, restart from documented seed and rerun the same fixture.",
+      "fixture_ids": [
+        "S03-X26"
+      ]
+    }
+  ],
+  "mqtt": {
+    "broker_host": "test.mosquitto.org",
+    "broker_port": 1883,
+    "namespace_pattern": "128-354/s03/{run_id}",
+    "telemetry_topic_pattern": "128-354/s03/{run_id}/telemetry/{device_id}",
+    "command_topic_pattern": "128-354/s03/{run_id}/command/{device_id}",
+    "state_topic_pattern": "128-354/s03/{run_id}/state/{device_id}",
+    "client_id_pattern": "s03-{run_id}-{role}",
+    "qos": 1,
+    "encoding": "JSON UTF-8",
+    "event_id_field": "event_id",
+    "observer_step": "Use a separate MQTT client subscribed to scoped telemetry, command and state topics; record event ID, topic, timestamp and payload."
+  },
+  "interfaces": {
+    "simulator_injection": "Document a CLI command or local HTTP POST accepting case ID plus JSON fixture; preserve event_id and device_id.",
+    "raw_inspection": "Document a read-only query by event_id returning accepted payload and timestamp or no row.",
+    "sql_inspection": "Document a read-only Docker SQL query by source event_id returning typed value, unit, status and timestamp.",
+    "dashboard_page": "Document browser page path and test a smartphone viewport at 390 px width.",
+    "dashboard_data": "Document JSON endpoint or browser data mapping by source event_id; compare with SQL.",
+    "command_transport": "Document authorised network MQTT command topic/payload with device_id, run_id and command.",
+    "state_transport": "Document MQTT reported state topic/payload with source command event_id and simulated effect.",
+    "reset": "Document CLI or local endpoint to reset only scoped synthetic run; restore services and seed."
+  },
+  "workstreams": [
+    {
+      "id": "W1",
+      "name": "Device and gateway",
+      "deliverable": "Reusable synthetic simulator and device/actuator feedback",
+      "integration_boundary": "Publish typed telemetry and accept scoped commands",
+      "verification_case_ids": [
+        "S03-C01",
+        "S03-C23"
+      ],
+      "primary_failure_id": "F-01",
+      "attribution": "Record issue/PR/commit, review and rerun evidence attributable to this member; explain own code in viva."
+    },
+    {
+      "id": "W2",
+      "name": "Ingestion and raw storage",
+      "deliverable": "External MQTT subscriber, validation and raw event store",
+      "integration_boundary": "Broker event ID into accepted raw row",
+      "verification_case_ids": [
+        "S03-C02",
+        "S03-C24"
+      ],
+      "primary_failure_id": "F-02",
+      "attribution": "Record issue/PR/commit, review and rerun evidence attributable to this member; explain own code in viva."
+    },
+    {
+      "id": "W3",
+      "name": "Processing and SQL",
+      "deliverable": "Deterministic rules and Docker-managed SQL result",
+      "integration_boundary": "Raw event ID into typed SQL row",
+      "verification_case_ids": [
+        "S03-C03",
+        "S03-C25"
+      ],
+      "primary_failure_id": "F-03",
+      "attribution": "Record issue/PR/commit, review and rerun evidence attributable to this member; explain own code in viva."
+    },
+    {
+      "id": "W4",
+      "name": "Dashboard and control",
+      "deliverable": "Phone-responsive Python dashboard, permissions and command/status",
+      "integration_boundary": "SQL result to browser and network command to reported effect",
+      "verification_case_ids": [
+        "S03-C04",
+        "S03-C26"
+      ],
+      "primary_failure_id": "F-04",
+      "attribution": "Record issue/PR/commit, review and rerun evidence attributable to this member; explain own code in viva."
+    },
+    {
+      "id": "W5",
+      "name": "Failure and recovery",
+      "deliverable": "Reproducible four-failure runbook and evidence",
+      "integration_boundary": "Orchestrate service boundaries and reset",
+      "verification_case_ids": [
+        "S03-C20",
+        "S03-C30"
+      ],
+      "primary_failure_id": null,
+      "attribution": "Record issue/PR/commit, review and rerun evidence attributable to this member; explain own code in viva."
+    },
+    {
+      "id": "W6",
+      "name": "Reproducibility and cost",
+      "deliverable": "Clean-start docs, safe data and AI evidence, cost JSON",
+      "integration_boundary": "Two clean runs, comparison and ZIP",
+      "verification_case_ids": [
+        "S03-C20",
+        "S03-C30"
+      ],
+      "primary_failure_id": null,
+      "attribution": "Record issue/PR/commit, review and rerun evidence attributable to this member; explain own code in viva."
+    }
+  ],
+  "cost_comparison": {
+    "requirement_id": "S03-R30",
+    "feature": "operator seconds to identify a poor-air location",
+    "user": "Authorised municipal operator",
+    "baseline_condition": "Fixed task: LOC-01 AQI 160; LOC-02 AQI 40. Manual lookup with same presentation, operator and stopwatch method. Observe elapsed seconds in a student run.",
+    "prototype_condition": "Same fixed task: LOC-01 AQI 160; LOC-02 AQI 40. Implemented prototype lookup with same presentation, operator and stopwatch method. Observe elapsed seconds in a student run.",
+    "metric": "operator seconds to identify a poor-air location",
+    "unit": "s",
+    "expected_direction": "lower if demonstrated; report measured direction even if not lower",
+    "evidence_case_id": "S03-C30",
+    "candidate_costs": [
+      {
+        "name": "Local development effort",
+        "amount": null,
+        "unit": "hours",
+        "basis": "Record actual group time before costing; no value supplied in source.",
+        "input_type": "measured"
+      },
+      {
+        "name": "Optional hosting or hardware",
+        "amount": null,
+        "unit": "currency/year",
+        "basis": "Use a cited supplier quote only if deployed; free local prototype needs no paid account.",
+        "input_type": "estimated"
+      }
+    ],
+    "missing_input_rule": "Record observed baseline and prototype seconds only after both runs; until then keep elapsed, difference, annual net and payback null. Never infer annual savings from one task."
+  }
+}
