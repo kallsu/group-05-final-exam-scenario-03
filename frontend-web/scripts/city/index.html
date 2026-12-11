@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart City · Operator dashboard</title><link rel="stylesheet" href="city.css"></head>
+<body><header><div class="wrap"><small>GROUP 5 · SIMULATED JUNCTION</small><h1>Smart City</h1><p>Inspect a location and verify reported device state.</p></div></header>
+<main class="wrap"><section class="controls" aria-label="Dashboard settings">
+<label>Location <select id="location"><option>LOC-01</option><option>LOC-02</option></select></label>
+<label>Operator token <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="Leave empty for viewer"></label>
+<button id="refresh" type="button">Refresh</button></section>
+<p id="status" role="status">Loading city data…</p><p id="error" role="alert" hidden></p>
+<section class="overview"><h2>Air quality by location</h2><div id="overview">Waiting for readings.</div></section>
+<section id="cards" class="grid" aria-label="Location readings"></section>
+<footer>Only synthetic locations and aggregate readings are shown.</footer></main>
+<script type="module" src="main.js"></script></body></html>

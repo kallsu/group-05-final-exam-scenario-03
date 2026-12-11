@@ -106,6 +106,9 @@ services:
       dockerfile: backend-api/Dockerfile
     restart: unless-stopped
     environment:
+      CITY_RUN_ID: "${IOT_RUN_ID:-}"
+      CITY_MQTT_HOST: "${CITY_MQTT_HOST:-public-broker}"
+      CITY_MQTT_PORT: "1883"
       DATABASE_URL: postgresql://telemetry:telemetry@postgres:5432/telemetry
       PUBLIC_MQTT_HOST: public-broker
       PUBLIC_MQTT_PORT: "1883"
@@ -121,6 +124,8 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    volumes:
+      - city_keys:/run/city-keys
   frontend:
     build: ./frontend-web
     restart: unless-stopped
@@ -129,5 +134,44 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+  city-ingest:
+    build: &city_build
+      context: .
+      dockerfile: backend-api/Dockerfile
+    command: ["python", "-m", "app.city.runtime", "ingest"]
+    restart: unless-stopped
+    environment: &city_environment
+      DATABASE_URL: postgresql://telemetry:telemetry@postgres:5432/telemetry
+      CITY_RUN_ID: "${IOT_RUN_ID:-}"
+      CITY_MQTT_HOST: "${CITY_MQTT_HOST:-public-broker}"
+      CITY_MQTT_PORT: "1883"
+    volumes: &city_volumes
+      - city_keys:/run/city-keys
+      - ./fixtures:/app/city-fixtures:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      public-broker:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from pathlib import Path; assert Path('/tmp/city-ingest-ready').exists()"]
+      interval: 4s
+      timeout: 4s
+      retries: 25
+  city-simulator:
+    build: *city_build
+    command: ["python", "-m", "app.city.runtime", "simulator"]
+    restart: unless-stopped
+    environment: *city_environment
+    volumes: *city_volumes
+    depends_on:
+      city-ingest:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8092/state',timeout=3).close()"]
+      interval: 4s
+      timeout: 4s
+      retries: 25
 volumes:
+  city_keys:
   postgres_data:
