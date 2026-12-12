@@ -17,9 +17,16 @@ Trace `S03-C20` · `S03-R20` · `S03-X20`.
 ```gherkin
 Scenario: AC-01 S03-C20
   Given Scoped external broker and clean local SQL.
-  When Publish fixed event; inspect independent MQTT observation, raw row, SQL row and phone view.
+  When Publish the fixed event and inspect the independent MQTT observation, raw row and SQL row.
+  And Reload the dashboard in a named smartphone profile with a 390 px-wide portrait viewport.
   Then One raw and one SQL row for s03-trace-01, processed 40 lux; phone browser shows the same source event ID, value and unit.
 ```
+
+The dashboard must adapt to the smartphone viewport. The operator must be able to find LOC-01 and read the labels, event ID `s03-trace-01`, value `40 lux` and status without zooming or horizontal page scrolling. Text and controls must remain free of clipping and overlap.
+
+In the same phone viewport, use the dashboard to turn the street lights on in AC-02. Confirm that the control is reachable and operable and that the command feedback and reported state (street lights report on) are visible. Also verify that the dashboard retrieval error in AC-16 is readable in the phone layout.
+
+Record the submitted revision, browser, smartphone profile, viewport dimensions and orientation, reading shown, control exercised and observed outcome. Capture any failure with a screenshot or reproducible description, then rerun the affected check after fixing it.
 
 ## US-02 — Keep junctions lit and moving
 
