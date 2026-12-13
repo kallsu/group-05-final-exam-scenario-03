@@ -1,0 +1,47 @@
+requirement_id: S03-R30
+intended_user: Municipal operator monitoring the two simulated junctions.
+activity: Identify the location that needs the poor-air warning.
+procedure: The timekeeper asked the same participant “Which location needs the poor-air warning?” when revealing
+  each view. The manual trial used the SQL lookup in Terminal. The second used the Air quality by location
+  dashboard. The browser stopwatch ran from the question and reveal to the first correct answer. Earlier guesses
+  stayed on the clock.
+evidence_refs:
+- docs/evidence-support/live/AC-17/c29b6bac-74f7-4441-bff6-7c19d6779d09/Charlie-stopwatch-run.json
+- docs/evidence-support/live/AC-17/c29b6bac-74f7-4441-bff6-7c19d6779d09/manual-readings.json
+- docs/evidence-support/live/AC-17/c29b6bac-74f7-4441-bff6-7c19d6779d09/dashboard-LOC-01-http.json
+- docs/evidence-support/live/AC-17/c29b6bac-74f7-4441-bff6-7c19d6779d09/dashboard-LOC-02-http.json
+- docs/evidence-support/live/AC-17/c29b6bac-74f7-4441-bff6-7c19d6779d09/screenshots.html
+- docs/evidence-support/cases/AC-17.md
+- fixtures/scenario-cases.yml
+baseline:
+  value: 53.95
+  unit: s
+  source: AC-17 manual trial for run c29b6bac-74f7-4441-bff6-7c19d6779d09. The participant identified LOC-01
+    on the first response.
+  kind: measured
+prototype:
+  value: 38.68
+  unit: s
+  source: AC-17 dashboard trial for the same run. The time includes four earlier LOC-02 responses before the
+    participant identified LOC-01.
+  kind: measured
+one_time_cost:
+  value: null
+  currency: THB
+  source: The evidence supplied has no team development-hours total, labour rate or one-time cost record.
+annual_operating_cost:
+  value: null
+  currency: THB
+  source: The evidence supplied has no annual hosting, maintenance or operating-cost record.
+assumptions:
+- Both trials used the same synthetic inputs. LOC-01 had 160 AQI and LOC-02 had 40 AQI.
+- The observed time saving was 15.27 seconds for this participant and this pair of trials. The manual trial
+  came first, so familiarity may have affected the second time.
+difference: -15.27
+annual_benefit: null
+annual_net_benefit: null
+simple_payback_years: null
+missing_inputs:
+- Actual team development hours and their source.
+- One-time setup or labour cost and recurring operating costs in THB.
+- Annual task frequency and the value of operator time for calculating monetary benefits.

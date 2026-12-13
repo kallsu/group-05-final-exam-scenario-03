@@ -1,0 +1,71 @@
+student_id: "6704864003"
+
+reflections:
+  - topic: "My contribution"
+    reflection: >-
+      I was responsible for the Traffic feature and helped assemble the team's changes. I
+      used feature/s03-traffic to move my assigned work forward while the shared setup was
+      being prepared. I applied the team's supplied backend rule, SQL query, dashboard card,
+      and test file on my branch. I ran my checks and committed the four files in 41a6860.
+      During integration I checked the merge targets, brought in my teammates' feature
+      branches, and kept the original author on the Air commit I cherry-picked.
+    evidence_refs:
+      - "backend-api/app/city/features/traffic.py"
+      - "backend-api/app/city/queries/traffic.sql"
+      - "frontend-web/scripts/city/features/traffic.js"
+      - "tests/test_city_traffic.py"
+
+  - topic: "What I verified"
+    reflection: >-
+      The rule uses a strict threshold above 60 vehicles per minute. My boundary check
+      covered 60 as normal and 61 as heavy. My command test used a synthetic count of 80 and
+      checked that the extend-green action produced a 45-second effect. The write-failure
+      test showed that the old event remained raw-only and a fresh event could be processed
+      after recovery. My original traffic run passed AC-03, AC-06, and AC-14. Checking values
+      on both sides of the cutoff helped me see how an off-by-one error could change the
+      dashboard result.
+    evidence_refs:
+      - "SCENARIO.md"
+      - "fixtures/scenario-cases.yml"
+      - "backend-api/app/city/features/traffic.py"
+      - "tests/test_city_traffic.py"
+
+  - topic: "Integration and what I would improve"
+    reflection: >-
+      My Rancher Desktop diagnostics showed the Compose plugin blocked by Windows Application
+      Control and a separate Docker engine access error. My live Compose and MQTT check on
+      that laptop remained pending. The assistant's later automated run on bdca374 recorded
+      23 Python passes, eight frontend passes, and one skipped live test. Next time I would
+      arrange access to a working Compose machine earlier and save the traffic event ID,
+      command ID, and matching simulator report from the same run. That would let me trace
+      the synthetic reading from ingestion to the dashboard and verify that the signal
+      applied the command.
+    evidence_refs:
+      - "README.md"
+      - "docs/smart-city.md"
+      - "tests/test_city_live.py"
+      - "tests/test_city_traffic.py"
+
+  - topic: "How I used and checked AI assistance"
+    reflection: >-
+      I used ChatGPT to review the starter files, work through the Git and test commands,
+      plan integration, and draft the disclosure and this reflection. I checked the files
+      staged for my commit and used my traffic test output to judge the result. For a future
+      change, I would write the expected behavior, boundary cases, and pass criteria before
+      asking for implementation help. I would then compare the resulting diff and test output
+      with those criteria before accepting it.
+    evidence_refs:
+      - "AI-EVIDENCE.md"
+      - "evidence/ai-use/6704864003.yml"
+      - "tests/test_city_traffic.py"
+
+ai_entry_ids:
+  - "AI-THU-01"
+  - "AI-THU-02"
+  - "AI-THU-03"
+  - "AI-THU-04"
+  - "AI-THU-05"
+  - "AI-THU-06"
+  - "AI-THU-07"
+
+integrity_confirmation: true

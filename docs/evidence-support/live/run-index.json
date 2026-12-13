@@ -1,0 +1,542 @@
+{
+  "tested_revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "external_broker": "test.mosquitto.org:1883",
+  "sql_database": "telemetry",
+  "technical_runs": 26,
+  "paired_human_experiments": 1,
+  "records": [
+    {
+      "case": "AC-01",
+      "run_id": "40f9d7e1-3290-4dfe-9d9b-810872448a66",
+      "input": null,
+      "pass_number": 1,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-01/40f9d7e1-3290-4dfe-9d9b-810872448a66",
+      "records": [
+        "actions.jsonl.txt",
+        "dashboard-http.json",
+        "event-http.json",
+        "mqtt-observer.jsonl.txt",
+        "phone-lighting-browser.json",
+        "result.json",
+        "trace-postgres.json"
+      ],
+      "gallery": "live/AC-01/40f9d7e1-3290-4dfe-9d9b-810872448a66/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-01",
+      "run_id": "77ec4b99-717a-4e93-a79f-3a2df5a89721",
+      "input": null,
+      "pass_number": 2,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-01/77ec4b99-717a-4e93-a79f-3a2df5a89721",
+      "records": [
+        "actions.jsonl.txt",
+        "dashboard-http.json",
+        "event-http.json",
+        "mqtt-observer.jsonl.txt",
+        "phone-lighting-browser.json",
+        "result.json",
+        "trace-postgres.json"
+      ],
+      "gallery": "live/AC-01/77ec4b99-717a-4e93-a79f-3a2df5a89721/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-06",
+      "run_id": "ddf45f2f-62e5-4d97-92d8-8e45c06c9a1c",
+      "input": 60,
+      "pass_number": 1,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-06/ddf45f2f-62e5-4d97-92d8-8e45c06c9a1c",
+      "records": [
+        "actions.jsonl.txt",
+        "dashboard-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json",
+        "threshold-browser.json",
+        "threshold-postgres.json"
+      ],
+      "gallery": "live/AC-06/ddf45f2f-62e5-4d97-92d8-8e45c06c9a1c/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-06",
+      "run_id": "787ae9c8-bb75-4766-a12e-64d581f6ecf3",
+      "input": 61,
+      "pass_number": 1,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-06/787ae9c8-bb75-4766-a12e-64d581f6ecf3",
+      "records": [
+        "actions.jsonl.txt",
+        "dashboard-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json",
+        "threshold-browser.json",
+        "threshold-postgres.json"
+      ],
+      "gallery": "live/AC-06/787ae9c8-bb75-4766-a12e-64d581f6ecf3/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-06",
+      "run_id": "709e274c-7d72-4960-848c-b1f637d19a36",
+      "input": 80,
+      "pass_number": 1,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-06/709e274c-7d72-4960-848c-b1f637d19a36",
+      "records": [
+        "actions.jsonl.txt",
+        "dashboard-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json",
+        "threshold-browser.json",
+        "threshold-postgres.json"
+      ],
+      "gallery": "live/AC-06/709e274c-7d72-4960-848c-b1f637d19a36/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-06",
+      "run_id": "48931bc7-1ca4-4a80-9098-e426d5a2e26a",
+      "input": 60,
+      "pass_number": 2,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-06/48931bc7-1ca4-4a80-9098-e426d5a2e26a",
+      "records": [
+        "actions.jsonl.txt",
+        "dashboard-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json",
+        "threshold-browser.json",
+        "threshold-postgres.json"
+      ],
+      "gallery": "live/AC-06/48931bc7-1ca4-4a80-9098-e426d5a2e26a/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-06",
+      "run_id": "775156ac-c582-4afb-bca1-712b221ded53",
+      "input": 61,
+      "pass_number": 2,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-06/775156ac-c582-4afb-bca1-712b221ded53",
+      "records": [
+        "actions.jsonl.txt",
+        "dashboard-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json",
+        "threshold-browser.json",
+        "threshold-postgres.json"
+      ],
+      "gallery": "live/AC-06/775156ac-c582-4afb-bca1-712b221ded53/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-06",
+      "run_id": "2c6c7ec1-7239-4d84-acb9-141e5a8a2c49",
+      "input": 80,
+      "pass_number": 2,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-06/2c6c7ec1-7239-4d84-acb9-141e5a8a2c49",
+      "records": [
+        "actions.jsonl.txt",
+        "dashboard-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json",
+        "threshold-browser.json",
+        "threshold-postgres.json"
+      ],
+      "gallery": "live/AC-06/2c6c7ec1-7239-4d84-acb9-141e5a8a2c49/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-07",
+      "run_id": "a5eba9e2-fef2-4f63-b6a3-b0893d8ff3ef",
+      "input": 15,
+      "pass_number": 1,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-07/a5eba9e2-fef2-4f63-b6a3-b0893d8ff3ef",
+      "records": [
+        "actions.jsonl.txt",
+        "dashboard-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json",
+        "threshold-browser.json",
+        "threshold-postgres.json"
+      ],
+      "gallery": "live/AC-07/a5eba9e2-fef2-4f63-b6a3-b0893d8ff3ef/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-07",
+      "run_id": "eb3b5186-15a2-4432-a3aa-a14eb6c73242",
+      "input": 16,
+      "pass_number": 1,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-07/eb3b5186-15a2-4432-a3aa-a14eb6c73242",
+      "records": [
+        "actions.jsonl.txt",
+        "dashboard-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json",
+        "threshold-browser.json",
+        "threshold-postgres.json"
+      ],
+      "gallery": "live/AC-07/eb3b5186-15a2-4432-a3aa-a14eb6c73242/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-07",
+      "run_id": "8988a8fd-5a87-4a8b-91b4-75f638d85a89",
+      "input": 20,
+      "pass_number": 1,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-07/8988a8fd-5a87-4a8b-91b4-75f638d85a89",
+      "records": [
+        "actions.jsonl.txt",
+        "dashboard-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json",
+        "threshold-browser.json",
+        "threshold-postgres.json"
+      ],
+      "gallery": "live/AC-07/8988a8fd-5a87-4a8b-91b4-75f638d85a89/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-07",
+      "run_id": "39c86c51-ff52-40a5-b86a-eac92c665210",
+      "input": 15,
+      "pass_number": 2,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-07/39c86c51-ff52-40a5-b86a-eac92c665210",
+      "records": [
+        "actions.jsonl.txt",
+        "dashboard-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json",
+        "threshold-browser.json",
+        "threshold-postgres.json"
+      ],
+      "gallery": "live/AC-07/39c86c51-ff52-40a5-b86a-eac92c665210/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-07",
+      "run_id": "094677dc-0ace-4aca-a32f-371b7aa03c8c",
+      "input": 16,
+      "pass_number": 2,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-07/094677dc-0ace-4aca-a32f-371b7aa03c8c",
+      "records": [
+        "actions.jsonl.txt",
+        "dashboard-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json",
+        "threshold-browser.json",
+        "threshold-postgres.json"
+      ],
+      "gallery": "live/AC-07/094677dc-0ace-4aca-a32f-371b7aa03c8c/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-07",
+      "run_id": "13afcb0d-e728-41b4-8522-cebd50011d0c",
+      "input": 20,
+      "pass_number": 2,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-07/13afcb0d-e728-41b4-8522-cebd50011d0c",
+      "records": [
+        "actions.jsonl.txt",
+        "dashboard-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json",
+        "threshold-browser.json",
+        "threshold-postgres.json"
+      ],
+      "gallery": "live/AC-07/13afcb0d-e728-41b4-8522-cebd50011d0c/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-11",
+      "run_id": "9ea52e2e-c79a-4075-af97-cf9a501770ff",
+      "input": null,
+      "pass_number": 1,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-11/9ea52e2e-c79a-4075-af97-cf9a501770ff",
+      "records": [
+        "actions.jsonl.txt",
+        "command-postgres.json",
+        "confirmed-browser.json",
+        "dashboard-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json"
+      ],
+      "gallery": "live/AC-11/9ea52e2e-c79a-4075-af97-cf9a501770ff/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-11",
+      "run_id": "5e5a2367-a41b-49aa-a745-90f8977e0ccb",
+      "input": null,
+      "pass_number": 2,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-11/5e5a2367-a41b-49aa-a745-90f8977e0ccb",
+      "records": [
+        "actions.jsonl.txt",
+        "command-postgres.json",
+        "confirmed-browser.json",
+        "dashboard-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json"
+      ],
+      "gallery": "live/AC-11/5e5a2367-a41b-49aa-a745-90f8977e0ccb/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-12",
+      "run_id": "a5215b84-9528-4d24-89f9-9e0b95a0f15b",
+      "input": null,
+      "pass_number": 1,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-12/a5215b84-9528-4d24-89f9-9e0b95a0f15b",
+      "records": [
+        "actions.jsonl.txt",
+        "crossing-missing-http.json",
+        "crossing-missing-postgres.json",
+        "crossing-missing-sql-browser.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json",
+        "s03-bad-01-http.json",
+        "s03-bad-01-postgres.json",
+        "s03-bad-01-sql-browser.json"
+      ],
+      "gallery": "live/AC-12/a5215b84-9528-4d24-89f9-9e0b95a0f15b/screenshots.html",
+      "screenshot_count": 2
+    },
+    {
+      "case": "AC-12",
+      "run_id": "afc70f21-2627-4ffa-a541-aa5c40a690da",
+      "input": null,
+      "pass_number": 2,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-12/afc70f21-2627-4ffa-a541-aa5c40a690da",
+      "records": [
+        "actions.jsonl.txt",
+        "crossing-missing-http.json",
+        "crossing-missing-postgres.json",
+        "crossing-missing-sql-browser.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json",
+        "s03-bad-01-http.json",
+        "s03-bad-01-postgres.json",
+        "s03-bad-01-sql-browser.json"
+      ],
+      "gallery": "live/AC-12/afc70f21-2627-4ffa-a541-aa5c40a690da/screenshots.html",
+      "screenshot_count": 2
+    },
+    {
+      "case": "AC-13",
+      "run_id": "8057c8b8-a845-48da-8a03-40a562a3dd66",
+      "input": null,
+      "pass_number": 1,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-13/8057c8b8-a845-48da-8a03-40a562a3dd66",
+      "records": [
+        "actions.jsonl.txt",
+        "after-duplicate-postgres.json",
+        "after-duplicate-sql-browser.json",
+        "event-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json"
+      ],
+      "gallery": "live/AC-13/8057c8b8-a845-48da-8a03-40a562a3dd66/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-13",
+      "run_id": "73bc2102-3653-4690-a5e5-c6147ed9285e",
+      "input": null,
+      "pass_number": 2,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-13/73bc2102-3653-4690-a5e5-c6147ed9285e",
+      "records": [
+        "actions.jsonl.txt",
+        "after-duplicate-postgres.json",
+        "after-duplicate-sql-browser.json",
+        "event-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json"
+      ],
+      "gallery": "live/AC-13/73bc2102-3653-4690-a5e5-c6147ed9285e/screenshots.html",
+      "screenshot_count": 1
+    },
+    {
+      "case": "AC-14",
+      "run_id": "bfdb8de5-c754-43a9-a7b6-169a7410e87e",
+      "input": null,
+      "pass_number": 1,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-14/bfdb8de5-c754-43a9-a7b6-169a7410e87e",
+      "records": [
+        "actions.jsonl.txt",
+        "after-fresh-postgres.json",
+        "after-fresh-sql-browser.json",
+        "before-fresh-postgres.json",
+        "before-original-postgres.json",
+        "failed-write-postgres.json",
+        "failed-write-sql-browser.json",
+        "fresh-http.json",
+        "mqtt-observer.jsonl.txt",
+        "original-final-postgres.json",
+        "original-http.json",
+        "restored-original-postgres.json",
+        "result.json"
+      ],
+      "gallery": "live/AC-14/bfdb8de5-c754-43a9-a7b6-169a7410e87e/screenshots.html",
+      "screenshot_count": 2
+    },
+    {
+      "case": "AC-14",
+      "run_id": "f379c806-d37a-4029-8837-30b666f2b447",
+      "input": null,
+      "pass_number": 2,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-14/f379c806-d37a-4029-8837-30b666f2b447",
+      "records": [
+        "actions.jsonl.txt",
+        "after-fresh-postgres.json",
+        "after-fresh-sql-browser.json",
+        "before-fresh-postgres.json",
+        "before-original-postgres.json",
+        "failed-write-postgres.json",
+        "failed-write-sql-browser.json",
+        "fresh-http.json",
+        "mqtt-observer.jsonl.txt",
+        "original-final-postgres.json",
+        "original-http.json",
+        "restored-original-postgres.json",
+        "result.json"
+      ],
+      "gallery": "live/AC-14/f379c806-d37a-4029-8837-30b666f2b447/screenshots.html",
+      "screenshot_count": 2
+    },
+    {
+      "case": "AC-15",
+      "run_id": "64ecc90d-0c54-4e2c-a1a8-68b4dccb362b",
+      "input": null,
+      "pass_number": 1,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-15/64ecc90d-0c54-4e2c-a1a8-68b4dccb362b",
+      "records": [
+        "actions.jsonl.txt",
+        "crossing-invalid-http.json",
+        "crossing-invalid-postgres.json",
+        "crossing-invalid-sql-browser.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json",
+        "s03-failure-03-http.json",
+        "s03-failure-03-postgres.json",
+        "s03-failure-03-sql-browser.json"
+      ],
+      "gallery": "live/AC-15/64ecc90d-0c54-4e2c-a1a8-68b4dccb362b/screenshots.html",
+      "screenshot_count": 2
+    },
+    {
+      "case": "AC-15",
+      "run_id": "baff5177-c648-4986-a83a-67595c58dc3e",
+      "input": null,
+      "pass_number": 2,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-15/baff5177-c648-4986-a83a-67595c58dc3e",
+      "records": [
+        "actions.jsonl.txt",
+        "crossing-invalid-http.json",
+        "crossing-invalid-postgres.json",
+        "crossing-invalid-sql-browser.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json",
+        "s03-failure-03-http.json",
+        "s03-failure-03-postgres.json",
+        "s03-failure-03-sql-browser.json"
+      ],
+      "gallery": "live/AC-15/baff5177-c648-4986-a83a-67595c58dc3e/screenshots.html",
+      "screenshot_count": 2
+    },
+    {
+      "case": "AC-16",
+      "run_id": "ab765405-2db5-4cf8-b4b7-436df874190d",
+      "input": null,
+      "pass_number": 1,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-16/ab765405-2db5-4cf8-b4b7-436df874190d",
+      "records": [
+        "actions.jsonl.txt",
+        "after-browser.json",
+        "after-http.json",
+        "after-postgres.json",
+        "before-browser.json",
+        "before-http.json",
+        "before-postgres.json",
+        "during-browser.json",
+        "during-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json"
+      ],
+      "gallery": "live/AC-16/ab765405-2db5-4cf8-b4b7-436df874190d/screenshots.html",
+      "screenshot_count": 3
+    },
+    {
+      "case": "AC-16",
+      "run_id": "02c28125-448d-400b-9c80-a900ec527a98",
+      "input": null,
+      "pass_number": 2,
+      "observation": "checks_passed",
+      "evidence_folder": "live/AC-16/02c28125-448d-400b-9c80-a900ec527a98",
+      "records": [
+        "actions.jsonl.txt",
+        "after-browser.json",
+        "after-http.json",
+        "after-postgres.json",
+        "before-browser.json",
+        "before-http.json",
+        "before-postgres.json",
+        "during-browser.json",
+        "during-http.json",
+        "mqtt-observer.jsonl.txt",
+        "result.json"
+      ],
+      "gallery": "live/AC-16/02c28125-448d-400b-9c80-a900ec527a98/screenshots.html",
+      "screenshot_count": 3
+    },
+    {
+      "case": "AC-17",
+      "run_id": "c29b6bac-74f7-4441-bff6-7c19d6779d09",
+      "input": null,
+      "pass_number": null,
+      "observation": "paired_times_verified",
+      "evidence_folder": "live/AC-17/c29b6bac-74f7-4441-bff6-7c19d6779d09",
+      "records": [
+        "Charlie-stopwatch-run.json",
+        "actions.jsonl.txt",
+        "comparison-browser.json",
+        "dashboard-LOC-01-http.json",
+        "dashboard-LOC-02-http.json",
+        "manual-readings.json",
+        "mqtt-observer.jsonl.txt",
+        "s03-cost-30-postgres.json",
+        "s03-cost-31-postgres.json"
+      ],
+      "gallery": "live/AC-17/c29b6bac-74f7-4441-bff6-7c19d6779d09/screenshots.html",
+      "screenshot_count": 1,
+      "observed_times": {
+        "manual_seconds": 53.95,
+        "dashboard_seconds": 38.68,
+        "dashboard_minus_manual_seconds": -15.27,
+        "source": "Charlie-stopwatch-run.json"
+      }
+    }
+  ]
+}

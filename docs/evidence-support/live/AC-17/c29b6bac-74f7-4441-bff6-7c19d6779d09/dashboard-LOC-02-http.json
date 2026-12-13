@@ -1,0 +1,26 @@
+{
+  "observed_utc": "2026-12-13T11:34:16.992201+00:00",
+  "url_path": "/api/v1/city/locations/LOC-02",
+  "http_status": 200,
+  "body": {
+    "run_id": "c29b6bac-74f7-4441-bff6-7c19d6779d09",
+    "location": "LOC-02",
+    "readings": {
+      "air": {
+        "event_id": "s03-cost-31",
+        "location": "LOC-02",
+        "metric": "air",
+        "value": 40.0,
+        "unit": "AQI",
+        "status": "normal",
+        "observed_at": "2026-11-25T12:30:00+00:00"
+      },
+      "crossing": null,
+      "health": null,
+      "lighting": null,
+      "traffic": null
+    },
+    "commands": [],
+    "last_safe_green_s": null
+  }
+}

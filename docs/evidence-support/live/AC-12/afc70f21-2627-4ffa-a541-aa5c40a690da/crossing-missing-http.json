@@ -1,0 +1,16 @@
+{
+  "observed_utc": "2026-12-13T11:31:05.754566+00:00",
+  "url_path": "/api/v1/city/events/crossing-missing",
+  "http_status": 200,
+  "body": {
+    "raw": null,
+    "processed": null,
+    "trace": [
+      {
+        "stage": "rejected",
+        "detail": "expected a finite non-negative number",
+        "at_time": "2026-12-13T11:31:05.276613+00:00"
+      }
+    ]
+  }
+}

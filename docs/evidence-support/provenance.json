@@ -1,0 +1,32 @@
+{
+  "source_archive": "group-05-final-exam-scenario-03-main.zip",
+  "archive_sha256": "686f176216cdadec39ceca31442a34a83849c65c0ed0b0cff0b8f7e38ba62db3",
+  "archive_commit_comment": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "source_selection": "All five feature modules in the uploaded main archive. This SHA identifies the tested snapshot. The course final submission workflow records its own merge SHA.",
+  "capture_date_bangkok": "2026-12-13",
+  "collected_by": "ChatGPT/Codex at the request of the group, using the uploaded source. Individual authors should identify which evidence they personally checked.",
+  "test_environments": {
+    "python": "Python 3.9.6",
+    "python_command": "python3 -m unittest discover -s tests -p 'test_city_*.py' -v",
+    "python_results": {
+      "passed": 23,
+      "skipped": 1,
+      "failed": 0,
+      "skipped_test": "test_real_mqtt_postgres_and_device requires a running Compose stack"
+    },
+    "node": "v24.22.3",
+    "node_command": "node --test tests/test_city_frontend.mjs tests/test_city_air_frontend.mjs",
+    "frontend_results": {
+      "passed": 8,
+      "failed": 0
+    },
+    "scenario_checks": "17 scoped logic checks, repeated twice on new databases. Each recorded seed has a unique UUID. The AC-17 assertion checks the lookup data only.",
+    "screenshots": "Group source web assets in ChatGPT’s in-app browser with a temporary local HTTP adapter and the original SQLite-capable store. Independent public MQTT, live PostgreSQL, final CI and human stopwatch measurements remain separate."
+  },
+  "technical_records": "checks-index.json maps all checks to the two detailed observations. Signatures are redacted from stored payloads. Model messages are local harness observations rather than independent MQTT receipts.",
+  "reproduce": [
+    "Run the documented Python and Node suites from the project root.",
+    "To repeat the scoped SQLite observations run python3 docs/evidence-support/replay/run.py --project . --output <new-empty-folder>.",
+    "Use docs/smart-city.md and the course README for the independent network and SQL evidence."
+  ]
+}

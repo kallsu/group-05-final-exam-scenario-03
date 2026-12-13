@@ -1,0 +1,13 @@
+{
+  "raw": null,
+  "trace": [],
+  "engine": "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "run_id": "bfdb8de5-c754-43a9-a7b6-169a7410e87e",
+  "commands": [],
+  "database": "telemetry",
+  "event_id": "s03-failure-02-fresh",
+  "processed": null,
+  "raw_count": 0,
+  "observed_utc": "2026-12-13T11:23:55.735828+00:00",
+  "processed_count": 0
+}

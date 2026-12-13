@@ -1,0 +1,61 @@
+cases:
+- id: F-01
+  student_id: '6704864002'
+  trigger: Deliver fixture S03-X23 twice on the same run with event ID s03-failure-01.
+  observed: The observer recorded two deliveries. PostgreSQL returned one raw row, one processed row and a
+    duplicate trace.
+  diagnosis: The existing run and event ID block processing on the repeat delivery after the first raw insert.
+  rerun_outcome: Both fresh live runs returned counts of 1 raw and 1 processed, with duplicate in the trace.
+  evidence_refs:
+  - docs/evidence-support/cases/AC-13.md
+  - docs/evidence-support/live/AC-13/8057c8b8-a845-48da-8a03-40a562a3dd66/after-duplicate-postgres.json
+  - docs/evidence-support/live/AC-13/73bc2102-3653-4690-a5e5-c6147ed9285e/after-duplicate-postgres.json
+  - backend-api/app/city/store.py
+  - tests/test_city_lighting.py
+- id: F-02
+  student_id: '6704864003'
+  trigger: Enable the processed-write fault for s03-failure-02, inject S03-X24, restore writes, then publish
+    s03-failure-02-fresh.
+  observed: The original event had one raw row and zero processed rows after the fault, after restoring writes,
+    and after the fresh event. The fresh event had one raw and one processed row.
+  diagnosis: The raw write commits first. The scoped fault rolls back the separate processed write. Restoring
+    the write path allows a fresh event to complete. The original did not replay automatically.
+  rerun_outcome: Both live passes reproduced the raw-only original and the fully processed fresh event. The
+    per-run records include queries before the failure, with the fault active and after recovery.
+  evidence_refs:
+  - docs/evidence-support/cases/AC-14.md
+  - docs/evidence-support/live/AC-14/bfdb8de5-c754-43a9-a7b6-169a7410e87e/original-final-postgres.json
+  - docs/evidence-support/live/AC-14/f379c806-d37a-4029-8837-30b666f2b447/original-final-postgres.json
+  - backend-api/app/city/store.py
+  - tests/test_city_traffic.py
+- id: F-03
+  student_id: '6704864013'
+  trigger: Publish the invalid numeric fixture S03-X25 as s03-failure-03 and repeat with the crossing-specific
+    invalid reading.
+  observed: PostgreSQL recorded the rejection reason “expected a finite non-negative number”. Both event IDs
+    had zero raw and zero processed rows.
+  diagnosis: The ingestion service checks numeric values before accepting raw telemetry. The rejection trace
+    records the reason.
+  rerun_outcome: Both live passes rejected both inputs with the same reason and no accepted rows.
+  evidence_refs:
+  - docs/evidence-support/cases/AC-15.md
+  - docs/evidence-support/live/AC-15/64ecc90d-0c54-4e2c-a1a8-68b4dccb362b/s03-failure-03-postgres.json
+  - docs/evidence-support/live/AC-15/baff5177-c648-4986-a83a-67595c58dc3e/s03-failure-03-postgres.json
+  - backend-api/app/city/store.py
+  - tests/test_city_crossing.py
+- id: F-04
+  student_id: '6804860017'
+  trigger: Store S03-X26 as s03-failure-04. Read the event, enable the scoped read fault, then clear it and
+    read the same event again.
+  observed: The API returned HTTP 200, then 503 with “City data is temporarily unavailable.”, then 200 with
+    the same event and 40 lux. Phone screenshots record the three states.
+  diagnosis: The scoped repository read guard returns the safe error. The original committed row remains available
+    once the read guard is cleared.
+  rerun_outcome: Both fresh live runs reproduced the 200 → 503 → 200 sequence on the same event within each
+    run.
+  evidence_refs:
+  - docs/evidence-support/cases/AC-16.md
+  - docs/evidence-support/live/AC-16/ab765405-2db5-4cf8-b4b7-436df874190d/during-http.json
+  - docs/evidence-support/live/AC-16/02c28125-448d-400b-9c80-a900ec527a98/during-http.json
+  - backend-api/app/city/store.py
+  - tests/test_city_health.py

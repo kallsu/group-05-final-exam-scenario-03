@@ -1,0 +1,222 @@
+{
+  "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "scope": "Browser captures from the SQLite and in-process simulation. Each picture has its own recorded run ID.",
+  "images": [
+    {
+      "case": "AC-01",
+      "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+      "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+      "member": "Luke-117",
+      "file": "pictures/Luke-117-source.jpg",
+      "caption": "LOC-01 shows 40 lux and s03-trace-01.",
+      "run_id": "c5d28fa5-be34-45ef-88cb-5e543b207d63",
+      "captured_utc": "2026-12-13T08:27:31.385Z",
+      "viewport_css_px": [
+        390,
+        844
+      ],
+      "document_width_css_px": 390,
+      "full_page": true,
+      "sha256": "dbd4ebce44a8fc3fd19245264ee8c7105bd1f02ad8e2de4bf9a57bf16d72027e",
+      "metadata": "pictures/Luke-117-source.json"
+    },
+    {
+      "case": "AC-02",
+      "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+      "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+      "member": "Luke-117",
+      "file": "pictures/Luke-117-phone-tap.jpg",
+      "caption": "The lighting button was clicked in the 390 × 844 viewport. The card then showed Confirmed · on.",
+      "run_id": "d09d3c81-f70b-4747-84ce-4eb0a1abada6",
+      "captured_utc": "2026-12-13T08:28:40.138Z",
+      "viewport_css_px": [
+        390,
+        844
+      ],
+      "document_width_css_px": 390,
+      "full_page": true,
+      "sha256": "872749c469202bf3813e0cb66b85af64713107460dbc0de7374bde14562ab7fe",
+      "metadata": "pictures/Luke-117-phone-tap.json"
+    },
+    {
+      "case": "AC-03",
+      "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+      "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+      "member": "thuhannyisan",
+      "file": "pictures/thuhannyisan-traffic.jpg",
+      "caption": "80 vehicles/min at LOC-01 with the confirmed green_45_s report, corresponding to a 45-second green phase.",
+      "run_id": "1fddcfd1-86cc-45f3-99ec-6c9d44357b40",
+      "captured_utc": "2026-12-13T08:27:31.733Z",
+      "viewport_css_px": [
+        1280,
+        720
+      ],
+      "document_width_css_px": 1280,
+      "full_page": true,
+      "sha256": "780c34875e49ed2e2d08cb6e983a91402d0b8d96a3df7b31cf4acd120c94393d",
+      "metadata": "pictures/thuhannyisan-traffic.json"
+    },
+    {
+      "case": "AC-04",
+      "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+      "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+      "member": "Kalyar02",
+      "file": "pictures/Kalyar02-crossing.jpg",
+      "caption": "20 persons/min at LOC-01 with the confirmed crossing_30_s report, corresponding to a 30-second crossing.",
+      "run_id": "3234864b-1cdb-4046-9b58-92de967b5914",
+      "captured_utc": "2026-12-13T08:27:31.923Z",
+      "viewport_css_px": [
+        1280,
+        720
+      ],
+      "document_width_css_px": 1280,
+      "full_page": true,
+      "sha256": "bc9c31565a11fd5b25aeef7bb50a36b0a66583713a63d657b13896d8b0240679",
+      "metadata": "pictures/Kalyar02-crossing.json"
+    },
+    {
+      "case": "AC-08",
+      "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+      "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+      "member": "charlie-dd",
+      "file": "pictures/charlie-dd-AC08.jpg",
+      "caption": "The warning control was clicked after event s03-event-04. The 160 AQI card showed Confirmed · warning.",
+      "run_id": "34ec972f-a049-404c-9c14-bbe80a92a55f",
+      "captured_utc": "2026-12-13T08:29:02.433Z",
+      "viewport_css_px": [
+        390,
+        844
+      ],
+      "document_width_css_px": 390,
+      "full_page": true,
+      "sha256": "57bb306629479db7587ae54a64b963d0369df529041926cbccf8eaff9421e4ff",
+      "metadata": "pictures/charlie-dd-AC08.json"
+    },
+    {
+      "case": "AC-09",
+      "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+      "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+      "member": "charlie-dd",
+      "file": "pictures/charlie-dd-150.jpg",
+      "caption": "150 AQI from s03-rule-08 resulted in a confirmed warning on a fresh run.",
+      "run_id": "3135ba7f-fd60-4573-9d87-e3a72085f993",
+      "captured_utc": "2026-12-13T08:29:04.872Z",
+      "viewport_css_px": [
+        390,
+        844
+      ],
+      "document_width_css_px": 390,
+      "full_page": true,
+      "sha256": "8ffb718fbf3d73511217de3ddf6ab05b5cb8f90bd429339459373a9ee4ba5b1d",
+      "metadata": "pictures/charlie-dd-150.json"
+    },
+    {
+      "case": "AC-09",
+      "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+      "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+      "member": "charlie-dd",
+      "file": "pictures/charlie-dd-149.jpg",
+      "caption": "149 AQI from s03-rule-08 stayed normal with no command.",
+      "run_id": "a1a281e6-47ee-42b0-8f9f-c02ed3dee520",
+      "captured_utc": "2026-12-13T08:29:03.673Z",
+      "viewport_css_px": [
+        390,
+        844
+      ],
+      "document_width_css_px": 390,
+      "full_page": true,
+      "sha256": "05a41510d5052c9d6df385124e2da63f0429442cb63bc913bce1b84b8fb5e85f",
+      "metadata": "pictures/charlie-dd-149.json"
+    },
+    {
+      "case": "AC-10",
+      "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+      "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+      "member": "kirabb08",
+      "file": "pictures/kirabb08-stale.jpg",
+      "caption": "The card retains the last safe green phase of 30 seconds.",
+      "run_id": "5c80fdba-a012-4eab-8656-688493a6895a",
+      "captured_utc": "2026-12-13T08:27:37.625Z",
+      "viewport_css_px": [
+        1280,
+        720
+      ],
+      "document_width_css_px": 1280,
+      "full_page": true,
+      "sha256": "8758d9cab8297d64a91a57236bb7bb2f8afc1dca0244da7a185f92177df5bdfb",
+      "metadata": "pictures/kirabb08-stale.json"
+    },
+    {
+      "case": "AC-16",
+      "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+      "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+      "member": "kirabb08",
+      "file": "pictures/kirabb08-503.jpg",
+      "caption": "The 390 × 844 viewport shows the safe error returned by the local HTTP adapter.",
+      "run_id": "df1b43fd-b907-4ae3-9801-d795bbb268e4",
+      "captured_utc": "2026-12-13T08:28:50.227Z",
+      "viewport_css_px": [
+        390,
+        844
+      ],
+      "document_width_css_px": 390,
+      "full_page": false,
+      "sha256": "c6891b54b25cbf5b86281f6eee4a6f982962c3832c42b1a08d58de0c10e468a2",
+      "metadata": "pictures/kirabb08-503.json"
+    },
+    {
+      "case": "AC-16",
+      "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+      "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+      "member": "kirabb08",
+      "file": "pictures/kirabb08-before.jpg",
+      "caption": "The original event s03-failure-04 is visible.",
+      "run_id": "df1b43fd-b907-4ae3-9801-d795bbb268e4",
+      "captured_utc": "2026-12-13T08:28:41.351Z",
+      "viewport_css_px": [
+        390,
+        844
+      ],
+      "document_width_css_px": 390,
+      "full_page": true,
+      "sha256": "cfad0c59f03a68cb909606337e686809f5289505696ada5e61c14ccb08783748",
+      "metadata": "pictures/kirabb08-before.json"
+    },
+    {
+      "case": "AC-16",
+      "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+      "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+      "member": "kirabb08",
+      "file": "pictures/kirabb08-restored.jpg",
+      "caption": "The same event reappears in the same run after restoring reads.",
+      "run_id": "df1b43fd-b907-4ae3-9801-d795bbb268e4",
+      "captured_utc": "2026-12-13T08:28:51.577Z",
+      "viewport_css_px": [
+        390,
+        844
+      ],
+      "document_width_css_px": 390,
+      "full_page": true,
+      "sha256": "cfad0c59f03a68cb909606337e686809f5289505696ada5e61c14ccb08783748",
+      "metadata": "pictures/kirabb08-restored.json"
+    },
+    {
+      "case": "AC-17",
+      "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+      "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+      "member": "charlie-dd",
+      "file": "pictures/charlie-dd-timing-pair.jpg",
+      "caption": "Both locations are visible. This establishes the input and correct answer. The participant must still be timed.",
+      "run_id": "84cbdc71-e70e-4e79-aa83-4e2b9065614b",
+      "captured_utc": "2026-12-13T08:29:06.055Z",
+      "viewport_css_px": [
+        390,
+        844
+      ],
+      "document_width_css_px": 390,
+      "full_page": true,
+      "sha256": "69565277d937b1a4ba51cb6864022b6011b0416bee2dbfdcc603656c7c4b37eb",
+      "metadata": "pictures/charlie-dd-timing-pair.json"
+    }
+  ]
+}

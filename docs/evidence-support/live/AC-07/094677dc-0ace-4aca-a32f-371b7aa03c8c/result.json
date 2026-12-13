@@ -1,0 +1,13 @@
+{
+  "case": "AC-07",
+  "run_id": "094677dc-0ace-4aca-a32f-371b7aa03c8c",
+  "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "started_utc": "2026-12-13T11:28:25.010876+00:00",
+  "compose_project": "g5-evidence-838a31a943",
+  "pass_number": 2,
+  "input": 16,
+  "broker": "test.mosquitto.org",
+  "status": "checks_passed",
+  "browser_notes": [],
+  "ended_utc": "2026-12-13T11:29:03.118965+00:00"
+}

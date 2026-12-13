@@ -1,0 +1,54 @@
+{
+  "raw": {
+    "payload": {
+      "unit": "lux",
+      "value": 40,
+      "run_id": "f379c806-d37a-4029-8837-30b666f2b447",
+      "failure": "failed database write",
+      "event_id": "s03-failure-02",
+      "device_id": "LOC-01",
+      "timestamp": "2026-11-25T12:12:00Z",
+      "write_fault": "single_injected_sql_write_error",
+      "sensor_field": "ambient_light",
+      "fresh_payload": {
+        "unit": "lux",
+        "value": 40,
+        "run_id": "synthetic-run-01",
+        "event_id": "s03-failure-02-fresh",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:24:01Z",
+        "sensor_field": "ambient_light"
+      },
+      "fresh_event_id": "s03-failure-02-fresh",
+      "fresh_timestamp": "2026-11-25T12:24:01Z"
+    },
+    "seen_at": "2026-12-13T11:32:19.607355+00:00",
+    "event_id": "s03-failure-02",
+    "location": "LOC-01"
+  },
+  "trace": [
+    {
+      "stage": "raw_accepted",
+      "detail": "",
+      "run_id": "f379c806-d37a-4029-8837-30b666f2b447",
+      "at_time": "2026-12-13T11:32:19.631696+00:00",
+      "event_id": "s03-failure-02"
+    },
+    {
+      "stage": "write_failed",
+      "detail": "processed write rolled back",
+      "run_id": "f379c806-d37a-4029-8837-30b666f2b447",
+      "at_time": "2026-12-13T11:32:19.645016+00:00",
+      "event_id": "s03-failure-02"
+    }
+  ],
+  "engine": "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "run_id": "f379c806-d37a-4029-8837-30b666f2b447",
+  "commands": [],
+  "database": "telemetry",
+  "event_id": "s03-failure-02",
+  "processed": null,
+  "raw_count": 1,
+  "observed_utc": "2026-12-13T11:32:20.63039+00:00",
+  "processed_count": 0
+}

@@ -1,0 +1,29 @@
+{
+  "student_id": "6704864014",
+  "reflections": [
+    {
+      "topic": "Contribution",
+      "reflection": "I used AI to help divide the team’s work by feature. For my air-quality feature, I wrote the warning rule, the SQL query for the latest reading at each location, and the dashboard card. I committed and pushed my changes to feature/s03-air.",
+      "evidence_refs": [
+        "backend-api/app/city/features/air.py",
+        "backend-api/app/city/queries/air.sql",
+        "frontend-web/scripts/city/features/air.js"
+      ]
+    },
+    {
+      "topic": "AI verification",
+      "reflection": "When I saw a Python import error, I followed AI’s suggestion to run the air-quality tests from the project folder. All six Python tests passed. I also checked the threshold on the dashboard. At 149 AQI, the status was normal. At 150 AQI, the dashboard showed a confirmed warning.",
+      "evidence_refs": [
+        "tests/test_city_air.py",
+        "tests/test_city_air_frontend.mjs"
+      ]
+    }
+  ],
+  "ai_entry_ids": [
+    "AI-01",
+    "AI-02",
+    "AI-03",
+    "AI-04"
+  ],
+  "integrity_confirmation": true
+}

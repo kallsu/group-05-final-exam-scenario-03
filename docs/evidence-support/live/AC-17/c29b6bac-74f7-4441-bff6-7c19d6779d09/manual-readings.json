@@ -1,0 +1,14 @@
+[
+  {
+    "location": "LOC-01",
+    "event_id": "s03-cost-30",
+    "value": 160.0,
+    "unit": "AQI"
+  },
+  {
+    "location": "LOC-02",
+    "event_id": "s03-cost-31",
+    "value": 40.0,
+    "unit": "AQI"
+  }
+]

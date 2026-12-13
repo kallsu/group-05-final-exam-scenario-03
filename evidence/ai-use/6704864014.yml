@@ -1,0 +1,82 @@
+{
+  "student_id": "6704864014",
+  "entries": [
+    {
+      "id": "AI-01",
+      "date_utc": "2026-12-11T04:42:26Z",
+      "task_ref": "Scenario 03 team planning",
+      "tool": "ChatGPT",
+      "purpose": "Divide the project work vertically among five team members.",
+      "prompt_excerpt": "(Paraphrased) How can we divide the work so each person handles the frontend, backend, and database for one feature?",
+      "response_excerpt": "Air-quality warnings",
+      "decision": "adopted",
+      "reason": "This gave each team member responsibility for one feature from start to finish.",
+      "output_used": "I used the vertical split to organize the work by feature. My feature was air quality.",
+      "verification_method": "Check the files included in my feature commit 0cb53cf.",
+      "verification_result": "The commit includes the air-quality backend, SQL query, and dashboard card.",
+      "evidence_refs": [
+        "SCENARIO.md",
+        "backend-api/app/city/features/air.py",
+        "backend-api/app/city/queries/air.sql",
+        "frontend-web/scripts/city/features/air.js"
+      ]
+    },
+    {
+      "id": "AI-02",
+      "date_utc": "2026-12-11T14:33:48Z",
+      "task_ref": "US-03",
+      "tool": "ChatGPT",
+      "purpose": "Get help writing the code for my air-quality feature.",
+      "prompt_excerpt": "just tell me where to code? where to paste with the exact codes.",
+      "response_excerpt": "149 AQI stays normal. 150 AQI already qualifies for a warning.",
+      "decision": "adopted",
+      "reason": "The suggested rule matched the requirement that the warning threshold includes exactly 150 AQI.",
+      "output_used": "I used the suggested code for the AQI threshold, the SQL query for the latest reading at a location, and the dashboard card.",
+      "verification_method": "I ran the air-quality frontend tests.",
+      "verification_result": "All four frontend tests passed.",
+      "evidence_refs": [
+        "backend-api/app/city/features/air.py",
+        "backend-api/app/city/queries/air.sql",
+        "frontend-web/scripts/city/features/air.js",
+        "tests/test_city_air_frontend.mjs"
+      ]
+    },
+    {
+      "id": "AI-03",
+      "date_utc": "2026-12-11T14:43:18Z",
+      "task_ref": "US-03",
+      "tool": "ChatGPT",
+      "purpose": "Get help fixing the import error I saw when running the Python code.",
+      "prompt_excerpt": "runing code shows error right?",
+      "response_excerpt": "(Paraphrased) Keep the relative import in air.py, save the file inside the project, and run the project tests.",
+      "decision": "adopted",
+      "reason": "The relative import needed the project’s Python package.",
+      "output_used": "I kept the import in air.py and ran the module through the project tests.",
+      "verification_method": "I ran python3 -m unittest discover -s tests -p \"test_city_air.py\" -v from the project folder.",
+      "verification_result": "All six Python air-quality tests passed. The terminal reported OK.",
+      "evidence_refs": [
+        "backend-api/app/city/features/air.py",
+        "backend-api/app/city/model.py",
+        "tests/test_city_air.py"
+      ]
+    },
+    {
+      "id": "AI-04",
+      "date_utc": "2026-12-11T15:55:23Z",
+      "task_ref": "Publish feature/s03-air",
+      "tool": "ChatGPT",
+      "purpose": "Get step-by-step guidance on how to commit, push, and pull changes using GitHub.",
+      "prompt_excerpt": "if that is done, let's comit and push the branch",
+      "response_excerpt": "git push --set-upstream origin feature/s03-air",
+      "decision": "adopted",
+      "reason": "I needed guidance on the Git commands for my feature branch.",
+      "output_used": "I used the commit and push steps to publish my feature branch.",
+      "verification_method": "I checked the push output and ran git status --short --branch.",
+      "verification_result": "Git confirmed that feature/s03-air was tracking origin/feature/s03-air.",
+      "evidence_refs": [
+        "backend-api/app/city/features/air.py",
+        "tests/test_city_air_frontend.mjs"
+      ]
+    }
+  ]
+}

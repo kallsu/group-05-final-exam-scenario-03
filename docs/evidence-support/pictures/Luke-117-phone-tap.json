@@ -1,0 +1,17 @@
+{
+  "case": "AC-02",
+  "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+  "member": "Luke-117",
+  "file": "Luke-117-phone-tap.jpg",
+  "caption": "The lighting button was clicked in the 390 × 844 viewport. The card then showed Confirmed · on.",
+  "run_id": "d09d3c81-f70b-4747-84ce-4eb0a1abada6",
+  "captured_utc": "2026-12-13T08:28:40.138Z",
+  "viewport_css_px": [
+    390,
+    844
+  ],
+  "document_width_css_px": 390,
+  "full_page": true,
+  "sha256": "872749c469202bf3813e0cb66b85af64713107460dbc0de7374bde14562ab7fe"
+}

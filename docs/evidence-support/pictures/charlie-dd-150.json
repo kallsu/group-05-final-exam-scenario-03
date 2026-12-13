@@ -1,0 +1,17 @@
+{
+  "case": "AC-09",
+  "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+  "member": "charlie-dd",
+  "file": "charlie-dd-150.jpg",
+  "caption": "150 AQI from s03-rule-08 resulted in a confirmed warning on a fresh run.",
+  "run_id": "3135ba7f-fd60-4573-9d87-e3a72085f993",
+  "captured_utc": "2026-12-13T08:29:04.872Z",
+  "viewport_css_px": [
+    390,
+    844
+  ],
+  "document_width_css_px": 390,
+  "full_page": true,
+  "sha256": "8ffb718fbf3d73511217de3ddf6ab05b5cb8f90bd429339459373a9ee4ba5b1d"
+}

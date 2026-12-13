@@ -1,0 +1,45 @@
+{
+  "observed_utc": "2026-12-13T11:17:44.965781+00:00",
+  "url_path": "/api/v1/city/events/s03-trace-01",
+  "http_status": 200,
+  "body": {
+    "raw": {
+      "run_id": "40f9d7e1-3290-4dfe-9d9b-810872448a66",
+      "event_id": "s03-trace-01",
+      "location": "LOC-01",
+      "seen_at": "2026-12-13T11:17:44.400498+00:00",
+      "payload": {
+        "event_id": "s03-trace-01",
+        "run_id": "40f9d7e1-3290-4dfe-9d9b-810872448a66",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:01:00Z",
+        "value": 40,
+        "unit": "lux",
+        "sensor_field": "ambient_light"
+      }
+    },
+    "processed": {
+      "run_id": "40f9d7e1-3290-4dfe-9d9b-810872448a66",
+      "event_id": "s03-trace-01",
+      "location": "LOC-01",
+      "metric": "lighting",
+      "value": 40.0,
+      "unit": "lux",
+      "status": "dark",
+      "observed_at": "2026-11-25T12:01:00+00:00",
+      "seen_at": "2026-12-13T11:17:44.400498+00:00"
+    },
+    "trace": [
+      {
+        "stage": "raw_accepted",
+        "detail": "",
+        "at_time": "2026-12-13T11:17:44.412291+00:00"
+      },
+      {
+        "stage": "processed",
+        "detail": "",
+        "at_time": "2026-12-13T11:17:44.431251+00:00"
+      }
+    ]
+  }
+}

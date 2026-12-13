@@ -1,0 +1,343 @@
+{
+  "check": "AC-03",
+  "name": "Extend the green phase",
+  "commit": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "environment": "Local isolated replay with project Python, SQL queries and SQLite; in-process messages and status-code adapter.",
+  "plan_owner": "thuhannyisan",
+  "fixtures": "X02",
+  "expected": "80 vehicles/min leads to green_45_s and a 45-second green phase.",
+  "passes": [
+    {
+      "pass": 1,
+      "began_utc": "2026-12-13T08:26:35.840Z",
+      "ended_utc": "2026-12-13T08:26:35.844Z",
+      "result": "match",
+      "observation": "80 vehicles/min · green_45_s · green_phase_s = 45",
+      "seeds": [
+        {
+          "run_id": "13e6048a-a1cb-450b-a650-8a30e9aa20b0",
+          "ended_utc": "2026-12-13T08:26:35.844Z",
+          "records": {
+            "s03-event-02": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "13e6048a-a1cb-450b-a650-8a30e9aa20b0",
+                "event_id": "s03-event-02",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.840449+00:00",
+                "payload": {
+                  "event_id": "s03-event-02",
+                  "run_id": "13e6048a-a1cb-450b-a650-8a30e9aa20b0",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:00:00Z",
+                  "sensor_type": "traffic_count vehicles/min",
+                  "value": 80,
+                  "unit": "vehicles/min",
+                  "command": "extend green phase",
+                  "sensor_field": "traffic_count"
+                }
+              },
+              "processed": {
+                "run_id": "13e6048a-a1cb-450b-a650-8a30e9aa20b0",
+                "event_id": "s03-event-02",
+                "location": "LOC-01",
+                "metric": "traffic",
+                "value": 80.0,
+                "unit": "vehicles/min",
+                "status": "heavy",
+                "observed_at": "2026-11-25T12:00:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.840449+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.840815+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.841509+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-event-02",
+                "run_id": "13e6048a-a1cb-450b-a650-8a30e9aa20b0",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:00:00Z",
+                "sensor_type": "traffic_count vehicles/min",
+                "value": 80,
+                "unit": "vehicles/min",
+                "command": "extend green phase",
+                "sensor_field": "traffic_count"
+              }
+            },
+            {
+              "channel": "command",
+              "payload": {
+                "kind": "command",
+                "run_id": "13e6048a-a1cb-450b-a650-8a30e9aa20b0",
+                "device_id": "LOC-01",
+                "event_id": "case-3-command",
+                "command": "extend green phase",
+                "timestamp": "2026-12-13T08:26:35.843106+00:00"
+              }
+            },
+            {
+              "channel": "state",
+              "payload": {
+                "kind": "state",
+                "run_id": "13e6048a-a1cb-450b-a650-8a30e9aa20b0",
+                "device_id": "LOC-01",
+                "event_id": "r-0c9843d65399008455f54a9ecfe4",
+                "source_command_id": "case-3-command",
+                "command": "extend green phase",
+                "state": "green_45_s",
+                "effect": 45,
+                "timestamp": "2026-12-13T08:26:35.843128+00:00"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "13e6048a-a1cb-450b-a650-8a30e9aa20b0",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": {
+                  "event_id": "s03-event-02",
+                  "location": "LOC-01",
+                  "metric": "traffic",
+                  "value": 80.0,
+                  "unit": "vehicles/min",
+                  "status": "heavy",
+                  "observed_at": "2026-11-25T12:00:00+00:00"
+                }
+              },
+              "commands": [
+                {
+                  "run_id": "13e6048a-a1cb-450b-a650-8a30e9aa20b0",
+                  "event_id": "case-3-command",
+                  "location": "LOC-01",
+                  "action": "extend green phase",
+                  "status": "confirmed",
+                  "reported_state": "green_45_s",
+                  "effect": "45",
+                  "issued_at": "2026-12-13T08:26:35.842790+00:00"
+                }
+              ],
+              "last_safe_green_s": 45
+            },
+            "LOC-02": {
+              "run_id": "13e6048a-a1cb-450b-a650-8a30e9aa20b0",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 45,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "began_utc": "2026-12-13T08:26:35.847Z",
+      "ended_utc": "2026-12-13T08:26:35.851Z",
+      "result": "match",
+      "observation": "80 vehicles/min · green_45_s · green_phase_s = 45",
+      "seeds": [
+        {
+          "run_id": "234798b4-554e-40b8-8f7e-adce91c1077a",
+          "ended_utc": "2026-12-13T08:26:35.850Z",
+          "records": {
+            "s03-event-02": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "234798b4-554e-40b8-8f7e-adce91c1077a",
+                "event_id": "s03-event-02",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.847141+00:00",
+                "payload": {
+                  "event_id": "s03-event-02",
+                  "run_id": "234798b4-554e-40b8-8f7e-adce91c1077a",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:00:00Z",
+                  "sensor_type": "traffic_count vehicles/min",
+                  "value": 80,
+                  "unit": "vehicles/min",
+                  "command": "extend green phase",
+                  "sensor_field": "traffic_count"
+                }
+              },
+              "processed": {
+                "run_id": "234798b4-554e-40b8-8f7e-adce91c1077a",
+                "event_id": "s03-event-02",
+                "location": "LOC-01",
+                "metric": "traffic",
+                "value": 80.0,
+                "unit": "vehicles/min",
+                "status": "heavy",
+                "observed_at": "2026-11-25T12:00:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.847141+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.847489+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.848167+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-event-02",
+                "run_id": "234798b4-554e-40b8-8f7e-adce91c1077a",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:00:00Z",
+                "sensor_type": "traffic_count vehicles/min",
+                "value": 80,
+                "unit": "vehicles/min",
+                "command": "extend green phase",
+                "sensor_field": "traffic_count"
+              }
+            },
+            {
+              "channel": "command",
+              "payload": {
+                "kind": "command",
+                "run_id": "234798b4-554e-40b8-8f7e-adce91c1077a",
+                "device_id": "LOC-01",
+                "event_id": "case-3-command",
+                "command": "extend green phase",
+                "timestamp": "2026-12-13T08:26:35.849731+00:00"
+              }
+            },
+            {
+              "channel": "state",
+              "payload": {
+                "kind": "state",
+                "run_id": "234798b4-554e-40b8-8f7e-adce91c1077a",
+                "device_id": "LOC-01",
+                "event_id": "r-0c9843d65399008455f54a9ecfe4",
+                "source_command_id": "case-3-command",
+                "command": "extend green phase",
+                "state": "green_45_s",
+                "effect": 45,
+                "timestamp": "2026-12-13T08:26:35.849753+00:00"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "234798b4-554e-40b8-8f7e-adce91c1077a",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": {
+                  "event_id": "s03-event-02",
+                  "location": "LOC-01",
+                  "metric": "traffic",
+                  "value": 80.0,
+                  "unit": "vehicles/min",
+                  "status": "heavy",
+                  "observed_at": "2026-11-25T12:00:00+00:00"
+                }
+              },
+              "commands": [
+                {
+                  "run_id": "234798b4-554e-40b8-8f7e-adce91c1077a",
+                  "event_id": "case-3-command",
+                  "location": "LOC-01",
+                  "action": "extend green phase",
+                  "status": "confirmed",
+                  "reported_state": "green_45_s",
+                  "effect": "45",
+                  "issued_at": "2026-12-13T08:26:35.849460+00:00"
+                }
+              ],
+              "last_safe_green_s": 45
+            },
+            "LOC-02": {
+              "run_id": "234798b4-554e-40b8-8f7e-adce91c1077a",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 45,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

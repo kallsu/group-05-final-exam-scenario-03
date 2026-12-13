@@ -1,0 +1,17 @@
+{
+  "case": "AC-17",
+  "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+  "member": "charlie-dd",
+  "file": "charlie-dd-timing-pair.jpg",
+  "caption": "Both locations are visible. This establishes the input and correct answer. The participant must still be timed.",
+  "run_id": "84cbdc71-e70e-4e79-aa83-4e2b9065614b",
+  "captured_utc": "2026-12-13T08:29:06.055Z",
+  "viewport_css_px": [
+    390,
+    844
+  ],
+  "document_width_css_px": 390,
+  "full_page": true,
+  "sha256": "69565277d937b1a4ba51cb6864022b6011b0416bee2dbfdcc603656c7c4b37eb"
+}

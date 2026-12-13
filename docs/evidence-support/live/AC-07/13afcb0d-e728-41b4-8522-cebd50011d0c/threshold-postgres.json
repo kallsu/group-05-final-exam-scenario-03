@@ -1,0 +1,61 @@
+{
+  "raw": {
+    "payload": {
+      "kind": "fixture-rule",
+      "run_id": "13afcb0d-e728-41b4-8522-cebd50011d0c",
+      "event_id": "s03-rule-07",
+      "device_id": "LOC-01",
+      "timestamp": "2026-11-25T12:07:00Z",
+      "pedestrian_count_persons_min": 20.0
+    },
+    "seen_at": "2026-12-13T11:29:40.170902+00:00",
+    "event_id": "s03-rule-07",
+    "location": "LOC-01"
+  },
+  "trace": [
+    {
+      "stage": "raw_accepted",
+      "detail": "",
+      "run_id": "13afcb0d-e728-41b4-8522-cebd50011d0c",
+      "at_time": "2026-12-13T11:29:40.201221+00:00",
+      "event_id": "s03-rule-07"
+    },
+    {
+      "stage": "processed",
+      "detail": "",
+      "run_id": "13afcb0d-e728-41b4-8522-cebd50011d0c",
+      "at_time": "2026-12-13T11:29:40.219706+00:00",
+      "event_id": "s03-rule-07"
+    }
+  ],
+  "engine": "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "run_id": "13afcb0d-e728-41b4-8522-cebd50011d0c",
+  "commands": [
+    {
+      "action": "extend crossing phase",
+      "effect": null,
+      "run_id": "13afcb0d-e728-41b4-8522-cebd50011d0c",
+      "status": "pending",
+      "event_id": "rule-s03-rule-07",
+      "location": "LOC-01",
+      "issued_at": "2026-12-13T11:29:40.228588+00:00",
+      "reported_state": null
+    }
+  ],
+  "database": "telemetry",
+  "event_id": "s03-rule-07",
+  "processed": {
+    "unit": "persons/min",
+    "value": 20,
+    "metric": "crossing",
+    "run_id": "13afcb0d-e728-41b4-8522-cebd50011d0c",
+    "status": "busy",
+    "seen_at": "2026-12-13T11:29:40.170902+00:00",
+    "event_id": "s03-rule-07",
+    "location": "LOC-01",
+    "observed_at": "2026-11-25T12:07:00+00:00"
+  },
+  "raw_count": 1,
+  "observed_utc": "2026-12-13T11:29:40.682569+00:00",
+  "processed_count": 1
+}

@@ -1,0 +1,61 @@
+{
+  "raw": {
+    "payload": {
+      "kind": "fixture-rule",
+      "run_id": "2c6c7ec1-7239-4d84-acb9-141e5a8a2c49",
+      "event_id": "s03-rule-06",
+      "device_id": "LOC-01",
+      "timestamp": "2026-11-25T12:06:00Z",
+      "traffic_count_vehicles_min": 80.0
+    },
+    "seen_at": "2026-12-13T11:27:44.968790+00:00",
+    "event_id": "s03-rule-06",
+    "location": "LOC-01"
+  },
+  "trace": [
+    {
+      "stage": "raw_accepted",
+      "detail": "",
+      "run_id": "2c6c7ec1-7239-4d84-acb9-141e5a8a2c49",
+      "at_time": "2026-12-13T11:27:44.978308+00:00",
+      "event_id": "s03-rule-06"
+    },
+    {
+      "stage": "processed",
+      "detail": "",
+      "run_id": "2c6c7ec1-7239-4d84-acb9-141e5a8a2c49",
+      "at_time": "2026-12-13T11:27:44.990900+00:00",
+      "event_id": "s03-rule-06"
+    }
+  ],
+  "engine": "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "run_id": "2c6c7ec1-7239-4d84-acb9-141e5a8a2c49",
+  "commands": [
+    {
+      "action": "extend green phase",
+      "effect": null,
+      "run_id": "2c6c7ec1-7239-4d84-acb9-141e5a8a2c49",
+      "status": "pending",
+      "event_id": "rule-s03-rule-06",
+      "location": "LOC-01",
+      "issued_at": "2026-12-13T11:27:44.998610+00:00",
+      "reported_state": null
+    }
+  ],
+  "database": "telemetry",
+  "event_id": "s03-rule-06",
+  "processed": {
+    "unit": "vehicles/min",
+    "value": 80,
+    "metric": "traffic",
+    "run_id": "2c6c7ec1-7239-4d84-acb9-141e5a8a2c49",
+    "status": "heavy",
+    "seen_at": "2026-12-13T11:27:44.968790+00:00",
+    "event_id": "s03-rule-06",
+    "location": "LOC-01",
+    "observed_at": "2026-11-25T12:06:00+00:00"
+  },
+  "raw_count": 1,
+  "observed_utc": "2026-12-13T11:27:45.446608+00:00",
+  "processed_count": 1
+}

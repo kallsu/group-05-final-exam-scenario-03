@@ -1,0 +1,263 @@
+{
+  "check": "AC-10",
+  "name": "Stale link and last safe phase",
+  "commit": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "environment": "Local isolated replay with project Python, SQL queries and SQLite; in-process messages and status-code adapter.",
+  "plan_owner": "kirabb08",
+  "fixtures": "X09",
+  "expected": "Stale remains visible alongside the last safe 30 s. A new command is blocked.",
+  "passes": [
+    {
+      "pass": 1,
+      "began_utc": "2026-12-13T08:26:35.993Z",
+      "ended_utc": "2026-12-13T08:26:35.996Z",
+      "result": "match",
+      "observation": "stale · last safe 30 s · new command 409",
+      "seeds": [
+        {
+          "run_id": "e2e216ba-627e-45eb-9ad0-61187edbd9b7",
+          "ended_utc": "2026-12-13T08:26:35.995Z",
+          "records": {
+            "s03-rule-09": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "e2e216ba-627e-45eb-9ad0-61187edbd9b7",
+                "event_id": "s03-rule-09",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.993753+00:00",
+                "payload": {
+                  "event_id": "s03-rule-09",
+                  "run_id": "e2e216ba-627e-45eb-9ad0-61187edbd9b7",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:09:00Z",
+                  "location_id": "LOC-01",
+                  "link_state": "stale",
+                  "last_green_phase_s": 30
+                }
+              },
+              "processed": {
+                "run_id": "e2e216ba-627e-45eb-9ad0-61187edbd9b7",
+                "event_id": "s03-rule-09",
+                "location": "LOC-01",
+                "metric": "health",
+                "value": 30.0,
+                "unit": "s",
+                "status": "stale",
+                "observed_at": "2026-11-25T12:09:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.993753+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.994089+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.994762+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-rule-09",
+                "run_id": "e2e216ba-627e-45eb-9ad0-61187edbd9b7",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:09:00Z",
+                "location_id": "LOC-01",
+                "link_state": "stale",
+                "last_green_phase_s": 30
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "e2e216ba-627e-45eb-9ad0-61187edbd9b7",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": {
+                  "event_id": "s03-rule-09",
+                  "location": "LOC-01",
+                  "metric": "health",
+                  "value": 30.0,
+                  "unit": "s",
+                  "status": "stale",
+                  "observed_at": "2026-11-25T12:09:00+00:00"
+                },
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": 30.0
+            },
+            "LOC-02": {
+              "run_id": "e2e216ba-627e-45eb-9ad0-61187edbd9b7",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "stale"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "began_utc": "2026-12-13T08:26:35.999Z",
+      "ended_utc": "2026-12-13T08:26:36.002Z",
+      "result": "match",
+      "observation": "stale · last safe 30 s · new command 409",
+      "seeds": [
+        {
+          "run_id": "8d739a33-d807-44e0-988f-b46222abe4d1",
+          "ended_utc": "2026-12-13T08:26:36.001Z",
+          "records": {
+            "s03-rule-09": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "8d739a33-d807-44e0-988f-b46222abe4d1",
+                "event_id": "s03-rule-09",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.999111+00:00",
+                "payload": {
+                  "event_id": "s03-rule-09",
+                  "run_id": "8d739a33-d807-44e0-988f-b46222abe4d1",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:09:00Z",
+                  "location_id": "LOC-01",
+                  "link_state": "stale",
+                  "last_green_phase_s": 30
+                }
+              },
+              "processed": {
+                "run_id": "8d739a33-d807-44e0-988f-b46222abe4d1",
+                "event_id": "s03-rule-09",
+                "location": "LOC-01",
+                "metric": "health",
+                "value": 30.0,
+                "unit": "s",
+                "status": "stale",
+                "observed_at": "2026-11-25T12:09:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.999111+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.999441+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:36.000148+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-rule-09",
+                "run_id": "8d739a33-d807-44e0-988f-b46222abe4d1",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:09:00Z",
+                "location_id": "LOC-01",
+                "link_state": "stale",
+                "last_green_phase_s": 30
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "8d739a33-d807-44e0-988f-b46222abe4d1",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": {
+                  "event_id": "s03-rule-09",
+                  "location": "LOC-01",
+                  "metric": "health",
+                  "value": 30.0,
+                  "unit": "s",
+                  "status": "stale",
+                  "observed_at": "2026-11-25T12:09:00+00:00"
+                },
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": 30.0
+            },
+            "LOC-02": {
+              "run_id": "8d739a33-d807-44e0-988f-b46222abe4d1",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "stale"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

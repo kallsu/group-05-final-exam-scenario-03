@@ -1,0 +1,243 @@
+{
+  "check": "AC-12",
+  "name": "Reject malformed readings",
+  "commit": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "environment": "Local isolated replay with project Python, SQL queries and SQLite; in-process messages and status-code adapter.",
+  "plan_owner": "Kalyar02",
+  "fixtures": "X21",
+  "expected": "Malformed and missing numeric values are rejected. Both database counts stay zero.",
+  "passes": [
+    {
+      "pass": 1,
+      "began_utc": "2026-12-13T08:26:36.017Z",
+      "ended_utc": "2026-12-13T08:26:36.019Z",
+      "result": "match",
+      "observation": "rejected with reason · raw 0 / typed 0",
+      "seeds": [
+        {
+          "run_id": "a035295b-bc4f-44a2-892c-b403a297a505",
+          "ended_utc": "2026-12-13T08:26:36.019Z",
+          "records": {
+            "s03-bad-01": {
+              "raw_typed_counts": [
+                0,
+                0
+              ],
+              "raw": null,
+              "processed": null,
+              "trace": [
+                {
+                  "stage": "rejected",
+                  "detail": "unknown or ambiguous metric",
+                  "at_time": "2026-12-13T08:26:36.017621+00:00"
+                }
+              ]
+            },
+            "s03-check-missing": {
+              "raw_typed_counts": [
+                0,
+                0
+              ],
+              "raw": null,
+              "processed": null,
+              "trace": [
+                {
+                  "stage": "rejected",
+                  "detail": "expected a finite non-negative number",
+                  "at_time": "2026-12-13T08:26:36.018314+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-bad-01",
+                "run_id": "a035295b-bc4f-44a2-892c-b403a297a505",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:02:00Z",
+                "value": "bad",
+                "unit": "scenario-unit"
+              }
+            },
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-check-missing",
+                "run_id": "a035295b-bc4f-44a2-892c-b403a297a505",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:00:00Z",
+                "sensor_type": "pedestrian_count persons/min",
+                "unit": "persons/min",
+                "command": "extend crossing phase",
+                "sensor_field": "pedestrian_count"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "a035295b-bc4f-44a2-892c-b403a297a505",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "a035295b-bc4f-44a2-892c-b403a297a505",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "began_utc": "2026-12-13T08:26:36.022Z",
+      "ended_utc": "2026-12-13T08:26:36.024Z",
+      "result": "match",
+      "observation": "rejected with reason · raw 0 / typed 0",
+      "seeds": [
+        {
+          "run_id": "c452f0c3-cc23-411e-b581-15040e884f96",
+          "ended_utc": "2026-12-13T08:26:36.023Z",
+          "records": {
+            "s03-bad-01": {
+              "raw_typed_counts": [
+                0,
+                0
+              ],
+              "raw": null,
+              "processed": null,
+              "trace": [
+                {
+                  "stage": "rejected",
+                  "detail": "unknown or ambiguous metric",
+                  "at_time": "2026-12-13T08:26:36.022085+00:00"
+                }
+              ]
+            },
+            "s03-check-missing": {
+              "raw_typed_counts": [
+                0,
+                0
+              ],
+              "raw": null,
+              "processed": null,
+              "trace": [
+                {
+                  "stage": "rejected",
+                  "detail": "expected a finite non-negative number",
+                  "at_time": "2026-12-13T08:26:36.022777+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-bad-01",
+                "run_id": "c452f0c3-cc23-411e-b581-15040e884f96",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:02:00Z",
+                "value": "bad",
+                "unit": "scenario-unit"
+              }
+            },
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-check-missing",
+                "run_id": "c452f0c3-cc23-411e-b581-15040e884f96",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:00:00Z",
+                "sensor_type": "pedestrian_count persons/min",
+                "unit": "persons/min",
+                "command": "extend crossing phase",
+                "sensor_field": "pedestrian_count"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "c452f0c3-cc23-411e-b581-15040e884f96",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "c452f0c3-cc23-411e-b581-15040e884f96",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

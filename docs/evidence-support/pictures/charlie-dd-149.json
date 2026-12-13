@@ -1,0 +1,17 @@
+{
+  "case": "AC-09",
+  "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+  "member": "charlie-dd",
+  "file": "charlie-dd-149.jpg",
+  "caption": "149 AQI from s03-rule-08 stayed normal with no command.",
+  "run_id": "a1a281e6-47ee-42b0-8f9f-c02ed3dee520",
+  "captured_utc": "2026-12-13T08:29:03.673Z",
+  "viewport_css_px": [
+    390,
+    844
+  ],
+  "document_width_css_px": 390,
+  "full_page": true,
+  "sha256": "05a41510d5052c9d6df385124e2da63f0429442cb63bc913bce1b84b8fb5e85f"
+}

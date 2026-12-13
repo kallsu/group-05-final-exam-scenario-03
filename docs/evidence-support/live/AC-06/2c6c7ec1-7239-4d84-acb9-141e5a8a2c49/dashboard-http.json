@@ -1,0 +1,37 @@
+{
+  "observed_utc": "2026-12-13T11:27:47.362720+00:00",
+  "url_path": "/api/v1/city/locations/LOC-01",
+  "http_status": 200,
+  "body": {
+    "run_id": "2c6c7ec1-7239-4d84-acb9-141e5a8a2c49",
+    "location": "LOC-01",
+    "readings": {
+      "air": null,
+      "crossing": null,
+      "health": null,
+      "lighting": null,
+      "traffic": {
+        "event_id": "s03-rule-06",
+        "location": "LOC-01",
+        "metric": "traffic",
+        "value": 80.0,
+        "unit": "vehicles/min",
+        "status": "heavy",
+        "observed_at": "2026-11-25T12:06:00+00:00"
+      }
+    },
+    "commands": [
+      {
+        "run_id": "2c6c7ec1-7239-4d84-acb9-141e5a8a2c49",
+        "event_id": "rule-s03-rule-06",
+        "location": "LOC-01",
+        "action": "extend green phase",
+        "status": "confirmed",
+        "reported_state": "green_45_s",
+        "effect": "45",
+        "issued_at": "2026-12-13T11:27:44.998610+00:00"
+      }
+    ],
+    "last_safe_green_s": 45
+  }
+}

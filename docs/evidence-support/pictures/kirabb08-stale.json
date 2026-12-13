@@ -1,0 +1,17 @@
+{
+  "case": "AC-10",
+  "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+  "member": "kirabb08",
+  "file": "kirabb08-stale.jpg",
+  "caption": "The card retains the last safe green phase of 30 seconds.",
+  "run_id": "5c80fdba-a012-4eab-8656-688493a6895a",
+  "captured_utc": "2026-12-13T08:27:37.625Z",
+  "viewport_css_px": [
+    1280,
+    720
+  ],
+  "document_width_css_px": 1280,
+  "full_page": true,
+  "sha256": "8758d9cab8297d64a91a57236bb7bb2f8afc1dca0244da7a185f92177df5bdfb"
+}

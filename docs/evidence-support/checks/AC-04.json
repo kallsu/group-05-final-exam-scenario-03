@@ -1,0 +1,343 @@
+{
+  "check": "AC-04",
+  "name": "Extend the crossing",
+  "commit": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "environment": "Local isolated replay with project Python, SQL queries and SQLite; in-process messages and status-code adapter.",
+  "plan_owner": "Kalyar02",
+  "fixtures": "X03",
+  "expected": "20 persons/min leads to crossing_30_s and a 30-second crossing.",
+  "passes": [
+    {
+      "pass": 1,
+      "began_utc": "2026-12-13T08:26:35.853Z",
+      "ended_utc": "2026-12-13T08:26:35.858Z",
+      "result": "match",
+      "observation": "20 persons/min · crossing_30_s · crossing_s = 30",
+      "seeds": [
+        {
+          "run_id": "f8707ea5-c2ba-4526-b734-4e924edaf7ac",
+          "ended_utc": "2026-12-13T08:26:35.857Z",
+          "records": {
+            "s03-event-03": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "f8707ea5-c2ba-4526-b734-4e924edaf7ac",
+                "event_id": "s03-event-03",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.853942+00:00",
+                "payload": {
+                  "event_id": "s03-event-03",
+                  "run_id": "f8707ea5-c2ba-4526-b734-4e924edaf7ac",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:00:00Z",
+                  "sensor_type": "pedestrian_count persons/min",
+                  "value": 20,
+                  "unit": "persons/min",
+                  "command": "extend crossing phase",
+                  "sensor_field": "pedestrian_count"
+                }
+              },
+              "processed": {
+                "run_id": "f8707ea5-c2ba-4526-b734-4e924edaf7ac",
+                "event_id": "s03-event-03",
+                "location": "LOC-01",
+                "metric": "crossing",
+                "value": 20.0,
+                "unit": "persons/min",
+                "status": "busy",
+                "observed_at": "2026-11-25T12:00:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.853942+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.854299+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.854958+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-event-03",
+                "run_id": "f8707ea5-c2ba-4526-b734-4e924edaf7ac",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:00:00Z",
+                "sensor_type": "pedestrian_count persons/min",
+                "value": 20,
+                "unit": "persons/min",
+                "command": "extend crossing phase",
+                "sensor_field": "pedestrian_count"
+              }
+            },
+            {
+              "channel": "command",
+              "payload": {
+                "kind": "command",
+                "run_id": "f8707ea5-c2ba-4526-b734-4e924edaf7ac",
+                "device_id": "LOC-01",
+                "event_id": "case-4-command",
+                "command": "extend crossing phase",
+                "timestamp": "2026-12-13T08:26:35.856690+00:00"
+              }
+            },
+            {
+              "channel": "state",
+              "payload": {
+                "kind": "state",
+                "run_id": "f8707ea5-c2ba-4526-b734-4e924edaf7ac",
+                "device_id": "LOC-01",
+                "event_id": "r-a6d7a8b26142d61ec48913bc1c63",
+                "source_command_id": "case-4-command",
+                "command": "extend crossing phase",
+                "state": "crossing_30_s",
+                "effect": 30,
+                "timestamp": "2026-12-13T08:26:35.856709+00:00"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "f8707ea5-c2ba-4526-b734-4e924edaf7ac",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": {
+                  "event_id": "s03-event-03",
+                  "location": "LOC-01",
+                  "metric": "crossing",
+                  "value": 20.0,
+                  "unit": "persons/min",
+                  "status": "busy",
+                  "observed_at": "2026-11-25T12:00:00+00:00"
+                },
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [
+                {
+                  "run_id": "f8707ea5-c2ba-4526-b734-4e924edaf7ac",
+                  "event_id": "case-4-command",
+                  "location": "LOC-01",
+                  "action": "extend crossing phase",
+                  "status": "confirmed",
+                  "reported_state": "crossing_30_s",
+                  "effect": "30",
+                  "issued_at": "2026-12-13T08:26:35.856225+00:00"
+                }
+              ],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "f8707ea5-c2ba-4526-b734-4e924edaf7ac",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 30,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "began_utc": "2026-12-13T08:26:35.860Z",
+      "ended_utc": "2026-12-13T08:26:35.864Z",
+      "result": "match",
+      "observation": "20 persons/min · crossing_30_s · crossing_s = 30",
+      "seeds": [
+        {
+          "run_id": "4f870a59-afb1-49fc-b8c7-3b249aa7507e",
+          "ended_utc": "2026-12-13T08:26:35.864Z",
+          "records": {
+            "s03-event-03": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "4f870a59-afb1-49fc-b8c7-3b249aa7507e",
+                "event_id": "s03-event-03",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.860456+00:00",
+                "payload": {
+                  "event_id": "s03-event-03",
+                  "run_id": "4f870a59-afb1-49fc-b8c7-3b249aa7507e",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:00:00Z",
+                  "sensor_type": "pedestrian_count persons/min",
+                  "value": 20,
+                  "unit": "persons/min",
+                  "command": "extend crossing phase",
+                  "sensor_field": "pedestrian_count"
+                }
+              },
+              "processed": {
+                "run_id": "4f870a59-afb1-49fc-b8c7-3b249aa7507e",
+                "event_id": "s03-event-03",
+                "location": "LOC-01",
+                "metric": "crossing",
+                "value": 20.0,
+                "unit": "persons/min",
+                "status": "busy",
+                "observed_at": "2026-11-25T12:00:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.860456+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.860895+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.861564+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-event-03",
+                "run_id": "4f870a59-afb1-49fc-b8c7-3b249aa7507e",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:00:00Z",
+                "sensor_type": "pedestrian_count persons/min",
+                "value": 20,
+                "unit": "persons/min",
+                "command": "extend crossing phase",
+                "sensor_field": "pedestrian_count"
+              }
+            },
+            {
+              "channel": "command",
+              "payload": {
+                "kind": "command",
+                "run_id": "4f870a59-afb1-49fc-b8c7-3b249aa7507e",
+                "device_id": "LOC-01",
+                "event_id": "case-4-command",
+                "command": "extend crossing phase",
+                "timestamp": "2026-12-13T08:26:35.863161+00:00"
+              }
+            },
+            {
+              "channel": "state",
+              "payload": {
+                "kind": "state",
+                "run_id": "4f870a59-afb1-49fc-b8c7-3b249aa7507e",
+                "device_id": "LOC-01",
+                "event_id": "r-a6d7a8b26142d61ec48913bc1c63",
+                "source_command_id": "case-4-command",
+                "command": "extend crossing phase",
+                "state": "crossing_30_s",
+                "effect": 30,
+                "timestamp": "2026-12-13T08:26:35.863188+00:00"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "4f870a59-afb1-49fc-b8c7-3b249aa7507e",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": {
+                  "event_id": "s03-event-03",
+                  "location": "LOC-01",
+                  "metric": "crossing",
+                  "value": 20.0,
+                  "unit": "persons/min",
+                  "status": "busy",
+                  "observed_at": "2026-11-25T12:00:00+00:00"
+                },
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [
+                {
+                  "run_id": "4f870a59-afb1-49fc-b8c7-3b249aa7507e",
+                  "event_id": "case-4-command",
+                  "location": "LOC-01",
+                  "action": "extend crossing phase",
+                  "status": "confirmed",
+                  "reported_state": "crossing_30_s",
+                  "effect": "30",
+                  "issued_at": "2026-12-13T08:26:35.862814+00:00"
+                }
+              ],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "4f870a59-afb1-49fc-b8c7-3b249aa7507e",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 30,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

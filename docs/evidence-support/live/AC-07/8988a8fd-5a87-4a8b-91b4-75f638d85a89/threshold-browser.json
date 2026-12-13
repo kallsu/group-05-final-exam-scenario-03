@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-13T11:21:30.726420+00:00",
+  "case": "07",
+  "run_id": "8988a8fd-5a87-4a8b-91b4-75f638d85a89",
+  "profile": "iPhone 12, portrait",
+  "engine": "Chromium",
+  "version": "158.0.8127.108",
+  "size": {
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390
+  },
+  "card": "Pedestrian crossing\n\n20 persons/min\n\nBusy crossing · extend to 30 s\n\nSource event · s03-rule-07\n\nConfirmed · crossing_30_s\n\nExtend crossing time"
+}

@@ -1,0 +1,52 @@
+{
+  "raw": {
+    "payload": {
+      "unit": "lux",
+      "value": 40,
+      "run_id": "ab765405-2db5-4cf8-b4b7-436df874190d",
+      "failure": "database read outage",
+      "event_id": "s03-failure-04",
+      "device_id": "LOC-01",
+      "timestamp": "2026-11-25T12:14:00Z",
+      "sensor_field": "ambient_light"
+    },
+    "seen_at": "2026-12-13T11:25:15.198044+00:00",
+    "event_id": "s03-failure-04",
+    "location": "LOC-01"
+  },
+  "trace": [
+    {
+      "stage": "raw_accepted",
+      "detail": "",
+      "run_id": "ab765405-2db5-4cf8-b4b7-436df874190d",
+      "at_time": "2026-12-13T11:25:15.207443+00:00",
+      "event_id": "s03-failure-04"
+    },
+    {
+      "stage": "processed",
+      "detail": "",
+      "run_id": "ab765405-2db5-4cf8-b4b7-436df874190d",
+      "at_time": "2026-12-13T11:25:15.219597+00:00",
+      "event_id": "s03-failure-04"
+    }
+  ],
+  "engine": "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "run_id": "ab765405-2db5-4cf8-b4b7-436df874190d",
+  "commands": [],
+  "database": "telemetry",
+  "event_id": "s03-failure-04",
+  "processed": {
+    "unit": "lux",
+    "value": 40,
+    "metric": "lighting",
+    "run_id": "ab765405-2db5-4cf8-b4b7-436df874190d",
+    "status": "dark",
+    "seen_at": "2026-12-13T11:25:15.198044+00:00",
+    "event_id": "s03-failure-04",
+    "location": "LOC-01",
+    "observed_at": "2026-11-25T12:14:00+00:00"
+  },
+  "raw_count": 1,
+  "observed_utc": "2026-12-13T11:25:18.529919+00:00",
+  "processed_count": 1
+}

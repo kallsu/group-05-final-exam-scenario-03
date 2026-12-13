@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-13T11:33:02.480818+00:00",
+  "case": "15",
+  "run_id": "baff5177-c648-4986-a83a-67595c58dc3e",
+  "engine": "Chromium",
+  "version": "158.0.8127.108",
+  "source_file": "s03-failure-03-postgres.json",
+  "source_sha256": "b2f37f17ae14c0c111d78a23f6b659d331164438b8a9b23d03a6f3b2837e3422"
+}

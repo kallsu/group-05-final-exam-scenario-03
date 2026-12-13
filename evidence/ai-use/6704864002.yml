@@ -1,0 +1,87 @@
+{
+  "student_id": "6704864002",
+  "entries": [
+    {
+      "id": "AI-LIGHT-01",
+      "date_utc": "2026-12-12T00:00:00Z",
+      "task_ref": "US-01, US-02, US-06 / Lighting",
+      "tool": "ChatGPT (browser)",
+      "purpose": "Prepare the Lighting implementation.",
+      "prompt_excerpt": "without going to that html file, just give me the instruction here",
+      "response_excerpt": "This creates your backend rule, SQL lookup, dashboard card, and three test-related files.",
+      "decision": "adopted",
+      "reason": "I added the six files on my feature branch, checked the staged changes, ran all four Lighting tests, and pushed commit 08b2502.",
+      "output_used": "AI-assisted drafts of the Lighting rule, SQL lookup, dashboard card, tests, and PowerShell setup.",
+      "verification_method": "Ran py -3 -m unittest discover -s tests -p \"test_city_lighting.py\" -v, checked the staged file list, and committed and pushed the feature.",
+      "verification_result": "I ran all four Lighting unit tests and confirmed that commit 08b2502 contained the six feature files. PR #4 was merged into the team integration branch.",
+      "evidence_refs": [
+        "backend-api/app/city/features/lighting.py",
+        "backend-api/app/city/queries/lighting.sql",
+        "frontend-web/scripts/city/features/lighting.js",
+        "tests/test_city_lighting.py",
+        "tests/test_city_live.py",
+        "tools/city_smoke.py"
+      ],
+      "limitations": "UTC date recorded. 00:00:00 is a placeholder for the unavailable interaction time. The unit tests do not cover the full live Docker stack."
+    },
+    {
+      "id": "AI-LIGHT-02",
+      "date_utc": "2026-12-12T00:00:00Z",
+      "task_ref": "AC-01, AC-02, AC-05, AC-13 / Local Lighting demo",
+      "tool": "ChatGPT (browser)",
+      "purpose": "Prepare local demo commands.",
+      "prompt_excerpt": "what's next?",
+      "response_excerpt": "On the phone view, check LOC-01, 40 lux, dark, and s03-trace-01.",
+      "decision": "adopted",
+      "reason": "I ran the demo and checked the 40 lux phone reading, the simulator lights-on state, the 49/50 lux threshold, and the duplicate trace.",
+      "output_used": "Fixture commands and screenshot labels.",
+      "verification_method": "Ran the fixtures on the local Docker stack, checked Chrome at 390 × 844, and compared the terminal state and event traces.",
+      "verification_result": "In Chrome at 390 × 844, I verified LOC-01 at 40 lux with source event s03-trace-01. The simulator showed LOC-01 on and LOC-02 off. I confirmed the rule command at 49 lux, normal classification at 50 lux, and the processed-to-duplicate trace for s03-failure-01.",
+      "evidence_refs": [
+        "fixtures/scenario-cases.yml",
+        "tools/city.py",
+        "tests/test_city_lighting.py"
+      ],
+      "limitations": "UTC date recorded. 00:00:00 is a placeholder for the unavailable interaction time. Local evidence only. The simulator screenshot verifies device state. The uploaded phone screenshot shows the 40 lux reading before the command."
+    },
+    {
+      "id": "AI-LIGHT-03",
+      "date_utc": "2026-12-12T00:00:00Z",
+      "task_ref": "Lighting / Assessed external MQTT run",
+      "tool": "ChatGPT (browser)",
+      "purpose": "Diagnose the external MQTT timeout.",
+      "prompt_excerpt": "check for error",
+      "response_excerpt": "Docker can reach the broker on port 1883. Next, check whether the broker accepts an MQTT connection and acknowledges a subscription.",
+      "decision": "adopted",
+      "reason": "I ran both probes in Docker, confirmed TCP connectivity, and recorded that the MQTT acknowledgement timed out after 15 seconds.",
+      "output_used": "Suggested TCP and MQTT diagnostic commands.",
+      "verification_method": "Ran the TCP and MQTT checks from the backend container against test.mosquitto.org:1883.",
+      "verification_result": "I confirmed TCP connectivity to port 1883, then reproduced the 15-second MQTT acknowledgement timeout. I documented the observed failure and left external verification pending.",
+      "evidence_refs": [
+        "compose.yaml",
+        "backend-api/app/city/wire.py",
+        "docs/smart-city.md"
+      ],
+      "limitations": "UTC date recorded. 00:00:00 is a placeholder for the unavailable interaction time. The checks did not identify whether the broker or network path caused the timeout."
+    },
+    {
+      "id": "AI-LIGHT-04",
+      "date_utc": "2026-12-13T00:00:00Z",
+      "task_ref": "Lighting PR #4",
+      "tool": "ChatGPT (browser)",
+      "purpose": "Draft the Lighting PR summary.",
+      "prompt_excerpt": "I want to do pull request, can I do it now? What should I change?",
+      "response_excerpt": "AC-13: s03-failure-01 was processed on its first delivery and marked duplicate on its second.",
+      "decision": "adapted",
+      "reason": "I opened PR #4 against the team’s integration branch, checked the one-commit, six-file comparison, and recorded verified results and the pending external test.",
+      "output_used": "Draft title and description.",
+      "verification_method": "Checked the PR description against my local screenshots and test output, and verified the GitHub comparison.",
+      "verification_result": "I opened PR #4, checked that it contained one Lighting commit and six files, and recorded the scope and limits of my verification. The PR was merged into integration/s03-final.",
+      "evidence_refs": [
+        "tests/test_city_lighting.py",
+        "frontend-web/scripts/city/features/lighting.js"
+      ],
+      "limitations": "UTC date recorded. 00:00:00 is a placeholder for the unavailable interaction time. External MQTT remained pending in the PR."
+    }
+  ]
+}

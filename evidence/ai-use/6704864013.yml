@@ -1,0 +1,80 @@
+{
+  "student_id": "6704864013",
+  "entries": [
+    {
+      "id": "AI-01",
+      "date_utc": "2026-12-11T15:33:20Z",
+      "task_ref": "Issue #1 · US-02 and US-06",
+      "tool": "ChatGPT",
+      "purpose": "Get step-by-step help writing the pedestrian crossing code and tests.",
+      "prompt_excerpt": "so can u tell me what to do step by step from the start",
+      "response_excerpt": "Your part is Kalyar02 — Pedestrian counts and crossing time.",
+      "decision": "adopted",
+      "reason": "The guide identified the files assigned to my crossing feature.",
+      "output_used": "I used ChatGPT to help write the crossing rule, database lookup, dashboard card and tests.",
+      "verification_method": "I sent a test reading of 20 people per minute at LOC-01 and checked the dashboard.",
+      "verification_result": "The card showed 20 persons/min for s03-event-03 and recommended a 30-second crossing.",
+      "evidence_refs": [
+        "backend-api/app/city/features/crossing.py",
+        "backend-api/app/city/queries/crossing.sql",
+        "frontend-web/scripts/city/features/crossing.js",
+        "tests/test_city_crossing.py"
+      ]
+    },
+    {
+      "id": "AI-02",
+      "date_utc": "2026-12-11T16:10:01Z",
+      "task_ref": "Issue #1 · AC-04 crossing confirmation",
+      "tool": "ChatGPT",
+      "purpose": "Check the operator token and test the extension from the terminal.",
+      "prompt_excerpt": "print 64 but still don't get it",
+      "response_excerpt": "python3 tools/city.py command \"extend crossing phase\" --location LOC-01 --id kalyar-crossing-01",
+      "decision": "adopted",
+      "reason": "The dashboard showed “Operator permission required” when I tried to extend the crossing.",
+      "output_used": "I followed the guidance to check the token and send the command from the terminal.",
+      "verification_method": "I waited for the device report for command kalyar-crossing-01.",
+      "verification_result": "The command was accepted, then confirmed. The signal reported crossing_30_s, confirming the 30-second setting.",
+      "evidence_refs": [
+        "tools/city.py",
+        "tests/test_city_crossing.py"
+      ]
+    },
+    {
+      "id": "AI-03",
+      "date_utc": "2026-12-11T16:44:29Z",
+      "task_ref": "Issue #1 · Publish feature/s03-crossing",
+      "tool": "ChatGPT",
+      "purpose": "Get help committing my changes and pushing my feature branch.",
+      "prompt_excerpt": "it will go to main branch or? just commit?",
+      "response_excerpt": "git push --set-upstream origin feature/s03-crossing",
+      "decision": "adopted",
+      "reason": "I wanted to publish my work on the crossing branch for team review.",
+      "output_used": "I followed the steps to commit my changes and push feature/s03-crossing to GitHub.",
+      "verification_method": "I opened the branch and its crossing commit on GitHub.",
+      "verification_result": "GitHub showed commit 621a28b on feature/s03-crossing with my four crossing files.",
+      "evidence_refs": [
+        "backend-api/app/city/features/crossing.py",
+        "frontend-web/scripts/city/features/crossing.js"
+      ]
+    },
+    {
+      "id": "AI-04",
+      "date_utc": "2026-12-13T08:41:24Z",
+      "task_ref": "Issue #1 · AC-04 dashboard evidence",
+      "tool": "ChatGPT / Codex",
+      "purpose": "Check the project setup, rerun the crossing tests and verify the dashboard screenshot.",
+      "prompt_excerpt": "ok before i do this can u check that evidence is correct",
+      "response_excerpt": "Yes. Keep this screenshot as Kalyar02’s local dashboard evidence for AC-04.",
+      "decision": "adopted",
+      "reason": "The screenshot showed both the pedestrian count and the time the signal confirmed.",
+      "output_used": "I used Codex to check the setup, rerun the tests and prepare the dashboard screenshot.",
+      "verification_method": "I checked the location, source event, pedestrian count and device report on the screenshot. The screenshot came from a separate local simulation. The terminal confirmation recorded in AI-02 came from my own test run.",
+      "verification_result": "All four crossing tests passed. The screenshot showed LOC-01, s03-event-03, 20 persons/min and Confirmed · crossing_30_s.",
+      "evidence_refs": [
+        "tests/test_city_crossing.py",
+        "frontend-web/scripts/city/features/crossing.js",
+        "frontend-web/scripts/city/ui.js"
+      ]
+    }
+  ]
+}

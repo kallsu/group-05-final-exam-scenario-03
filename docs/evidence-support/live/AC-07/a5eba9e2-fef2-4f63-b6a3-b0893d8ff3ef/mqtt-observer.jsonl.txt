@@ -1,0 +1,1 @@
+{"observed_at": "2026-12-13T11:20:15.664657+00:00", "topic": "128-354/s03/a5eba9e2-fef2-4f63-b6a3-b0893d8ff3ef/telemetry/LOC-01", "payload": {"event_id": "s03-rule-07", "run_id": "a5eba9e2-fef2-4f63-b6a3-b0893d8ff3ef", "device_id": "LOC-01", "timestamp": "2026-11-25T12:07:00Z", "pedestrian_count_persons_min": 15.0, "kind": "fixture-rule"}}

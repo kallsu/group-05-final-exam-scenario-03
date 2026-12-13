@@ -1,0 +1,17 @@
+{
+  "case": "AC-16",
+  "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+  "member": "kirabb08",
+  "file": "kirabb08-before.jpg",
+  "caption": "The original event s03-failure-04 is visible.",
+  "run_id": "df1b43fd-b907-4ae3-9801-d795bbb268e4",
+  "captured_utc": "2026-12-13T08:28:41.351Z",
+  "viewport_css_px": [
+    390,
+    844
+  ],
+  "document_width_css_px": 390,
+  "full_page": true,
+  "sha256": "cfad0c59f03a68cb909606337e686809f5289505696ada5e61c14ccb08783748"
+}
