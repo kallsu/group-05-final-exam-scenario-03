@@ -1,0 +1,28 @@
+{
+  "student_id": "6704864002",
+  "reflections": [
+    {
+      "topic": "Contribution",
+      "reflection": "I added the Street Lighting feature in PR #4 and ran all four Lighting unit tests. The phone view showed 40 lux at LOC-01. The local demo confirmed the lights-on command at 49 lux, classified 50 lux as normal, and marked the repeated event as a duplicate.",
+      "evidence_refs": [
+        "frontend-web/scripts/city/features/lighting.js",
+        "tests/test_city_lighting.py"
+      ]
+    },
+    {
+      "topic": "AI verification",
+      "reflection": "I used ChatGPT to draft code and tests, plan the local demo, troubleshoot MQTT, and draft my PR description. I checked the results against the tests and local demo. The external MQTT check stayed pending after the acknowledgement timed out.",
+      "evidence_refs": [
+        "evidence/ai-use/6704864002.yml",
+        "tests/test_city_lighting.py"
+      ]
+    }
+  ],
+  "ai_entry_ids": [
+    "AI-LIGHT-01",
+    "AI-LIGHT-02",
+    "AI-LIGHT-03",
+    "AI-LIGHT-04"
+  ],
+  "integrity_confirmation": false
+}

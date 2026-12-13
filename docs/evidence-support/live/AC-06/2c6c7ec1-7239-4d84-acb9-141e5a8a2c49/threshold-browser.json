@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-13T11:27:48.562096+00:00",
+  "case": "06",
+  "run_id": "2c6c7ec1-7239-4d84-acb9-141e5a8a2c49",
+  "profile": "iPhone 12, portrait",
+  "engine": "Chromium",
+  "version": "158.0.8127.108",
+  "size": {
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390
+  },
+  "card": "Traffic signals\n\n80 vehicles/min\n\nHeavy traffic · extend green to 45 s\n\nSource event · s03-rule-06\n\nConfirmed · green_45_s\n\nExtend green phase"
+}

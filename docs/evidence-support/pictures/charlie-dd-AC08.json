@@ -1,0 +1,17 @@
+{
+  "case": "AC-08",
+  "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+  "member": "charlie-dd",
+  "file": "charlie-dd-AC08.jpg",
+  "caption": "The warning control was clicked after event s03-event-04. The 160 AQI card showed Confirmed · warning.",
+  "run_id": "34ec972f-a049-404c-9c14-bbe80a92a55f",
+  "captured_utc": "2026-12-13T08:29:02.433Z",
+  "viewport_css_px": [
+    390,
+    844
+  ],
+  "document_width_css_px": 390,
+  "full_page": true,
+  "sha256": "57bb306629479db7587ae54a64b963d0369df529041926cbccf8eaff9421e4ff"
+}

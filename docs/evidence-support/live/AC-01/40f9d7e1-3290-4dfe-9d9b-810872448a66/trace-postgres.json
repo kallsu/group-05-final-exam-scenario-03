@@ -1,0 +1,51 @@
+{
+  "raw": {
+    "payload": {
+      "unit": "lux",
+      "value": 40,
+      "run_id": "40f9d7e1-3290-4dfe-9d9b-810872448a66",
+      "event_id": "s03-trace-01",
+      "device_id": "LOC-01",
+      "timestamp": "2026-11-25T12:01:00Z",
+      "sensor_field": "ambient_light"
+    },
+    "seen_at": "2026-12-13T11:17:44.400498+00:00",
+    "event_id": "s03-trace-01",
+    "location": "LOC-01"
+  },
+  "trace": [
+    {
+      "stage": "raw_accepted",
+      "detail": "",
+      "run_id": "40f9d7e1-3290-4dfe-9d9b-810872448a66",
+      "at_time": "2026-12-13T11:17:44.412291+00:00",
+      "event_id": "s03-trace-01"
+    },
+    {
+      "stage": "processed",
+      "detail": "",
+      "run_id": "40f9d7e1-3290-4dfe-9d9b-810872448a66",
+      "at_time": "2026-12-13T11:17:44.431251+00:00",
+      "event_id": "s03-trace-01"
+    }
+  ],
+  "engine": "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "run_id": "40f9d7e1-3290-4dfe-9d9b-810872448a66",
+  "commands": [],
+  "database": "telemetry",
+  "event_id": "s03-trace-01",
+  "processed": {
+    "unit": "lux",
+    "value": 40,
+    "metric": "lighting",
+    "run_id": "40f9d7e1-3290-4dfe-9d9b-810872448a66",
+    "status": "dark",
+    "seen_at": "2026-12-13T11:17:44.400498+00:00",
+    "event_id": "s03-trace-01",
+    "location": "LOC-01",
+    "observed_at": "2026-11-25T12:01:00+00:00"
+  },
+  "raw_count": 1,
+  "observed_utc": "2026-12-13T11:17:44.964661+00:00",
+  "processed_count": 1
+}

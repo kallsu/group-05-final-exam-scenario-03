@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-13T11:30:26.080393+00:00",
+  "case": "11",
+  "run_id": "5e5a2367-a41b-49aa-a745-90f8977e0ccb",
+  "profile": "iPhone 12, portrait",
+  "engine": "Chromium",
+  "version": "158.0.8127.108",
+  "size": {
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390
+  },
+  "card": "Street lighting\n\nNo reading available\n\nWaiting for a sensor reading\n\nSource event unavailable\n\nConfirmed · on\n\nTurn street lights on"
+}

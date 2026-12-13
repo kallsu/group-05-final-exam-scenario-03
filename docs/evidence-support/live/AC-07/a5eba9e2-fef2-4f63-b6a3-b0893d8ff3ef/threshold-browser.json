@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-13T11:20:17.277315+00:00",
+  "case": "07",
+  "run_id": "a5eba9e2-fef2-4f63-b6a3-b0893d8ff3ef",
+  "profile": "iPhone 12, portrait",
+  "engine": "Chromium",
+  "version": "158.0.8127.108",
+  "size": {
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390
+  },
+  "card": "Pedestrian crossing\n\n15 persons/min\n\nNormal crossing demand\n\nSource event · s03-rule-07\n\nNo command sent\n\nExtend crossing time"
+}

@@ -1,0 +1,68 @@
+student_id: '6804860017'
+
+reflections:
+  - topic: 'My contribution to S03 link health'
+    reflection: >-
+      My assigned part was link health, command feedback, and recovery
+      after a read error for US-04, US-05, and US-06. My contribution
+      included the backend health module, the SQL query for retrieving
+      the latest health reading, the frontend Connection and safe timing
+      card, and the related test cases. My contribution is recorded in
+      commit d791016. For AC-10, I reviewed the dashboard behaviour when
+      the connection became stale and verified that the last safe green
+      phase of 30 seconds remained visible. Through this feature, I
+      learned why connection status and the last known safe value need
+      to be displayed separately to provide reliable information to
+      the operator.
+
+    evidence_refs:
+      - 'backend-api/app/city/features/health.py'
+      - 'backend-api/app/city/queries/health.sql'
+      - 'frontend-web/scripts/city/features/health.js'
+
+  - topic: 'Command feedback and recovery'
+    reflection: >-
+      For AC-11, I focused on understanding the difference between
+      sending a command and receiving confirmation from the device.
+      I reviewed the test cases to understand why an older or unrelated
+      report must not confirm a newer command. The dashboard gallery
+      shows the final Confirmed state under the lighting section,
+      although a separate Pending-to-Confirmed screenshot sequence
+      would provide clearer evidence. For AC-16, I compared the
+      before, during, and after screenshots from the local test setup.
+      The system displayed a safe error message during the outage
+      and recovered the original event, s03-failure-04, with the same
+      40 lux reading. This helped me understand the importance of
+      maintaining consistent and reliable data during system failures
+      and recovery.
+
+    evidence_refs:
+      - 'tests/test_city_health.py'
+      - 'tests/test_city_frontend.mjs'
+
+  - topic: 'Development process and GitHub integration'
+    reflection: >-
+      Throughout the development process, I used Codex for code
+      implementation assistance, test case development, and clarification
+      of technical concepts. I reviewed the implementation and compared
+      the available evidence with my assigned acceptance criteria to
+      identify any remaining requirements. I also improved my
+      understanding of GitHub branch management and how individual
+      contributions are integrated into a group project. Luke-117
+      merged my feature branch into the integration branch, and I
+      checked that my original feature commit remained visible in
+      the main branch history. This experience helped me better
+      understand how backend functionality, frontend components,
+      testing, and version control work together in a team project.
+
+    evidence_refs:
+      - 'backend-api/app/city/features/health.py'
+      - 'tests/test_city_health.py'
+      - 'tests/test_city_frontend.mjs'
+
+ai_entry_ids:
+  - 'AI-kirabb08-01'
+  - 'AI-kirabb08-02'
+  - 'AI-kirabb08-03'
+
+integrity_confirmation: true

@@ -1,0 +1,93 @@
+architecture: The city simulator publishes synthetic junction readings over MQTT. The ingestion service validates
+  each message, records the accepted raw event in PostgreSQL and writes its processed reading in a separate
+  transaction. The backend serves readings by run and location. The browser displays those readings and submits
+  operator controls over HTTP. The backend publishes authorised commands over MQTT. A separate device report
+  links its state to the source command before the dashboard shows confirmation.
+requirements:
+- id: US-01
+  implementation: The lighting view shows the junction, source event and light reading. The independent MQTT
+    observer, PostgreSQL and the 390 × 844 portrait browser capture all identified s03-trace-01 at LOC-01 and
+    40 lux in both live runs.
+  evidence_refs:
+  - backend-api/app/city/features/lighting.py
+  - backend-api/app/city/queries/lighting.sql
+  - frontend-web/scripts/city/features/lighting.js
+  - docs/evidence-support/cases/AC-01.md
+- id: US-02
+  implementation: Lighting qualifies below 50 lux. Traffic above 60 vehicles/min extends green to 45 s, and
+    pedestrian counts above 15 people/min extend crossing to 30 s. The live runs tested each traffic and crossing
+    boundary. Separate local replays cover the lighting boundary and the three operator controls.
+  evidence_refs:
+  - backend-api/app/city/control.py
+  - frontend-web/scripts/city/ui.js
+  - docs/evidence-support/cases/AC-02.md
+  - docs/evidence-support/cases/AC-03.md
+  - docs/evidence-support/cases/AC-04.md
+  - docs/evidence-support/cases/AC-05.md
+  - docs/evidence-support/cases/AC-06.md
+  - docs/evidence-support/cases/AC-07.md
+- id: US-03
+  implementation: At 160 AQI an authorised operator can request a warning on the public display. The separate
+    threshold replays showed clear at 149 AQI and a confirmed warning at 150 and 160 AQI. Captures document
+    the local simulator and dashboard.
+  evidence_refs:
+  - backend-api/app/city/features/air.py
+  - backend-api/app/city/queries/air.sql
+  - frontend-web/scripts/city/features/air.js
+  - docs/evidence-support/cases/AC-08.md
+  - docs/evidence-support/cases/AC-09.md
+- id: US-04
+  implementation: The connection view reports a stale link and retains the last safe green phase. In the local
+    replay the phase stayed at 30 s and the new control request received HTTP 409.
+  evidence_refs:
+  - backend-api/app/city/features/health.py
+  - backend-api/app/city/queries/health.sql
+  - frontend-web/scripts/city/features/health.js
+  - docs/evidence-support/cases/AC-10.md
+- id: US-05
+  implementation: The backend stores the operator command before publishing it. In both live runs the independent
+    observer saw the command and the device report for s03-command-01. PostgreSQL recorded confirmed and the
+    effect was on. Separate local tests covered a viewer denial and report matching.
+  evidence_refs:
+  - backend-api/app/city/control.py
+  - backend-api/app/city/store.py
+  - tests/test_city_health.py
+  - docs/evidence-support/cases/AC-11.md
+- id: US-06
+  implementation: The service rejects malformed input before writing to either store. Live reruns document
+    duplicate delivery, a processed-write failure and scoped read failure. The failed write left its original
+    event raw-only. A fresh post-restore event was processed. The read recovery returned the same stored event
+    after HTTP 503.
+  evidence_refs:
+  - backend-api/app/city/store.py
+  - backend-api/app/city/schema.sql
+  - docs/evidence-support/cases/AC-12.md
+  - docs/evidence-support/cases/AC-13.md
+  - docs/evidence-support/cases/AC-14.md
+  - docs/evidence-support/cases/AC-15.md
+  - docs/evidence-support/cases/AC-16.md
+- id: US-07
+  implementation: The same participant identified LOC-01 in 53.95 s using the manual SQL lookup and 38.68 s
+    using the dashboard. Dashboard minus manual was -15.27 s. Both views showed 160 AQI at LOC-01 and 40 AQI
+    at LOC-02.
+  evidence_refs:
+  - backend-api/app/city/lab.py
+  - frontend-web/scripts/city/ui.js
+  - docs/evidence-support/cases/AC-17.md
+  - evidence/cost-benefit.yml
+baseline_differences: The Lesson 11 baseline monitors connected-home readings and AC/fan commands. Scenario
+  03 adds synthetic junctions, light and movement thresholds, AQI warnings, last safe timing, a two-location
+  comparison and correlated feedback for city controls. The original starter components are still present.
+startup_refs:
+- README.md
+- compose.yaml
+- docs/smart-city.md
+- docs/evidence-support/README.md
+- docs/evidence-support/live/run-index.json
+responsible_data_handling: The fixtures use synthetic locations and aggregate readings. A run UUID identifies
+  each experiment. Operator permission is checked in the backend. The independent observer and SQL records
+  omit signing material. The timing record identifies the participant by role only.
+limitations: All evidence is tied to revision db020146d4bf09721fe2e85b470368e28dfba6a1. Nine technical cases
+  used an external MQTT observer and PostgreSQL in two passes (26 runs). AC-17 used live data and one participant.
+  AC-02, AC-03, AC-04, AC-05, AC-08, AC-09 and AC-10 have local simulation evidence. Phone-sized captures used
+  Chromium device emulation. The single timing pair supports only this observed comparison.

@@ -1,0 +1,37 @@
+{
+  "observed_utc": "2026-12-13T11:29:01.941743+00:00",
+  "url_path": "/api/v1/city/locations/LOC-01",
+  "http_status": 200,
+  "body": {
+    "run_id": "094677dc-0ace-4aca-a32f-371b7aa03c8c",
+    "location": "LOC-01",
+    "readings": {
+      "air": null,
+      "crossing": {
+        "event_id": "s03-rule-07",
+        "location": "LOC-01",
+        "metric": "crossing",
+        "value": 16.0,
+        "unit": "persons/min",
+        "status": "busy",
+        "observed_at": "2026-11-25T12:07:00+00:00"
+      },
+      "health": null,
+      "lighting": null,
+      "traffic": null
+    },
+    "commands": [
+      {
+        "run_id": "094677dc-0ace-4aca-a32f-371b7aa03c8c",
+        "event_id": "rule-s03-rule-07",
+        "location": "LOC-01",
+        "action": "extend crossing phase",
+        "status": "confirmed",
+        "reported_state": "crossing_30_s",
+        "effect": "30",
+        "issued_at": "2026-12-13T11:28:59.360440+00:00"
+      }
+    ],
+    "last_safe_green_s": null
+  }
+}

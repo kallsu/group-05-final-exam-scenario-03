@@ -1,0 +1,16 @@
+✔ AC-08 recommendation, pending command and confirmed display stay distinct (1.0995ms)
+✔ AC-09 card agrees with the stored status, including exactly 150 AQI (0.117041ms)
+✔ AC-17 overview contains the same two locations and values as the SQL lookup (0.099833ms)
+✔ the actual dashboard button sends the right action and displays the matching report (4.468916ms)
+✔ render zero, absent reading and source unit distinctly (0.461208ms)
+✔ separate a pending light command from its actual report (0.076583ms)
+✔ show stale and safe timing together (0.098916ms)
+✔ two locations remain identifiable (0.097959ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 143.008625

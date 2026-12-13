@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-13T11:22:41.443027+00:00",
+  "case": "12",
+  "run_id": "a5215b84-9528-4d24-89f9-9e0b95a0f15b",
+  "engine": "Chromium",
+  "version": "158.0.8127.108",
+  "source_file": "s03-bad-01-postgres.json",
+  "source_sha256": "a1498f0335ca2118162450872cb1b629c1e81f75912cea88d92c2d96bd05dc8c"
+}

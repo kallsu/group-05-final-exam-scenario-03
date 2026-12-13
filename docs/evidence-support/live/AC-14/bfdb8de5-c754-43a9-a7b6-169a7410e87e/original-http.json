@@ -1,0 +1,48 @@
+{
+  "observed_utc": "2026-12-13T11:23:59.406270+00:00",
+  "url_path": "/api/v1/city/events/s03-failure-02",
+  "http_status": 200,
+  "body": {
+    "raw": {
+      "run_id": "bfdb8de5-c754-43a9-a7b6-169a7410e87e",
+      "event_id": "s03-failure-02",
+      "location": "LOC-01",
+      "seen_at": "2026-12-13T11:23:57.027206+00:00",
+      "payload": {
+        "event_id": "s03-failure-02",
+        "run_id": "bfdb8de5-c754-43a9-a7b6-169a7410e87e",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:12:00Z",
+        "failure": "failed database write",
+        "value": 40,
+        "unit": "lux",
+        "write_fault": "single_injected_sql_write_error",
+        "fresh_event_id": "s03-failure-02-fresh",
+        "fresh_timestamp": "2026-11-25T12:24:01Z",
+        "sensor_field": "ambient_light",
+        "fresh_payload": {
+          "event_id": "s03-failure-02-fresh",
+          "run_id": "synthetic-run-01",
+          "device_id": "LOC-01",
+          "timestamp": "2026-11-25T12:24:01Z",
+          "sensor_field": "ambient_light",
+          "value": 40,
+          "unit": "lux"
+        }
+      }
+    },
+    "processed": null,
+    "trace": [
+      {
+        "stage": "raw_accepted",
+        "detail": "",
+        "at_time": "2026-12-13T11:23:57.045731+00:00"
+      },
+      {
+        "stage": "write_failed",
+        "detail": "processed write rolled back",
+        "at_time": "2026-12-13T11:23:57.063614+00:00"
+      }
+    ]
+  }
+}

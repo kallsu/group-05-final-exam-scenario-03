@@ -1,0 +1,343 @@
+{
+  "check": "AC-02",
+  "name": "Turn street lights on",
+  "commit": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "environment": "Local isolated replay with project Python, SQL queries and SQLite; in-process messages and status-code adapter.",
+  "plan_owner": "Luke-117",
+  "fixtures": "X01",
+  "expected": "40 lux remains visible. The command reports on and the simulated lights are on.",
+  "passes": [
+    {
+      "pass": 1,
+      "began_utc": "2026-12-13T08:26:35.827Z",
+      "ended_utc": "2026-12-13T08:26:35.831Z",
+      "result": "match",
+      "observation": "40 lux · on · street_lights = on",
+      "seeds": [
+        {
+          "run_id": "331f0f01-c737-45df-a896-79caa1bb28e5",
+          "ended_utc": "2026-12-13T08:26:35.831Z",
+          "records": {
+            "s03-event-01": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "331f0f01-c737-45df-a896-79caa1bb28e5",
+                "event_id": "s03-event-01",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.827458+00:00",
+                "payload": {
+                  "event_id": "s03-event-01",
+                  "run_id": "331f0f01-c737-45df-a896-79caa1bb28e5",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:00:00Z",
+                  "sensor_type": "ambient_light lux",
+                  "value": 40,
+                  "unit": "lux",
+                  "command": "turn lights on",
+                  "sensor_field": "ambient_light"
+                }
+              },
+              "processed": {
+                "run_id": "331f0f01-c737-45df-a896-79caa1bb28e5",
+                "event_id": "s03-event-01",
+                "location": "LOC-01",
+                "metric": "lighting",
+                "value": 40.0,
+                "unit": "lux",
+                "status": "dark",
+                "observed_at": "2026-11-25T12:00:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.827458+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.827852+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.828668+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-event-01",
+                "run_id": "331f0f01-c737-45df-a896-79caa1bb28e5",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:00:00Z",
+                "sensor_type": "ambient_light lux",
+                "value": 40,
+                "unit": "lux",
+                "command": "turn lights on",
+                "sensor_field": "ambient_light"
+              }
+            },
+            {
+              "channel": "command",
+              "payload": {
+                "kind": "command",
+                "run_id": "331f0f01-c737-45df-a896-79caa1bb28e5",
+                "device_id": "LOC-01",
+                "event_id": "case-2-command",
+                "command": "turn lights on",
+                "timestamp": "2026-12-13T08:26:35.830303+00:00"
+              }
+            },
+            {
+              "channel": "state",
+              "payload": {
+                "kind": "state",
+                "run_id": "331f0f01-c737-45df-a896-79caa1bb28e5",
+                "device_id": "LOC-01",
+                "event_id": "r-393b3e2f304c80fb69e57489bfe1",
+                "source_command_id": "case-2-command",
+                "command": "turn lights on",
+                "state": "on",
+                "effect": "on",
+                "timestamp": "2026-12-13T08:26:35.830335+00:00"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "331f0f01-c737-45df-a896-79caa1bb28e5",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": {
+                  "event_id": "s03-event-01",
+                  "location": "LOC-01",
+                  "metric": "lighting",
+                  "value": 40.0,
+                  "unit": "lux",
+                  "status": "dark",
+                  "observed_at": "2026-11-25T12:00:00+00:00"
+                },
+                "traffic": null
+              },
+              "commands": [
+                {
+                  "run_id": "331f0f01-c737-45df-a896-79caa1bb28e5",
+                  "event_id": "case-2-command",
+                  "location": "LOC-01",
+                  "action": "turn lights on",
+                  "status": "confirmed",
+                  "reported_state": "on",
+                  "effect": "\"on\"",
+                  "issued_at": "2026-12-13T08:26:35.830047+00:00"
+                }
+              ],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "331f0f01-c737-45df-a896-79caa1bb28e5",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "on",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "began_utc": "2026-12-13T08:26:35.833Z",
+      "ended_utc": "2026-12-13T08:26:35.837Z",
+      "result": "match",
+      "observation": "40 lux · on · street_lights = on",
+      "seeds": [
+        {
+          "run_id": "cc7d7363-44ce-41b5-aff2-3b13adeb5a37",
+          "ended_utc": "2026-12-13T08:26:35.837Z",
+          "records": {
+            "s03-event-01": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "cc7d7363-44ce-41b5-aff2-3b13adeb5a37",
+                "event_id": "s03-event-01",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.833859+00:00",
+                "payload": {
+                  "event_id": "s03-event-01",
+                  "run_id": "cc7d7363-44ce-41b5-aff2-3b13adeb5a37",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:00:00Z",
+                  "sensor_type": "ambient_light lux",
+                  "value": 40,
+                  "unit": "lux",
+                  "command": "turn lights on",
+                  "sensor_field": "ambient_light"
+                }
+              },
+              "processed": {
+                "run_id": "cc7d7363-44ce-41b5-aff2-3b13adeb5a37",
+                "event_id": "s03-event-01",
+                "location": "LOC-01",
+                "metric": "lighting",
+                "value": 40.0,
+                "unit": "lux",
+                "status": "dark",
+                "observed_at": "2026-11-25T12:00:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.833859+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.834202+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.834868+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-event-01",
+                "run_id": "cc7d7363-44ce-41b5-aff2-3b13adeb5a37",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:00:00Z",
+                "sensor_type": "ambient_light lux",
+                "value": 40,
+                "unit": "lux",
+                "command": "turn lights on",
+                "sensor_field": "ambient_light"
+              }
+            },
+            {
+              "channel": "command",
+              "payload": {
+                "kind": "command",
+                "run_id": "cc7d7363-44ce-41b5-aff2-3b13adeb5a37",
+                "device_id": "LOC-01",
+                "event_id": "case-2-command",
+                "command": "turn lights on",
+                "timestamp": "2026-12-13T08:26:35.836500+00:00"
+              }
+            },
+            {
+              "channel": "state",
+              "payload": {
+                "kind": "state",
+                "run_id": "cc7d7363-44ce-41b5-aff2-3b13adeb5a37",
+                "device_id": "LOC-01",
+                "event_id": "r-393b3e2f304c80fb69e57489bfe1",
+                "source_command_id": "case-2-command",
+                "command": "turn lights on",
+                "state": "on",
+                "effect": "on",
+                "timestamp": "2026-12-13T08:26:35.836528+00:00"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "cc7d7363-44ce-41b5-aff2-3b13adeb5a37",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": {
+                  "event_id": "s03-event-01",
+                  "location": "LOC-01",
+                  "metric": "lighting",
+                  "value": 40.0,
+                  "unit": "lux",
+                  "status": "dark",
+                  "observed_at": "2026-11-25T12:00:00+00:00"
+                },
+                "traffic": null
+              },
+              "commands": [
+                {
+                  "run_id": "cc7d7363-44ce-41b5-aff2-3b13adeb5a37",
+                  "event_id": "case-2-command",
+                  "location": "LOC-01",
+                  "action": "turn lights on",
+                  "status": "confirmed",
+                  "reported_state": "on",
+                  "effect": "\"on\"",
+                  "issued_at": "2026-12-13T08:26:35.836223+00:00"
+                }
+              ],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "cc7d7363-44ce-41b5-aff2-3b13adeb5a37",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "on",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-13T11:25:53.667694+00:00",
+  "case": "01",
+  "run_id": "77ec4b99-717a-4e93-a79f-3a2df5a89721",
+  "profile": "iPhone 12, portrait",
+  "engine": "Chromium",
+  "version": "158.0.8127.108",
+  "size": {
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390
+  },
+  "card": "Street lighting\n\n40 lux\n\nDark junction · lights recommended\n\nSource event · s03-trace-01\n\nNo command sent\n\nTurn street lights on"
+}

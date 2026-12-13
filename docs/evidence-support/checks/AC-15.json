@@ -1,0 +1,191 @@
+{
+  "check": "AC-15",
+  "name": "Reject invalid numeric input",
+  "commit": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "environment": "Local isolated replay with project Python, SQL queries and SQLite; in-process messages and status-code adapter.",
+  "plan_owner": "Kalyar02",
+  "fixtures": "X25",
+  "expected": "The invalid light value has a rejection reason and raw/typed counts of 0/0.",
+  "passes": [
+    {
+      "pass": 1,
+      "began_utc": "2026-12-13T08:26:36.078Z",
+      "ended_utc": "2026-12-13T08:26:36.079Z",
+      "result": "match",
+      "observation": "rejected with reason · raw 0 / typed 0",
+      "seeds": [
+        {
+          "run_id": "107ffb71-71b4-42ca-bf4e-f270e2c63773",
+          "ended_utc": "2026-12-13T08:26:36.078Z",
+          "records": {
+            "s03-failure-03": {
+              "raw_typed_counts": [
+                0,
+                0
+              ],
+              "raw": null,
+              "processed": null,
+              "trace": [
+                {
+                  "stage": "rejected",
+                  "detail": "expected a finite non-negative number",
+                  "at_time": "2026-12-13T08:26:36.078144+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-failure-03",
+                "run_id": "107ffb71-71b4-42ca-bf4e-f270e2c63773",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:13:00Z",
+                "failure": "invalid telemetry",
+                "value": "invalid",
+                "unit": "lux",
+                "sensor_field": "ambient_light"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "107ffb71-71b4-42ca-bf4e-f270e2c63773",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "107ffb71-71b4-42ca-bf4e-f270e2c63773",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "began_utc": "2026-12-13T08:26:36.081Z",
+      "ended_utc": "2026-12-13T08:26:36.083Z",
+      "result": "match",
+      "observation": "rejected with reason · raw 0 / typed 0",
+      "seeds": [
+        {
+          "run_id": "174315ac-fbf7-49f6-8857-eb4a5f3147f1",
+          "ended_utc": "2026-12-13T08:26:36.082Z",
+          "records": {
+            "s03-failure-03": {
+              "raw_typed_counts": [
+                0,
+                0
+              ],
+              "raw": null,
+              "processed": null,
+              "trace": [
+                {
+                  "stage": "rejected",
+                  "detail": "expected a finite non-negative number",
+                  "at_time": "2026-12-13T08:26:36.081683+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-failure-03",
+                "run_id": "174315ac-fbf7-49f6-8857-eb4a5f3147f1",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:13:00Z",
+                "failure": "invalid telemetry",
+                "value": "invalid",
+                "unit": "lux",
+                "sensor_field": "ambient_light"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "174315ac-fbf7-49f6-8857-eb4a5f3147f1",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "174315ac-fbf7-49f6-8857-eb4a5f3147f1",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

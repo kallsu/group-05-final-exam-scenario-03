@@ -1,0 +1,17 @@
+{
+  "case": "AC-03",
+  "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+  "member": "thuhannyisan",
+  "file": "thuhannyisan-traffic.jpg",
+  "caption": "80 vehicles/min at LOC-01 with the confirmed green_45_s report, corresponding to a 45-second green phase.",
+  "run_id": "1fddcfd1-86cc-45f3-99ec-6c9d44357b40",
+  "captured_utc": "2026-12-13T08:27:31.733Z",
+  "viewport_css_px": [
+    1280,
+    720
+  ],
+  "document_width_css_px": 1280,
+  "full_page": true,
+  "sha256": "780c34875e49ed2e2d08cb6e983a91402d0b8d96a3df7b31cf4acd120c94393d"
+}

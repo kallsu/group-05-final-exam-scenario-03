@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-13T11:34:17.790029+00:00",
+  "case": "17",
+  "run_id": "c29b6bac-74f7-4441-bff6-7c19d6779d09",
+  "profile": "iPhone 12, portrait",
+  "engine": "Chromium",
+  "version": "158.0.8127.108",
+  "size": {
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390
+  },
+  "card": "LOC-01 · 160 AQI · poor air | LOC-02 · 40 AQI · normal"
+}

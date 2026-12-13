@@ -1,0 +1,54 @@
+{
+  "requirement": "S03-R30",
+  "run_id": "c29b6bac-74f7-4441-bff6-7c19d6779d09",
+  "revision_tested_by_participant": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "participant": "same participant in both trials, confirmed by timekeeper",
+  "question": "Which location needs the poor-air warning?",
+  "order": [
+    "manual",
+    "dashboard"
+  ],
+  "baseline_view": "Team terminal manual-air result",
+  "prototype_view": "Running team dashboard, Air quality by location",
+  "fixture_ids": [
+    "S03-X30",
+    "S03-X31"
+  ],
+  "clock": "Browser monotonic stopwatch, two decimal seconds",
+  "trials": [
+    {
+      "method": "manual",
+      "started_utc": "2026-12-13T11:41:40.901Z",
+      "ended_utc": "2026-12-13T11:42:34.848Z",
+      "seconds": 53.95,
+      "correct_answer": "LOC-01",
+      "earlier_responses": []
+    },
+    {
+      "method": "dashboard",
+      "started_utc": "2026-12-13T11:53:39.798Z",
+      "ended_utc": "2026-12-13T11:54:18.476Z",
+      "seconds": 38.68,
+      "correct_answer": "LOC-01",
+      "earlier_responses": [
+        {
+          "location": "LOC-02",
+          "elapsed_s": 34.65
+        },
+        {
+          "location": "LOC-02",
+          "elapsed_s": 35.47
+        },
+        {
+          "location": "LOC-02",
+          "elapsed_s": 36.51
+        },
+        {
+          "location": "LOC-02",
+          "elapsed_s": 37.2
+        }
+      ]
+    }
+  ],
+  "dashboard_minus_manual_s": -15.27
+}

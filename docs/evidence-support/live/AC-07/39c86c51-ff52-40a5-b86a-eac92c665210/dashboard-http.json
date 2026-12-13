@@ -1,0 +1,26 @@
+{
+  "observed_utc": "2026-12-13T11:28:23.752883+00:00",
+  "url_path": "/api/v1/city/locations/LOC-01",
+  "http_status": 200,
+  "body": {
+    "run_id": "39c86c51-ff52-40a5-b86a-eac92c665210",
+    "location": "LOC-01",
+    "readings": {
+      "air": null,
+      "crossing": {
+        "event_id": "s03-rule-07",
+        "location": "LOC-01",
+        "metric": "crossing",
+        "value": 15.0,
+        "unit": "persons/min",
+        "status": "normal",
+        "observed_at": "2026-11-25T12:07:00+00:00"
+      },
+      "health": null,
+      "lighting": null,
+      "traffic": null
+    },
+    "commands": [],
+    "last_safe_green_s": null
+  }
+}

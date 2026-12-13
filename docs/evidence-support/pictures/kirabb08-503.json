@@ -1,0 +1,17 @@
+{
+  "case": "AC-16",
+  "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+  "member": "kirabb08",
+  "file": "kirabb08-503.jpg",
+  "caption": "The 390 × 844 viewport shows the safe error returned by the local HTTP adapter.",
+  "run_id": "df1b43fd-b907-4ae3-9801-d795bbb268e4",
+  "captured_utc": "2026-12-13T08:28:50.227Z",
+  "viewport_css_px": [
+    390,
+    844
+  ],
+  "document_width_css_px": 390,
+  "full_page": false,
+  "sha256": "c6891b54b25cbf5b86281f6eee4a6f982962c3832c42b1a08d58de0c10e468a2"
+}

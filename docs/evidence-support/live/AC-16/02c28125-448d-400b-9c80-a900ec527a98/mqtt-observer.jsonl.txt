@@ -1,0 +1,1 @@
+{"observed_at": "2026-12-13T11:33:38.683304+00:00", "topic": "128-354/s03/02c28125-448d-400b-9c80-a900ec527a98/telemetry/LOC-01", "payload": {"event_id": "s03-failure-04", "run_id": "02c28125-448d-400b-9c80-a900ec527a98", "device_id": "LOC-01", "timestamp": "2026-11-25T12:14:00Z", "failure": "database read outage", "value": 40, "unit": "lux", "sensor_field": "ambient_light"}}

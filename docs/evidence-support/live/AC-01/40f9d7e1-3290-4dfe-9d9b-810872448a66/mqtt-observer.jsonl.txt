@@ -1,0 +1,1 @@
+{"observed_at": "2026-12-13T11:17:44.396740+00:00", "topic": "128-354/s03/40f9d7e1-3290-4dfe-9d9b-810872448a66/telemetry/LOC-01", "payload": {"event_id": "s03-trace-01", "run_id": "40f9d7e1-3290-4dfe-9d9b-810872448a66", "device_id": "LOC-01", "timestamp": "2026-11-25T12:01:00Z", "value": 40, "unit": "lux", "sensor_field": "ambient_light"}}

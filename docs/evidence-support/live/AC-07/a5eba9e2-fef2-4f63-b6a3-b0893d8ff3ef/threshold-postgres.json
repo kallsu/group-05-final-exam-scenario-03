@@ -1,0 +1,50 @@
+{
+  "raw": {
+    "payload": {
+      "kind": "fixture-rule",
+      "run_id": "a5eba9e2-fef2-4f63-b6a3-b0893d8ff3ef",
+      "event_id": "s03-rule-07",
+      "device_id": "LOC-01",
+      "timestamp": "2026-11-25T12:07:00Z",
+      "pedestrian_count_persons_min": 15.0
+    },
+    "seen_at": "2026-12-13T11:20:15.664788+00:00",
+    "event_id": "s03-rule-07",
+    "location": "LOC-01"
+  },
+  "trace": [
+    {
+      "stage": "raw_accepted",
+      "detail": "",
+      "run_id": "a5eba9e2-fef2-4f63-b6a3-b0893d8ff3ef",
+      "at_time": "2026-12-13T11:20:15.691554+00:00",
+      "event_id": "s03-rule-07"
+    },
+    {
+      "stage": "processed",
+      "detail": "",
+      "run_id": "a5eba9e2-fef2-4f63-b6a3-b0893d8ff3ef",
+      "at_time": "2026-12-13T11:20:15.713031+00:00",
+      "event_id": "s03-rule-07"
+    }
+  ],
+  "engine": "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "run_id": "a5eba9e2-fef2-4f63-b6a3-b0893d8ff3ef",
+  "commands": [],
+  "database": "telemetry",
+  "event_id": "s03-rule-07",
+  "processed": {
+    "unit": "persons/min",
+    "value": 15,
+    "metric": "crossing",
+    "run_id": "a5eba9e2-fef2-4f63-b6a3-b0893d8ff3ef",
+    "status": "normal",
+    "seen_at": "2026-12-13T11:20:15.664788+00:00",
+    "event_id": "s03-rule-07",
+    "location": "LOC-01",
+    "observed_at": "2026-11-25T12:07:00+00:00"
+  },
+  "raw_count": 1,
+  "observed_utc": "2026-12-13T11:20:16.185177+00:00",
+  "processed_count": 1
+}

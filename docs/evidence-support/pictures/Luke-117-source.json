@@ -1,0 +1,17 @@
+{
+  "case": "AC-01",
+  "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+  "member": "Luke-117",
+  "file": "Luke-117-source.jpg",
+  "caption": "LOC-01 shows 40 lux and s03-trace-01.",
+  "run_id": "c5d28fa5-be34-45ef-88cb-5e543b207d63",
+  "captured_utc": "2026-12-13T08:27:31.385Z",
+  "viewport_css_px": [
+    390,
+    844
+  ],
+  "document_width_css_px": 390,
+  "full_page": true,
+  "sha256": "dbd4ebce44a8fc3fd19245264ee8c7105bd1f02ad8e2de4bf9a57bf16d72027e"
+}

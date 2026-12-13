@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-13T11:25:16.644833+00:00",
+  "case": "16",
+  "run_id": "ab765405-2db5-4cf8-b4b7-436df874190d",
+  "profile": "iPhone 12, portrait",
+  "engine": "Chromium",
+  "version": "158.0.8127.108",
+  "size": {
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390
+  },
+  "card": "Street lighting\n\n40 lux\n\nDark junction · lights recommended\n\nSource event · s03-failure-04\n\nNo command sent\n\nTurn street lights on"
+}

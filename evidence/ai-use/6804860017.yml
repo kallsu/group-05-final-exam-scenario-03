@@ -1,0 +1,63 @@
+{
+  "student_id": "6804860017",
+  "entries": [
+    {
+      "id": "AI-kirabb08-01",
+      "date_utc": "2026-12-12",
+      "task_ref": "US-04, US-05, US-06",
+      "tool": "ChatGPT / Codex",
+      "purpose": "Assist with the implementation of the S03 health feature.",
+      "prompt_excerpt": "Follow the Group 5 guide and tell me step by step how to complete only the files assigned to kirabb08 on feature/s03-health.",
+      "response_excerpt": "Implementation guidance and generated code for the health module, SQL query, frontend card, and test cases.",
+      "decision": "adopted",
+      "reason": "The implementation addressed my assigned feature requirements and acceptance criteria.",
+      "output_used": "Backend health module, SQL query, frontend health card, and related test cases.",
+      "verification_method": "Review the five files in commit d791016 against the assigned requirements and compare the dashboard behaviour with AC-10.",
+      "verification_result": "The dashboard displayed Stale while maintaining the last safe green phase of 30 seconds for event s03-rule-09.",
+      "evidence_refs": [
+        "backend-api/app/city/features/health.py",
+        "backend-api/app/city/queries/health.sql",
+        "frontend-web/scripts/city/features/health.js",
+        "tests/test_city_health.py",
+        "tests/test_city_frontend.mjs"
+      ]
+    },
+    {
+      "id": "AI-kirabb08-02",
+      "date_utc": "2026-12-12",
+      "task_ref": "US-05, US-06",
+      "tool": "ChatGPT / Codex",
+      "purpose": "Clarify command feedback behaviour and verify recovery after a read fault.",
+      "prompt_excerpt": "Check that an unrelated report cannot confirm a command and that the original reading returns after the read fault clears.",
+      "response_excerpt": "Test cases covering matched and unmatched command reports, pending commands, and recovery of the original reading.",
+      "decision": "adopted",
+      "reason": "The test cases addressed the expected behaviour for AC-11 and AC-16.",
+      "output_used": "Command confirmation and read fault recovery test cases.",
+      "verification_method": "Review the expected test behaviour for AC-11 and compare the before, during, and after dashboard screenshots for AC-16.",
+      "verification_result": "The AC-11 test expects a newer command to remain pending when an older report arrives. For AC-16, the dashboard displayed a safe error during the fault and recovered event s03-failure-04 with the original 40 lux reading.",
+      "evidence_refs": [
+        "tests/test_city_health.py",
+        "tests/test_city_frontend.mjs"
+      ]
+    },
+    {
+      "id": "AI-kirabb08-03",
+      "date_utc": "2026-12-13",
+      "task_ref": "US-04, US-05, US-06",
+      "tool": "ChatGPT / Codex",
+      "purpose": "Verify GitHub integration and review acceptance criteria evidence.",
+      "prompt_excerpt": "Check whether my health commit is in integration and main, and compare the dashboard screenshots with my assigned checks.",
+      "response_excerpt": "Guidance on reviewing branch history, tracing feature integration, and identifying missing screenshot evidence.",
+      "decision": "adopted",
+      "reason": "The review helped confirm feature integration and identify the remaining evidence requirements.",
+      "output_used": "Git history review and acceptance criteria evidence assessment.",
+      "verification_method": "Check the main branch commit history and compare the dashboard gallery with AC-10, AC-11, and AC-16.",
+      "verification_result": "Commit d791016 remained visible in the main branch history. The dashboard gallery supports AC-10 and AC-16. AC-11 is addressed by the test cases but requires an additional Pending-to-Confirmed screenshot sequence.",
+      "evidence_refs": [
+        "backend-api/app/city/features/health.py",
+        "tests/test_city_health.py",
+        "tests/test_city_frontend.mjs"
+      ]
+    }
+  ]
+}

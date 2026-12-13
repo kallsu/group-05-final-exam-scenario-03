@@ -1,0 +1,8 @@
+{
+  "observed_utc": "2026-12-13T11:25:17.234534+00:00",
+  "url_path": "/api/v1/city/events/s03-failure-04",
+  "http_status": 503,
+  "body": {
+    "detail": "City data is temporarily unavailable."
+  }
+}

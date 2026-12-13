@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-13T11:18:24.518566+00:00",
+  "case": "06",
+  "run_id": "ddf45f2f-62e5-4d97-92d8-8e45c06c9a1c",
+  "profile": "iPhone 12, portrait",
+  "engine": "Chromium",
+  "version": "158.0.8127.108",
+  "size": {
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390
+  },
+  "card": "Traffic signals\n\n60 vehicles/min\n\nNormal traffic demand\n\nSource event · s03-rule-06\n\nNo command sent\n\nExtend green phase"
+}

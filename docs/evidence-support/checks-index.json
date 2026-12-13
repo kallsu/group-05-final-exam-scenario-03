@@ -1,0 +1,228 @@
+{
+  "commit": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "mode": "Local isolated replay with project Python, SQL queries and SQLite; in-process messages and status-code adapter.",
+  "captured_by": "Automated evidence collection for Group 5. The plan owner field identifies responsibility only.",
+  "checks": [
+    {
+      "check": "AC-01",
+      "owner": "Luke-117",
+      "result": [
+        "match",
+        "match"
+      ],
+      "observed": [
+        "s03-trace-01 · 40 lux · raw 1 / typed 1",
+        "s03-trace-01 · 40 lux · raw 1 / typed 1"
+      ],
+      "file": "checks/AC-01.json"
+    },
+    {
+      "check": "AC-02",
+      "owner": "Luke-117",
+      "result": [
+        "match",
+        "match"
+      ],
+      "observed": [
+        "40 lux · on · street_lights = on",
+        "40 lux · on · street_lights = on"
+      ],
+      "file": "checks/AC-02.json"
+    },
+    {
+      "check": "AC-03",
+      "owner": "thuhannyisan",
+      "result": [
+        "match",
+        "match"
+      ],
+      "observed": [
+        "80 vehicles/min · green_45_s · green_phase_s = 45",
+        "80 vehicles/min · green_45_s · green_phase_s = 45"
+      ],
+      "file": "checks/AC-03.json"
+    },
+    {
+      "check": "AC-04",
+      "owner": "Kalyar02",
+      "result": [
+        "match",
+        "match"
+      ],
+      "observed": [
+        "20 persons/min · crossing_30_s · crossing_s = 30",
+        "20 persons/min · crossing_30_s · crossing_s = 30"
+      ],
+      "file": "checks/AC-04.json"
+    },
+    {
+      "check": "AC-05",
+      "owner": "Luke-117",
+      "result": [
+        "match",
+        "match"
+      ],
+      "observed": [
+        "50 lux → off / 49 lux → on / 40 lux → on",
+        "50 lux → off / 49 lux → on / 40 lux → on"
+      ],
+      "file": "checks/AC-05.json"
+    },
+    {
+      "check": "AC-06",
+      "owner": "thuhannyisan",
+      "result": [
+        "match",
+        "match"
+      ],
+      "observed": [
+        "60 vehicles/min → 30 / 61 vehicles/min → 45 / 80 vehicles/min → 45",
+        "60 vehicles/min → 30 / 61 vehicles/min → 45 / 80 vehicles/min → 45"
+      ],
+      "file": "checks/AC-06.json"
+    },
+    {
+      "check": "AC-07",
+      "owner": "Kalyar02",
+      "result": [
+        "match",
+        "match"
+      ],
+      "observed": [
+        "15 persons/min → 15 / 16 persons/min → 30 / 20 persons/min → 30",
+        "15 persons/min → 15 / 16 persons/min → 30 / 20 persons/min → 30"
+      ],
+      "file": "checks/AC-07.json"
+    },
+    {
+      "check": "AC-08",
+      "owner": "charlie-dd",
+      "result": [
+        "match",
+        "match"
+      ],
+      "observed": [
+        "160 AQI · warning · display = warning",
+        "160 AQI · warning · display = warning"
+      ],
+      "file": "checks/AC-08.json"
+    },
+    {
+      "check": "AC-09",
+      "owner": "charlie-dd",
+      "result": [
+        "match",
+        "match"
+      ],
+      "observed": [
+        "149 AQI → clear / 150 AQI → warning / 160 AQI → warning",
+        "149 AQI → clear / 150 AQI → warning / 160 AQI → warning"
+      ],
+      "file": "checks/AC-09.json"
+    },
+    {
+      "check": "AC-10",
+      "owner": "kirabb08",
+      "result": [
+        "match",
+        "match"
+      ],
+      "observed": [
+        "stale · last safe 30 s · new command 409",
+        "stale · last safe 30 s · new command 409"
+      ],
+      "file": "checks/AC-10.json"
+    },
+    {
+      "check": "AC-11",
+      "owner": "kirabb08",
+      "result": [
+        "match",
+        "match"
+      ],
+      "observed": [
+        "viewer 403 · operator 202 · matched on · simulated lights on",
+        "viewer 403 · operator 202 · matched on · simulated lights on"
+      ],
+      "file": "checks/AC-11.json"
+    },
+    {
+      "check": "AC-12",
+      "owner": "Kalyar02",
+      "result": [
+        "match",
+        "match"
+      ],
+      "observed": [
+        "rejected with reason · raw 0 / typed 0",
+        "rejected with reason · raw 0 / typed 0"
+      ],
+      "file": "checks/AC-12.json"
+    },
+    {
+      "check": "AC-13",
+      "owner": "Luke-117",
+      "result": [
+        "match",
+        "match"
+      ],
+      "observed": [
+        "2 deliveries · raw 1 / typed 1 · duplicate recorded · no extra action",
+        "2 deliveries · raw 1 / typed 1 · duplicate recorded · no extra action"
+      ],
+      "file": "checks/AC-13.json"
+    },
+    {
+      "check": "AC-14",
+      "owner": "thuhannyisan",
+      "result": [
+        "match",
+        "match"
+      ],
+      "observed": [
+        "original raw 1 / typed 0 · fresh raw 1 / typed 1",
+        "original raw 1 / typed 0 · fresh raw 1 / typed 1"
+      ],
+      "file": "checks/AC-14.json"
+    },
+    {
+      "check": "AC-15",
+      "owner": "Kalyar02",
+      "result": [
+        "match",
+        "match"
+      ],
+      "observed": [
+        "rejected with reason · raw 0 / typed 0",
+        "rejected with reason · raw 0 / typed 0"
+      ],
+      "file": "checks/AC-15.json"
+    },
+    {
+      "check": "AC-16",
+      "owner": "kirabb08",
+      "result": [
+        "match",
+        "match"
+      ],
+      "observed": [
+        "same source s03-failure-04 · 200 → 503 → 200",
+        "same source s03-failure-04 · 200 → 503 → 200"
+      ],
+      "file": "checks/AC-16.json"
+    },
+    {
+      "check": "AC-17",
+      "owner": "charlie-dd",
+      "result": [
+        "match",
+        "match"
+      ],
+      "observed": [
+        "manual and dashboard agree · LOC-01 160 AQI, LOC-02 40 AQI · seconds unmeasured",
+        "manual and dashboard agree · LOC-01 160 AQI, LOC-02 40 AQI · seconds unmeasured"
+      ],
+      "file": "checks/AC-17.json"
+    }
+  ]
+}

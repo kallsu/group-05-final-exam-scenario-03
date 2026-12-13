@@ -1,0 +1,29 @@
+test_ac08_warning (test_city_air.AirTests) ... ok
+test_ac09_threshold_includes_150 (test_city_air.AirTests) ... ok
+test_ac17_input_pair_only (test_city_air.AirTests) ... ok
+test_query_selects_only_the_latest_air_in_the_current_run_and_location (test_city_air.AirTests) ... ok
+test_viewer_cannot_request_a_warning (test_city_air.AirTests) ... ok
+test_warning_cannot_be_applied_to_a_normal_location (test_city_air.AirTests) ... ok
+test_ac04_crossing (test_city_crossing.CrossingTests) ... ok
+test_ac07_boundary_and_zero (test_city_crossing.CrossingTests) ... ok
+test_ac12_bad_and_missing (test_city_crossing.CrossingTests) ... ok
+test_ac15_invalid_numeric (test_city_crossing.CrossingTests) ... ok
+test_ac10_last_safe_timing (test_city_health.HealthTests) ... ok
+test_ac11_feedback_needs_match (test_city_health.HealthTests) ... ok
+test_ac16_read_restored_same_event (test_city_health.HealthTests) ... ok
+test_reset_is_scoped (test_city_health.HealthTests) ... ok
+test_unmatched_leaves_new_command_pending (test_city_health.HealthTests) ... ok
+test_viewer_cannot_act (test_city_health.HealthTests) ... ok
+test_ac01_fixed_phone_source (test_city_lighting.LightingTests) ... ok
+test_ac02_command_changes_device (test_city_lighting.LightingTests) ... ok
+test_ac05_threshold_is_strict (test_city_lighting.LightingTests) ... ok
+test_ac13_duplicate_has_one_effect (test_city_lighting.LightingTests) ... ok
+test_real_mqtt_postgres_and_device (test_city_live.LiveCityTests) ... skipped 'requires the running course Compose stack'
+test_ac03_count_and_green (test_city_traffic.TrafficTests) ... ok
+test_ac06_boundary (test_city_traffic.TrafficTests) ... ok
+test_ac14_failed_and_fresh_are_different (test_city_traffic.TrafficTests) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.220s
+
+OK (skipped=1)

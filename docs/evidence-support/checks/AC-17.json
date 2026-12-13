@@ -1,0 +1,391 @@
+{
+  "check": "AC-17",
+  "name": "Compare task times",
+  "commit": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "environment": "Local isolated replay with project Python, SQL queries and SQLite; in-process messages and status-code adapter.",
+  "plan_owner": "charlie-dd",
+  "fixtures": "X30 + X31",
+  "expected": "Both methods identify LOC-01 (160 AQI) vs LOC-02 (40 AQI). Timing requires a person.",
+  "passes": [
+    {
+      "pass": 1,
+      "began_utc": "2026-12-13T08:26:36.097Z",
+      "ended_utc": "2026-12-13T08:26:36.103Z",
+      "result": "match",
+      "observation": "manual and dashboard agree · LOC-01 160 AQI, LOC-02 40 AQI · seconds unmeasured",
+      "seeds": [
+        {
+          "run_id": "cb364972-6d60-4578-a500-1c62150bd994",
+          "ended_utc": "2026-12-13T08:26:36.102Z",
+          "records": {
+            "s03-cost-30": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "cb364972-6d60-4578-a500-1c62150bd994",
+                "event_id": "s03-cost-30",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:36.097070+00:00",
+                "payload": {
+                  "device_id": "LOC-01",
+                  "event_id": "s03-cost-30",
+                  "timestamp": "2026-11-25T12:30:00Z",
+                  "sensor_field": "air_quality_index",
+                  "unit": "AQI",
+                  "value": 160,
+                  "run_id": "cb364972-6d60-4578-a500-1c62150bd994"
+                }
+              },
+              "processed": {
+                "run_id": "cb364972-6d60-4578-a500-1c62150bd994",
+                "event_id": "s03-cost-30",
+                "location": "LOC-01",
+                "metric": "air",
+                "value": 160.0,
+                "unit": "AQI",
+                "status": "poor air",
+                "observed_at": "2026-11-25T12:30:00+00:00",
+                "seen_at": "2026-12-13T08:26:36.097070+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:36.097479+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:36.099543+00:00"
+                }
+              ]
+            },
+            "s03-cost-31": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "cb364972-6d60-4578-a500-1c62150bd994",
+                "event_id": "s03-cost-31",
+                "location": "LOC-02",
+                "seen_at": "2026-12-13T08:26:36.100063+00:00",
+                "payload": {
+                  "device_id": "LOC-02",
+                  "event_id": "s03-cost-31",
+                  "timestamp": "2026-11-25T12:30:00Z",
+                  "sensor_field": "air_quality_index",
+                  "unit": "AQI",
+                  "value": 40,
+                  "run_id": "cb364972-6d60-4578-a500-1c62150bd994"
+                }
+              },
+              "processed": {
+                "run_id": "cb364972-6d60-4578-a500-1c62150bd994",
+                "event_id": "s03-cost-31",
+                "location": "LOC-02",
+                "metric": "air",
+                "value": 40.0,
+                "unit": "AQI",
+                "status": "normal",
+                "observed_at": "2026-11-25T12:30:00+00:00",
+                "seen_at": "2026-12-13T08:26:36.100063+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:36.100414+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:36.101290+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "device_id": "LOC-01",
+                "event_id": "s03-cost-30",
+                "timestamp": "2026-11-25T12:30:00Z",
+                "sensor_field": "air_quality_index",
+                "unit": "AQI",
+                "value": 160,
+                "run_id": "cb364972-6d60-4578-a500-1c62150bd994"
+              }
+            },
+            {
+              "channel": "telemetry",
+              "payload": {
+                "device_id": "LOC-02",
+                "event_id": "s03-cost-31",
+                "timestamp": "2026-11-25T12:30:00Z",
+                "sensor_field": "air_quality_index",
+                "unit": "AQI",
+                "value": 40,
+                "run_id": "cb364972-6d60-4578-a500-1c62150bd994"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "cb364972-6d60-4578-a500-1c62150bd994",
+              "location": "LOC-01",
+              "readings": {
+                "air": {
+                  "event_id": "s03-cost-30",
+                  "location": "LOC-01",
+                  "metric": "air",
+                  "value": 160.0,
+                  "unit": "AQI",
+                  "status": "poor air",
+                  "observed_at": "2026-11-25T12:30:00+00:00"
+                },
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "cb364972-6d60-4578-a500-1c62150bd994",
+              "location": "LOC-02",
+              "readings": {
+                "air": {
+                  "event_id": "s03-cost-31",
+                  "location": "LOC-02",
+                  "metric": "air",
+                  "value": 40.0,
+                  "unit": "AQI",
+                  "status": "normal",
+                  "observed_at": "2026-11-25T12:30:00+00:00"
+                },
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "began_utc": "2026-12-13T08:26:36.105Z",
+      "ended_utc": "2026-12-13T08:26:36.110Z",
+      "result": "match",
+      "observation": "manual and dashboard agree · LOC-01 160 AQI, LOC-02 40 AQI · seconds unmeasured",
+      "seeds": [
+        {
+          "run_id": "d06fb9bd-2a4d-43ba-bbd5-3819cf10d191",
+          "ended_utc": "2026-12-13T08:26:36.110Z",
+          "records": {
+            "s03-cost-30": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "d06fb9bd-2a4d-43ba-bbd5-3819cf10d191",
+                "event_id": "s03-cost-30",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:36.105805+00:00",
+                "payload": {
+                  "device_id": "LOC-01",
+                  "event_id": "s03-cost-30",
+                  "timestamp": "2026-11-25T12:30:00Z",
+                  "sensor_field": "air_quality_index",
+                  "unit": "AQI",
+                  "value": 160,
+                  "run_id": "d06fb9bd-2a4d-43ba-bbd5-3819cf10d191"
+                }
+              },
+              "processed": {
+                "run_id": "d06fb9bd-2a4d-43ba-bbd5-3819cf10d191",
+                "event_id": "s03-cost-30",
+                "location": "LOC-01",
+                "metric": "air",
+                "value": 160.0,
+                "unit": "AQI",
+                "status": "poor air",
+                "observed_at": "2026-11-25T12:30:00+00:00",
+                "seen_at": "2026-12-13T08:26:36.105805+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:36.106215+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:36.106989+00:00"
+                }
+              ]
+            },
+            "s03-cost-31": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "d06fb9bd-2a4d-43ba-bbd5-3819cf10d191",
+                "event_id": "s03-cost-31",
+                "location": "LOC-02",
+                "seen_at": "2026-12-13T08:26:36.107304+00:00",
+                "payload": {
+                  "device_id": "LOC-02",
+                  "event_id": "s03-cost-31",
+                  "timestamp": "2026-11-25T12:30:00Z",
+                  "sensor_field": "air_quality_index",
+                  "unit": "AQI",
+                  "value": 40,
+                  "run_id": "d06fb9bd-2a4d-43ba-bbd5-3819cf10d191"
+                }
+              },
+              "processed": {
+                "run_id": "d06fb9bd-2a4d-43ba-bbd5-3819cf10d191",
+                "event_id": "s03-cost-31",
+                "location": "LOC-02",
+                "metric": "air",
+                "value": 40.0,
+                "unit": "AQI",
+                "status": "normal",
+                "observed_at": "2026-11-25T12:30:00+00:00",
+                "seen_at": "2026-12-13T08:26:36.107304+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:36.107663+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:36.108467+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "device_id": "LOC-01",
+                "event_id": "s03-cost-30",
+                "timestamp": "2026-11-25T12:30:00Z",
+                "sensor_field": "air_quality_index",
+                "unit": "AQI",
+                "value": 160,
+                "run_id": "d06fb9bd-2a4d-43ba-bbd5-3819cf10d191"
+              }
+            },
+            {
+              "channel": "telemetry",
+              "payload": {
+                "device_id": "LOC-02",
+                "event_id": "s03-cost-31",
+                "timestamp": "2026-11-25T12:30:00Z",
+                "sensor_field": "air_quality_index",
+                "unit": "AQI",
+                "value": 40,
+                "run_id": "d06fb9bd-2a4d-43ba-bbd5-3819cf10d191"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "d06fb9bd-2a4d-43ba-bbd5-3819cf10d191",
+              "location": "LOC-01",
+              "readings": {
+                "air": {
+                  "event_id": "s03-cost-30",
+                  "location": "LOC-01",
+                  "metric": "air",
+                  "value": 160.0,
+                  "unit": "AQI",
+                  "status": "poor air",
+                  "observed_at": "2026-11-25T12:30:00+00:00"
+                },
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "d06fb9bd-2a4d-43ba-bbd5-3819cf10d191",
+              "location": "LOC-02",
+              "readings": {
+                "air": {
+                  "event_id": "s03-cost-31",
+                  "location": "LOC-02",
+                  "metric": "air",
+                  "value": 40.0,
+                  "unit": "AQI",
+                  "status": "normal",
+                  "observed_at": "2026-11-25T12:30:00+00:00"
+                },
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

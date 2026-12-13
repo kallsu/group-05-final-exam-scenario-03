@@ -1,0 +1,17 @@
+{
+  "case": "AC-04",
+  "revision": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "capture_environment": "SQLite/in-process simulator; unmodified team web assets served through a localhost test adapter. Default desktop or custom 390 × 844 portrait browser viewport. No physical handset or external MQTT was used in these new captures.",
+  "member": "Kalyar02",
+  "file": "Kalyar02-crossing.jpg",
+  "caption": "20 persons/min at LOC-01 with the confirmed crossing_30_s report, corresponding to a 30-second crossing.",
+  "run_id": "3234864b-1cdb-4046-9b58-92de967b5914",
+  "captured_utc": "2026-12-13T08:27:31.923Z",
+  "viewport_css_px": [
+    1280,
+    720
+  ],
+  "document_width_css_px": 1280,
+  "full_page": true,
+  "sha256": "bc9c31565a11fd5b25aeef7bb50a36b0a66583713a63d657b13896d8b0240679"
+}

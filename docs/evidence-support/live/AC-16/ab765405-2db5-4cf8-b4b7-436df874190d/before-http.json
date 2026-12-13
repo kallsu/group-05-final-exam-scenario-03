@@ -1,0 +1,46 @@
+{
+  "observed_utc": "2026-12-13T11:25:15.690835+00:00",
+  "url_path": "/api/v1/city/events/s03-failure-04",
+  "http_status": 200,
+  "body": {
+    "raw": {
+      "run_id": "ab765405-2db5-4cf8-b4b7-436df874190d",
+      "event_id": "s03-failure-04",
+      "location": "LOC-01",
+      "seen_at": "2026-12-13T11:25:15.198044+00:00",
+      "payload": {
+        "event_id": "s03-failure-04",
+        "run_id": "ab765405-2db5-4cf8-b4b7-436df874190d",
+        "device_id": "LOC-01",
+        "timestamp": "2026-11-25T12:14:00Z",
+        "failure": "database read outage",
+        "value": 40,
+        "unit": "lux",
+        "sensor_field": "ambient_light"
+      }
+    },
+    "processed": {
+      "run_id": "ab765405-2db5-4cf8-b4b7-436df874190d",
+      "event_id": "s03-failure-04",
+      "location": "LOC-01",
+      "metric": "lighting",
+      "value": 40.0,
+      "unit": "lux",
+      "status": "dark",
+      "observed_at": "2026-11-25T12:14:00+00:00",
+      "seen_at": "2026-12-13T11:25:15.198044+00:00"
+    },
+    "trace": [
+      {
+        "stage": "raw_accepted",
+        "detail": "",
+        "at_time": "2026-12-13T11:25:15.207443+00:00"
+      },
+      {
+        "stage": "processed",
+        "detail": "",
+        "at_time": "2026-12-13T11:25:15.219597+00:00"
+      }
+    ]
+  }
+}

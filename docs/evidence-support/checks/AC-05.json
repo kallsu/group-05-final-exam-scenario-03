@@ -1,0 +1,871 @@
+{
+  "check": "AC-05",
+  "name": "Lighting threshold",
+  "commit": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "environment": "Local isolated replay with project Python, SQL queries and SQLite; in-process messages and status-code adapter.",
+  "plan_owner": "Luke-117",
+  "fixtures": "X05",
+  "expected": "49 lux turns lights on. On a fresh seed, 50 lux leaves them off.",
+  "passes": [
+    {
+      "pass": 1,
+      "began_utc": "2026-12-13T08:26:35.867Z",
+      "ended_utc": "2026-12-13T08:26:35.878Z",
+      "result": "match",
+      "observation": "50 lux → off / 49 lux → on / 40 lux → on",
+      "seeds": [
+        {
+          "run_id": "8a80e70f-aebf-40f1-998b-dbcae11908bb",
+          "ended_utc": "2026-12-13T08:26:35.869Z",
+          "records": {
+            "s03-rule-05": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "8a80e70f-aebf-40f1-998b-dbcae11908bb",
+                "event_id": "s03-rule-05",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.867193+00:00",
+                "payload": {
+                  "event_id": "s03-rule-05",
+                  "run_id": "8a80e70f-aebf-40f1-998b-dbcae11908bb",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:05:00Z",
+                  "ambient_light_lux": 50,
+                  "kind": "fixture-rule"
+                }
+              },
+              "processed": {
+                "run_id": "8a80e70f-aebf-40f1-998b-dbcae11908bb",
+                "event_id": "s03-rule-05",
+                "location": "LOC-01",
+                "metric": "lighting",
+                "value": 50.0,
+                "unit": "lux",
+                "status": "normal",
+                "observed_at": "2026-11-25T12:05:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.867193+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.867581+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.868247+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-rule-05",
+                "run_id": "8a80e70f-aebf-40f1-998b-dbcae11908bb",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:05:00Z",
+                "ambient_light_lux": 50,
+                "kind": "fixture-rule"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "8a80e70f-aebf-40f1-998b-dbcae11908bb",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": {
+                  "event_id": "s03-rule-05",
+                  "location": "LOC-01",
+                  "metric": "lighting",
+                  "value": 50.0,
+                  "unit": "lux",
+                  "status": "normal",
+                  "observed_at": "2026-11-25T12:05:00+00:00"
+                },
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "8a80e70f-aebf-40f1-998b-dbcae11908bb",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        },
+        {
+          "run_id": "87a44a8c-60c8-46e6-bc3c-5755f272c9d2",
+          "ended_utc": "2026-12-13T08:26:35.873Z",
+          "records": {
+            "s03-rule-05": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "87a44a8c-60c8-46e6-bc3c-5755f272c9d2",
+                "event_id": "s03-rule-05",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.870262+00:00",
+                "payload": {
+                  "event_id": "s03-rule-05",
+                  "run_id": "87a44a8c-60c8-46e6-bc3c-5755f272c9d2",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:05:00Z",
+                  "ambient_light_lux": 49,
+                  "kind": "fixture-rule"
+                }
+              },
+              "processed": {
+                "run_id": "87a44a8c-60c8-46e6-bc3c-5755f272c9d2",
+                "event_id": "s03-rule-05",
+                "location": "LOC-01",
+                "metric": "lighting",
+                "value": 49.0,
+                "unit": "lux",
+                "status": "dark",
+                "observed_at": "2026-11-25T12:05:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.870262+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.870593+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.871465+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-rule-05",
+                "run_id": "87a44a8c-60c8-46e6-bc3c-5755f272c9d2",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:05:00Z",
+                "ambient_light_lux": 49,
+                "kind": "fixture-rule"
+              }
+            },
+            {
+              "channel": "command",
+              "payload": {
+                "kind": "command",
+                "run_id": "87a44a8c-60c8-46e6-bc3c-5755f272c9d2",
+                "device_id": "LOC-01",
+                "event_id": "rule-s03-rule-05",
+                "command": "turn lights on",
+                "timestamp": "2026-12-13T08:26:35.872401+00:00",
+                "source_event_id": "s03-rule-05"
+              }
+            },
+            {
+              "channel": "state",
+              "payload": {
+                "kind": "state",
+                "run_id": "87a44a8c-60c8-46e6-bc3c-5755f272c9d2",
+                "device_id": "LOC-01",
+                "event_id": "r-085ff8a992d49174c4dd99118c49",
+                "source_command_id": "rule-s03-rule-05",
+                "command": "turn lights on",
+                "state": "on",
+                "effect": "on",
+                "timestamp": "2026-12-13T08:26:35.872421+00:00",
+                "source_event_id": "s03-rule-05"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "87a44a8c-60c8-46e6-bc3c-5755f272c9d2",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": {
+                  "event_id": "s03-rule-05",
+                  "location": "LOC-01",
+                  "metric": "lighting",
+                  "value": 49.0,
+                  "unit": "lux",
+                  "status": "dark",
+                  "observed_at": "2026-11-25T12:05:00+00:00"
+                },
+                "traffic": null
+              },
+              "commands": [
+                {
+                  "run_id": "87a44a8c-60c8-46e6-bc3c-5755f272c9d2",
+                  "event_id": "rule-s03-rule-05",
+                  "location": "LOC-01",
+                  "action": "turn lights on",
+                  "status": "confirmed",
+                  "reported_state": "on",
+                  "effect": "\"on\"",
+                  "issued_at": "2026-12-13T08:26:35.872165+00:00"
+                }
+              ],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "87a44a8c-60c8-46e6-bc3c-5755f272c9d2",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "on",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        },
+        {
+          "run_id": "c0321621-14c9-4907-954f-a1438a3b30df",
+          "ended_utc": "2026-12-13T08:26:35.877Z",
+          "records": {
+            "s03-rule-05": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "c0321621-14c9-4907-954f-a1438a3b30df",
+                "event_id": "s03-rule-05",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.874384+00:00",
+                "payload": {
+                  "event_id": "s03-rule-05",
+                  "run_id": "c0321621-14c9-4907-954f-a1438a3b30df",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:05:00Z",
+                  "ambient_light_lux": 40,
+                  "kind": "fixture-rule"
+                }
+              },
+              "processed": {
+                "run_id": "c0321621-14c9-4907-954f-a1438a3b30df",
+                "event_id": "s03-rule-05",
+                "location": "LOC-01",
+                "metric": "lighting",
+                "value": 40.0,
+                "unit": "lux",
+                "status": "dark",
+                "observed_at": "2026-11-25T12:05:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.874384+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.874718+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.875403+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-rule-05",
+                "run_id": "c0321621-14c9-4907-954f-a1438a3b30df",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:05:00Z",
+                "ambient_light_lux": 40,
+                "kind": "fixture-rule"
+              }
+            },
+            {
+              "channel": "command",
+              "payload": {
+                "kind": "command",
+                "run_id": "c0321621-14c9-4907-954f-a1438a3b30df",
+                "device_id": "LOC-01",
+                "event_id": "rule-s03-rule-05",
+                "command": "turn lights on",
+                "timestamp": "2026-12-13T08:26:35.876546+00:00",
+                "source_event_id": "s03-rule-05"
+              }
+            },
+            {
+              "channel": "state",
+              "payload": {
+                "kind": "state",
+                "run_id": "c0321621-14c9-4907-954f-a1438a3b30df",
+                "device_id": "LOC-01",
+                "event_id": "r-085ff8a992d49174c4dd99118c49",
+                "source_command_id": "rule-s03-rule-05",
+                "command": "turn lights on",
+                "state": "on",
+                "effect": "on",
+                "timestamp": "2026-12-13T08:26:35.876568+00:00",
+                "source_event_id": "s03-rule-05"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "c0321621-14c9-4907-954f-a1438a3b30df",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": {
+                  "event_id": "s03-rule-05",
+                  "location": "LOC-01",
+                  "metric": "lighting",
+                  "value": 40.0,
+                  "unit": "lux",
+                  "status": "dark",
+                  "observed_at": "2026-11-25T12:05:00+00:00"
+                },
+                "traffic": null
+              },
+              "commands": [
+                {
+                  "run_id": "c0321621-14c9-4907-954f-a1438a3b30df",
+                  "event_id": "rule-s03-rule-05",
+                  "location": "LOC-01",
+                  "action": "turn lights on",
+                  "status": "confirmed",
+                  "reported_state": "on",
+                  "effect": "\"on\"",
+                  "issued_at": "2026-12-13T08:26:35.876150+00:00"
+                }
+              ],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "c0321621-14c9-4907-954f-a1438a3b30df",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "on",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "began_utc": "2026-12-13T08:26:35.880Z",
+      "ended_utc": "2026-12-13T08:26:35.891Z",
+      "result": "match",
+      "observation": "50 lux → off / 49 lux → on / 40 lux → on",
+      "seeds": [
+        {
+          "run_id": "781add9e-46f8-4d49-b307-191524e5d2a6",
+          "ended_utc": "2026-12-13T08:26:35.883Z",
+          "records": {
+            "s03-rule-05": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "781add9e-46f8-4d49-b307-191524e5d2a6",
+                "event_id": "s03-rule-05",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.880681+00:00",
+                "payload": {
+                  "event_id": "s03-rule-05",
+                  "run_id": "781add9e-46f8-4d49-b307-191524e5d2a6",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:05:00Z",
+                  "ambient_light_lux": 50,
+                  "kind": "fixture-rule"
+                }
+              },
+              "processed": {
+                "run_id": "781add9e-46f8-4d49-b307-191524e5d2a6",
+                "event_id": "s03-rule-05",
+                "location": "LOC-01",
+                "metric": "lighting",
+                "value": 50.0,
+                "unit": "lux",
+                "status": "normal",
+                "observed_at": "2026-11-25T12:05:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.880681+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.881225+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.881876+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-rule-05",
+                "run_id": "781add9e-46f8-4d49-b307-191524e5d2a6",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:05:00Z",
+                "ambient_light_lux": 50,
+                "kind": "fixture-rule"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "781add9e-46f8-4d49-b307-191524e5d2a6",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": {
+                  "event_id": "s03-rule-05",
+                  "location": "LOC-01",
+                  "metric": "lighting",
+                  "value": 50.0,
+                  "unit": "lux",
+                  "status": "normal",
+                  "observed_at": "2026-11-25T12:05:00+00:00"
+                },
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "781add9e-46f8-4d49-b307-191524e5d2a6",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        },
+        {
+          "run_id": "8bd3f4de-cbf3-423a-bfe7-78b7c866919a",
+          "ended_utc": "2026-12-13T08:26:35.887Z",
+          "records": {
+            "s03-rule-05": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "8bd3f4de-cbf3-423a-bfe7-78b7c866919a",
+                "event_id": "s03-rule-05",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.883792+00:00",
+                "payload": {
+                  "event_id": "s03-rule-05",
+                  "run_id": "8bd3f4de-cbf3-423a-bfe7-78b7c866919a",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:05:00Z",
+                  "ambient_light_lux": 49,
+                  "kind": "fixture-rule"
+                }
+              },
+              "processed": {
+                "run_id": "8bd3f4de-cbf3-423a-bfe7-78b7c866919a",
+                "event_id": "s03-rule-05",
+                "location": "LOC-01",
+                "metric": "lighting",
+                "value": 49.0,
+                "unit": "lux",
+                "status": "dark",
+                "observed_at": "2026-11-25T12:05:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.883792+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.884272+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.884931+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-rule-05",
+                "run_id": "8bd3f4de-cbf3-423a-bfe7-78b7c866919a",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:05:00Z",
+                "ambient_light_lux": 49,
+                "kind": "fixture-rule"
+              }
+            },
+            {
+              "channel": "command",
+              "payload": {
+                "kind": "command",
+                "run_id": "8bd3f4de-cbf3-423a-bfe7-78b7c866919a",
+                "device_id": "LOC-01",
+                "event_id": "rule-s03-rule-05",
+                "command": "turn lights on",
+                "timestamp": "2026-12-13T08:26:35.885912+00:00",
+                "source_event_id": "s03-rule-05"
+              }
+            },
+            {
+              "channel": "state",
+              "payload": {
+                "kind": "state",
+                "run_id": "8bd3f4de-cbf3-423a-bfe7-78b7c866919a",
+                "device_id": "LOC-01",
+                "event_id": "r-085ff8a992d49174c4dd99118c49",
+                "source_command_id": "rule-s03-rule-05",
+                "command": "turn lights on",
+                "state": "on",
+                "effect": "on",
+                "timestamp": "2026-12-13T08:26:35.885930+00:00",
+                "source_event_id": "s03-rule-05"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "8bd3f4de-cbf3-423a-bfe7-78b7c866919a",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": {
+                  "event_id": "s03-rule-05",
+                  "location": "LOC-01",
+                  "metric": "lighting",
+                  "value": 49.0,
+                  "unit": "lux",
+                  "status": "dark",
+                  "observed_at": "2026-11-25T12:05:00+00:00"
+                },
+                "traffic": null
+              },
+              "commands": [
+                {
+                  "run_id": "8bd3f4de-cbf3-423a-bfe7-78b7c866919a",
+                  "event_id": "rule-s03-rule-05",
+                  "location": "LOC-01",
+                  "action": "turn lights on",
+                  "status": "confirmed",
+                  "reported_state": "on",
+                  "effect": "\"on\"",
+                  "issued_at": "2026-12-13T08:26:35.885560+00:00"
+                }
+              ],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "8bd3f4de-cbf3-423a-bfe7-78b7c866919a",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "on",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        },
+        {
+          "run_id": "9ba4c8d3-70ee-4453-961a-1d706ffb0d34",
+          "ended_utc": "2026-12-13T08:26:35.891Z",
+          "records": {
+            "s03-rule-05": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "9ba4c8d3-70ee-4453-961a-1d706ffb0d34",
+                "event_id": "s03-rule-05",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.888022+00:00",
+                "payload": {
+                  "event_id": "s03-rule-05",
+                  "run_id": "9ba4c8d3-70ee-4453-961a-1d706ffb0d34",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:05:00Z",
+                  "ambient_light_lux": 40,
+                  "kind": "fixture-rule"
+                }
+              },
+              "processed": {
+                "run_id": "9ba4c8d3-70ee-4453-961a-1d706ffb0d34",
+                "event_id": "s03-rule-05",
+                "location": "LOC-01",
+                "metric": "lighting",
+                "value": 40.0,
+                "unit": "lux",
+                "status": "dark",
+                "observed_at": "2026-11-25T12:05:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.888022+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.888374+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.889048+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-rule-05",
+                "run_id": "9ba4c8d3-70ee-4453-961a-1d706ffb0d34",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:05:00Z",
+                "ambient_light_lux": 40,
+                "kind": "fixture-rule"
+              }
+            },
+            {
+              "channel": "command",
+              "payload": {
+                "kind": "command",
+                "run_id": "9ba4c8d3-70ee-4453-961a-1d706ffb0d34",
+                "device_id": "LOC-01",
+                "event_id": "rule-s03-rule-05",
+                "command": "turn lights on",
+                "timestamp": "2026-12-13T08:26:35.889946+00:00",
+                "source_event_id": "s03-rule-05"
+              }
+            },
+            {
+              "channel": "state",
+              "payload": {
+                "kind": "state",
+                "run_id": "9ba4c8d3-70ee-4453-961a-1d706ffb0d34",
+                "device_id": "LOC-01",
+                "event_id": "r-085ff8a992d49174c4dd99118c49",
+                "source_command_id": "rule-s03-rule-05",
+                "command": "turn lights on",
+                "state": "on",
+                "effect": "on",
+                "timestamp": "2026-12-13T08:26:35.889971+00:00",
+                "source_event_id": "s03-rule-05"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "9ba4c8d3-70ee-4453-961a-1d706ffb0d34",
+              "location": "LOC-01",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": {
+                  "event_id": "s03-rule-05",
+                  "location": "LOC-01",
+                  "metric": "lighting",
+                  "value": 40.0,
+                  "unit": "lux",
+                  "status": "dark",
+                  "observed_at": "2026-11-25T12:05:00+00:00"
+                },
+                "traffic": null
+              },
+              "commands": [
+                {
+                  "run_id": "9ba4c8d3-70ee-4453-961a-1d706ffb0d34",
+                  "event_id": "rule-s03-rule-05",
+                  "location": "LOC-01",
+                  "action": "turn lights on",
+                  "status": "confirmed",
+                  "reported_state": "on",
+                  "effect": "\"on\"",
+                  "issued_at": "2026-12-13T08:26:35.889688+00:00"
+                }
+              ],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "9ba4c8d3-70ee-4453-961a-1d706ffb0d34",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "on",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,11 +1,27 @@
 {
-  "group_id": "group-demo",
+  "group_id": "group-05",
   "scenario_id": "S03",
   "project_title": "Smart City",
   "members": [
     {
-      "student_id": "00000001",
-      "github_username": "example-student"
+      "student_id": "6704864002",
+      "github_username": "Luke-117"
+    },
+    {
+      "student_id": "6704864003",
+      "github_username": "thuhannyisan"
+    },
+    {
+      "student_id": "6704864013",
+      "github_username": "Kalyar02"
+    },
+    {
+      "student_id": "6704864014",
+      "github_username": "charlie-dd"
+    },
+    {
+      "student_id": "6804860017",
+      "github_username": "kirabb08"
     }
   ],
   "paths": {
@@ -55,7 +71,8 @@
     "frontend_tests": [
       "node",
       "--test",
-      "tests/test_personal_access_frontend.mjs"
+      "tests/test_personal_access_frontend.mjs",
+      "tests/test_city_frontend.mjs"
     ],
     "compose": [
       "docker",
@@ -81,7 +98,9 @@
       "postgres",
       "ingestion",
       "backend",
-      "frontend"
+      "frontend",
+      "city-ingest",
+      "city-simulator"
     ],
     "broker_service": "public-broker",
     "database_service": "postgres",

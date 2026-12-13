@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-13T11:33:41.036481+00:00",
+  "case": "16",
+  "run_id": "02c28125-448d-400b-9c80-a900ec527a98",
+  "profile": "iPhone 12, portrait",
+  "engine": "Chromium",
+  "version": "158.0.8127.108",
+  "size": {
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390
+  },
+  "card": "City data is temporarily unavailable."
+}

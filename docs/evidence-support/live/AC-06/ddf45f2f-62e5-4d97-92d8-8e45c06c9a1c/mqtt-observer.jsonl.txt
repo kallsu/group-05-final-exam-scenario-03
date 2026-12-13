@@ -1,0 +1,1 @@
+{"observed_at": "2026-12-13T11:18:22.775646+00:00", "topic": "128-354/s03/ddf45f2f-62e5-4d97-92d8-8e45c06c9a1c/telemetry/LOC-01", "payload": {"event_id": "s03-rule-06", "run_id": "ddf45f2f-62e5-4d97-92d8-8e45c06c9a1c", "device_id": "LOC-01", "timestamp": "2026-11-25T12:06:00Z", "traffic_count_vehicles_min": 60.0, "kind": "fixture-rule"}}

@@ -1,0 +1,871 @@
+{
+  "check": "AC-09",
+  "name": "AQI threshold",
+  "commit": "db020146d4bf09721fe2e85b470368e28dfba6a1",
+  "environment": "Local isolated replay with project Python, SQL queries and SQLite; in-process messages and status-code adapter.",
+  "plan_owner": "charlie-dd",
+  "fixtures": "X08",
+  "expected": "149 AQI leaves the display clear. 150 and 160 produce a warning.",
+  "passes": [
+    {
+      "pass": 1,
+      "began_utc": "2026-12-13T08:26:35.965Z",
+      "ended_utc": "2026-12-13T08:26:35.977Z",
+      "result": "match",
+      "observation": "149 AQI → clear / 150 AQI → warning / 160 AQI → warning",
+      "seeds": [
+        {
+          "run_id": "852f8d67-bb59-4c12-bb9c-5b9868a8abf3",
+          "ended_utc": "2026-12-13T08:26:35.967Z",
+          "records": {
+            "s03-rule-08": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "852f8d67-bb59-4c12-bb9c-5b9868a8abf3",
+                "event_id": "s03-rule-08",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.965455+00:00",
+                "payload": {
+                  "event_id": "s03-rule-08",
+                  "run_id": "852f8d67-bb59-4c12-bb9c-5b9868a8abf3",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:08:00Z",
+                  "air_quality_index": 149,
+                  "kind": "fixture-rule"
+                }
+              },
+              "processed": {
+                "run_id": "852f8d67-bb59-4c12-bb9c-5b9868a8abf3",
+                "event_id": "s03-rule-08",
+                "location": "LOC-01",
+                "metric": "air",
+                "value": 149.0,
+                "unit": "AQI",
+                "status": "normal",
+                "observed_at": "2026-11-25T12:08:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.965455+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.965793+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.966523+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-rule-08",
+                "run_id": "852f8d67-bb59-4c12-bb9c-5b9868a8abf3",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:08:00Z",
+                "air_quality_index": 149,
+                "kind": "fixture-rule"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "852f8d67-bb59-4c12-bb9c-5b9868a8abf3",
+              "location": "LOC-01",
+              "readings": {
+                "air": {
+                  "event_id": "s03-rule-08",
+                  "location": "LOC-01",
+                  "metric": "air",
+                  "value": 149.0,
+                  "unit": "AQI",
+                  "status": "normal",
+                  "observed_at": "2026-11-25T12:08:00+00:00"
+                },
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "852f8d67-bb59-4c12-bb9c-5b9868a8abf3",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        },
+        {
+          "run_id": "100e4fdd-d4dd-48eb-a764-de88cfedff8d",
+          "ended_utc": "2026-12-13T08:26:35.972Z",
+          "records": {
+            "s03-rule-08": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "100e4fdd-d4dd-48eb-a764-de88cfedff8d",
+                "event_id": "s03-rule-08",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.968780+00:00",
+                "payload": {
+                  "event_id": "s03-rule-08",
+                  "run_id": "100e4fdd-d4dd-48eb-a764-de88cfedff8d",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:08:00Z",
+                  "air_quality_index": 150,
+                  "kind": "fixture-rule"
+                }
+              },
+              "processed": {
+                "run_id": "100e4fdd-d4dd-48eb-a764-de88cfedff8d",
+                "event_id": "s03-rule-08",
+                "location": "LOC-01",
+                "metric": "air",
+                "value": 150.0,
+                "unit": "AQI",
+                "status": "poor air",
+                "observed_at": "2026-11-25T12:08:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.968780+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.969139+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.969863+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-rule-08",
+                "run_id": "100e4fdd-d4dd-48eb-a764-de88cfedff8d",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:08:00Z",
+                "air_quality_index": 150,
+                "kind": "fixture-rule"
+              }
+            },
+            {
+              "channel": "command",
+              "payload": {
+                "kind": "command",
+                "run_id": "100e4fdd-d4dd-48eb-a764-de88cfedff8d",
+                "device_id": "LOC-01",
+                "event_id": "rule-s03-rule-08",
+                "command": "show poor-air warning",
+                "timestamp": "2026-12-13T08:26:35.970835+00:00",
+                "source_event_id": "s03-rule-08"
+              }
+            },
+            {
+              "channel": "state",
+              "payload": {
+                "kind": "state",
+                "run_id": "100e4fdd-d4dd-48eb-a764-de88cfedff8d",
+                "device_id": "LOC-01",
+                "event_id": "r-80df966be6faf659b901f62d1246",
+                "source_command_id": "rule-s03-rule-08",
+                "command": "show poor-air warning",
+                "state": "warning",
+                "effect": "warning",
+                "timestamp": "2026-12-13T08:26:35.970854+00:00",
+                "source_event_id": "s03-rule-08"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "100e4fdd-d4dd-48eb-a764-de88cfedff8d",
+              "location": "LOC-01",
+              "readings": {
+                "air": {
+                  "event_id": "s03-rule-08",
+                  "location": "LOC-01",
+                  "metric": "air",
+                  "value": 150.0,
+                  "unit": "AQI",
+                  "status": "poor air",
+                  "observed_at": "2026-11-25T12:08:00+00:00"
+                },
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [
+                {
+                  "run_id": "100e4fdd-d4dd-48eb-a764-de88cfedff8d",
+                  "event_id": "rule-s03-rule-08",
+                  "location": "LOC-01",
+                  "action": "show poor-air warning",
+                  "status": "confirmed",
+                  "reported_state": "warning",
+                  "effect": "\"warning\"",
+                  "issued_at": "2026-12-13T08:26:35.970577+00:00"
+                }
+              ],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "100e4fdd-d4dd-48eb-a764-de88cfedff8d",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "warning",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        },
+        {
+          "run_id": "a9c9fdd6-200b-4de6-ba97-1e888c09953a",
+          "ended_utc": "2026-12-13T08:26:35.976Z",
+          "records": {
+            "s03-rule-08": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "a9c9fdd6-200b-4de6-ba97-1e888c09953a",
+                "event_id": "s03-rule-08",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.973084+00:00",
+                "payload": {
+                  "event_id": "s03-rule-08",
+                  "run_id": "a9c9fdd6-200b-4de6-ba97-1e888c09953a",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:08:00Z",
+                  "air_quality_index": 160,
+                  "kind": "fixture-rule"
+                }
+              },
+              "processed": {
+                "run_id": "a9c9fdd6-200b-4de6-ba97-1e888c09953a",
+                "event_id": "s03-rule-08",
+                "location": "LOC-01",
+                "metric": "air",
+                "value": 160.0,
+                "unit": "AQI",
+                "status": "poor air",
+                "observed_at": "2026-11-25T12:08:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.973084+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.973439+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.974129+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-rule-08",
+                "run_id": "a9c9fdd6-200b-4de6-ba97-1e888c09953a",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:08:00Z",
+                "air_quality_index": 160,
+                "kind": "fixture-rule"
+              }
+            },
+            {
+              "channel": "command",
+              "payload": {
+                "kind": "command",
+                "run_id": "a9c9fdd6-200b-4de6-ba97-1e888c09953a",
+                "device_id": "LOC-01",
+                "event_id": "rule-s03-rule-08",
+                "command": "show poor-air warning",
+                "timestamp": "2026-12-13T08:26:35.975117+00:00",
+                "source_event_id": "s03-rule-08"
+              }
+            },
+            {
+              "channel": "state",
+              "payload": {
+                "kind": "state",
+                "run_id": "a9c9fdd6-200b-4de6-ba97-1e888c09953a",
+                "device_id": "LOC-01",
+                "event_id": "r-80df966be6faf659b901f62d1246",
+                "source_command_id": "rule-s03-rule-08",
+                "command": "show poor-air warning",
+                "state": "warning",
+                "effect": "warning",
+                "timestamp": "2026-12-13T08:26:35.975134+00:00",
+                "source_event_id": "s03-rule-08"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "a9c9fdd6-200b-4de6-ba97-1e888c09953a",
+              "location": "LOC-01",
+              "readings": {
+                "air": {
+                  "event_id": "s03-rule-08",
+                  "location": "LOC-01",
+                  "metric": "air",
+                  "value": 160.0,
+                  "unit": "AQI",
+                  "status": "poor air",
+                  "observed_at": "2026-11-25T12:08:00+00:00"
+                },
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [
+                {
+                  "run_id": "a9c9fdd6-200b-4de6-ba97-1e888c09953a",
+                  "event_id": "rule-s03-rule-08",
+                  "location": "LOC-01",
+                  "action": "show poor-air warning",
+                  "status": "confirmed",
+                  "reported_state": "warning",
+                  "effect": "\"warning\"",
+                  "issued_at": "2026-12-13T08:26:35.974847+00:00"
+                }
+              ],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "a9c9fdd6-200b-4de6-ba97-1e888c09953a",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "warning",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "began_utc": "2026-12-13T08:26:35.979Z",
+      "ended_utc": "2026-12-13T08:26:35.991Z",
+      "result": "match",
+      "observation": "149 AQI → clear / 150 AQI → warning / 160 AQI → warning",
+      "seeds": [
+        {
+          "run_id": "8a338160-aef3-449c-adfc-25949bcd713f",
+          "ended_utc": "2026-12-13T08:26:35.982Z",
+          "records": {
+            "s03-rule-08": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "8a338160-aef3-449c-adfc-25949bcd713f",
+                "event_id": "s03-rule-08",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.979817+00:00",
+                "payload": {
+                  "event_id": "s03-rule-08",
+                  "run_id": "8a338160-aef3-449c-adfc-25949bcd713f",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:08:00Z",
+                  "air_quality_index": 149,
+                  "kind": "fixture-rule"
+                }
+              },
+              "processed": {
+                "run_id": "8a338160-aef3-449c-adfc-25949bcd713f",
+                "event_id": "s03-rule-08",
+                "location": "LOC-01",
+                "metric": "air",
+                "value": 149.0,
+                "unit": "AQI",
+                "status": "normal",
+                "observed_at": "2026-11-25T12:08:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.979817+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.980194+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.980901+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-rule-08",
+                "run_id": "8a338160-aef3-449c-adfc-25949bcd713f",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:08:00Z",
+                "air_quality_index": 149,
+                "kind": "fixture-rule"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "8a338160-aef3-449c-adfc-25949bcd713f",
+              "location": "LOC-01",
+              "readings": {
+                "air": {
+                  "event_id": "s03-rule-08",
+                  "location": "LOC-01",
+                  "metric": "air",
+                  "value": 149.0,
+                  "unit": "AQI",
+                  "status": "normal",
+                  "observed_at": "2026-11-25T12:08:00+00:00"
+                },
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "8a338160-aef3-449c-adfc-25949bcd713f",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        },
+        {
+          "run_id": "9863ff47-95f0-428b-badf-c3cc42205483",
+          "ended_utc": "2026-12-13T08:26:35.986Z",
+          "records": {
+            "s03-rule-08": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "9863ff47-95f0-428b-badf-c3cc42205483",
+                "event_id": "s03-rule-08",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.983026+00:00",
+                "payload": {
+                  "event_id": "s03-rule-08",
+                  "run_id": "9863ff47-95f0-428b-badf-c3cc42205483",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:08:00Z",
+                  "air_quality_index": 150,
+                  "kind": "fixture-rule"
+                }
+              },
+              "processed": {
+                "run_id": "9863ff47-95f0-428b-badf-c3cc42205483",
+                "event_id": "s03-rule-08",
+                "location": "LOC-01",
+                "metric": "air",
+                "value": 150.0,
+                "unit": "AQI",
+                "status": "poor air",
+                "observed_at": "2026-11-25T12:08:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.983026+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.983380+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.984087+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-rule-08",
+                "run_id": "9863ff47-95f0-428b-badf-c3cc42205483",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:08:00Z",
+                "air_quality_index": 150,
+                "kind": "fixture-rule"
+              }
+            },
+            {
+              "channel": "command",
+              "payload": {
+                "kind": "command",
+                "run_id": "9863ff47-95f0-428b-badf-c3cc42205483",
+                "device_id": "LOC-01",
+                "event_id": "rule-s03-rule-08",
+                "command": "show poor-air warning",
+                "timestamp": "2026-12-13T08:26:35.985118+00:00",
+                "source_event_id": "s03-rule-08"
+              }
+            },
+            {
+              "channel": "state",
+              "payload": {
+                "kind": "state",
+                "run_id": "9863ff47-95f0-428b-badf-c3cc42205483",
+                "device_id": "LOC-01",
+                "event_id": "r-80df966be6faf659b901f62d1246",
+                "source_command_id": "rule-s03-rule-08",
+                "command": "show poor-air warning",
+                "state": "warning",
+                "effect": "warning",
+                "timestamp": "2026-12-13T08:26:35.985140+00:00",
+                "source_event_id": "s03-rule-08"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "9863ff47-95f0-428b-badf-c3cc42205483",
+              "location": "LOC-01",
+              "readings": {
+                "air": {
+                  "event_id": "s03-rule-08",
+                  "location": "LOC-01",
+                  "metric": "air",
+                  "value": 150.0,
+                  "unit": "AQI",
+                  "status": "poor air",
+                  "observed_at": "2026-11-25T12:08:00+00:00"
+                },
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [
+                {
+                  "run_id": "9863ff47-95f0-428b-badf-c3cc42205483",
+                  "event_id": "rule-s03-rule-08",
+                  "location": "LOC-01",
+                  "action": "show poor-air warning",
+                  "status": "confirmed",
+                  "reported_state": "warning",
+                  "effect": "\"warning\"",
+                  "issued_at": "2026-12-13T08:26:35.984824+00:00"
+                }
+              ],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "9863ff47-95f0-428b-badf-c3cc42205483",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "warning",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        },
+        {
+          "run_id": "4c18642d-b131-4f6a-b158-ed50e576a1a1",
+          "ended_utc": "2026-12-13T08:26:35.990Z",
+          "records": {
+            "s03-rule-08": {
+              "raw_typed_counts": [
+                1,
+                1
+              ],
+              "raw": {
+                "run_id": "4c18642d-b131-4f6a-b158-ed50e576a1a1",
+                "event_id": "s03-rule-08",
+                "location": "LOC-01",
+                "seen_at": "2026-12-13T08:26:35.987323+00:00",
+                "payload": {
+                  "event_id": "s03-rule-08",
+                  "run_id": "4c18642d-b131-4f6a-b158-ed50e576a1a1",
+                  "device_id": "LOC-01",
+                  "timestamp": "2026-11-25T12:08:00Z",
+                  "air_quality_index": 160,
+                  "kind": "fixture-rule"
+                }
+              },
+              "processed": {
+                "run_id": "4c18642d-b131-4f6a-b158-ed50e576a1a1",
+                "event_id": "s03-rule-08",
+                "location": "LOC-01",
+                "metric": "air",
+                "value": 160.0,
+                "unit": "AQI",
+                "status": "poor air",
+                "observed_at": "2026-11-25T12:08:00+00:00",
+                "seen_at": "2026-12-13T08:26:35.987323+00:00"
+              },
+              "trace": [
+                {
+                  "stage": "raw_accepted",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.987651+00:00"
+                },
+                {
+                  "stage": "processed",
+                  "detail": "",
+                  "at_time": "2026-12-13T08:26:35.988301+00:00"
+                }
+              ]
+            }
+          },
+          "model_messages": [
+            {
+              "channel": "telemetry",
+              "payload": {
+                "event_id": "s03-rule-08",
+                "run_id": "4c18642d-b131-4f6a-b158-ed50e576a1a1",
+                "device_id": "LOC-01",
+                "timestamp": "2026-11-25T12:08:00Z",
+                "air_quality_index": 160,
+                "kind": "fixture-rule"
+              }
+            },
+            {
+              "channel": "command",
+              "payload": {
+                "kind": "command",
+                "run_id": "4c18642d-b131-4f6a-b158-ed50e576a1a1",
+                "device_id": "LOC-01",
+                "event_id": "rule-s03-rule-08",
+                "command": "show poor-air warning",
+                "timestamp": "2026-12-13T08:26:35.989152+00:00",
+                "source_event_id": "s03-rule-08"
+              }
+            },
+            {
+              "channel": "state",
+              "payload": {
+                "kind": "state",
+                "run_id": "4c18642d-b131-4f6a-b158-ed50e576a1a1",
+                "device_id": "LOC-01",
+                "event_id": "r-80df966be6faf659b901f62d1246",
+                "source_command_id": "rule-s03-rule-08",
+                "command": "show poor-air warning",
+                "state": "warning",
+                "effect": "warning",
+                "timestamp": "2026-12-13T08:26:35.989169+00:00",
+                "source_event_id": "s03-rule-08"
+              }
+            }
+          ],
+          "lookup_observations": [],
+          "dashboard_data": {
+            "LOC-01": {
+              "run_id": "4c18642d-b131-4f6a-b158-ed50e576a1a1",
+              "location": "LOC-01",
+              "readings": {
+                "air": {
+                  "event_id": "s03-rule-08",
+                  "location": "LOC-01",
+                  "metric": "air",
+                  "value": 160.0,
+                  "unit": "AQI",
+                  "status": "poor air",
+                  "observed_at": "2026-11-25T12:08:00+00:00"
+                },
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [
+                {
+                  "run_id": "4c18642d-b131-4f6a-b158-ed50e576a1a1",
+                  "event_id": "rule-s03-rule-08",
+                  "location": "LOC-01",
+                  "action": "show poor-air warning",
+                  "status": "confirmed",
+                  "reported_state": "warning",
+                  "effect": "\"warning\"",
+                  "issued_at": "2026-12-13T08:26:35.988913+00:00"
+                }
+              ],
+              "last_safe_green_s": null
+            },
+            "LOC-02": {
+              "run_id": "4c18642d-b131-4f6a-b158-ed50e576a1a1",
+              "location": "LOC-02",
+              "readings": {
+                "air": null,
+                "crossing": null,
+                "health": null,
+                "lighting": null,
+                "traffic": null
+              },
+              "commands": [],
+              "last_safe_green_s": null
+            }
+          },
+          "simulator_state": {
+            "LOC-01": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "warning",
+              "link": "online"
+            },
+            "LOC-02": {
+              "street_lights": "off",
+              "green_phase_s": 30,
+              "crossing_s": 15,
+              "display": "clear",
+              "link": "online"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
