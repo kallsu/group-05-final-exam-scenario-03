@@ -3,7 +3,7 @@
   "entries": [
     {
       "id": "AI-kirabb08-01",
-      "date_utc": "2026-12-12",
+      "date_utc": "2026-12-12T08:00:00Z",
       "task_ref": "US-04, US-05, US-06",
       "tool": "ChatGPT / Codex",
       "purpose": "Assist with the implementation of the S03 health feature.",
@@ -24,7 +24,7 @@
     },
     {
       "id": "AI-kirabb08-02",
-      "date_utc": "2026-12-12",
+      "date_utc": "2026-12-12T08:00:00Z",
       "task_ref": "US-05, US-06",
       "tool": "ChatGPT / Codex",
       "purpose": "Clarify command feedback behaviour and verify recovery after a read fault.",
@@ -42,7 +42,7 @@
     },
     {
       "id": "AI-kirabb08-03",
-      "date_utc": "2026-12-13",
+      "date_utc": "2026-12-13T08:00:00Z",
       "task_ref": "US-04, US-05, US-06",
       "tool": "ChatGPT / Codex",
       "purpose": "Verify GitHub integration and review acceptance criteria evidence.",
