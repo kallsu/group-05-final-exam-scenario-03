@@ -79,3 +79,7 @@ Document the prototype injection, raw and processed lookups, 390 px browser view
 - [GitHub Actions guide](GITHUB-ACTIONS.md), [PR workflow](.github/workflows/check-project.yml) and [merge workflow](.github/workflows/build-submission.yml)
 - [Device dependencies](requirements.txt), [API dependencies](backend-api/requirements.txt), [ingestion dependencies](ingestion/requirements.txt), [CI dependencies](requirements-ci.txt) and [baseline tests](tests/)
 - [Student validation](tools/validate.py) and [build, runtime and ZIP command](tools/project.py). The merge generates `evidence/run.yml`, `evidence/runtime.yml` and `evidence/tests.yml`.
+
+## Smart City extension
+
+See [the Smart City run and inspection guide](docs/smart-city.md) for the city dashboard, scoped MQTT, SQL lookups, fault injection, clean reruns and timing procedure.
